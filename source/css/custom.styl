@@ -1,103 +1,431 @@
-// 自定义样式 - 圆角和质感优化
+// 站点级自定义样式补充（核心毛玻璃 UI 已内置于主题源码中）
 
-// 通用圆角样式
-.kratos-hentry
-  border-radius: 12px
-  transition: box-shadow 0.3s ease, transform 0.3s ease
+// ==================
+// Mermaid 流程图 & Chiikawa 插图 Tab 毛玻璃容器
+// 注：带 .kratos-page-content 前缀以压过主题 kr-core.scss 的 `.kratos-page-content div { margin: auto; }`
+// ==================
 
-.kratos-hentry:hover
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important
+.kratos-page-content .kr-diagram-tabs,
+.kratos-page-content .kr-diagram-card,
+.kr-diagram-tabs,
+.kr-diagram-card
+  width: 100%
+  max-width: 860px
+  background: var(--kr-glass-subtle-bg, rgba(255, 255, 255, 0.56))
+  backdrop-filter: blur(12px)
+  -webkit-backdrop-filter: blur(12px)
+  border: 1px solid var(--kr-glass-border, rgba(255, 255, 255, 0.68))
+  border-radius: 14px
+  padding: 10px 14px 12px
+  margin: 16px auto
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06)
+  transition: box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease
 
-.kratos-page-inner
+  &:hover
+    box-shadow: var(--kr-glass-shadow, 0 8px 28px rgba(31, 56, 88, 0.12))
+    border-color: var(--kr-accent-soft, rgba(37, 137, 208, 0.28))
+
+.kratos-page-content .kr-diagram-tabs-header,
+.kr-diagram-tabs-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 10px
+  padding-bottom: 8px
+  margin: 0 0 10px 0
+  border-bottom: 1px solid var(--kr-glass-divider, rgba(148, 163, 184, 0.22))
+  flex-wrap: wrap
+
+.kratos-page-content .kr-diagram-tablist,
+.kr-diagram-tablist
+  display: inline-flex
+  align-items: center
+  gap: 4px
+  padding: 3px
+  margin: 0
+  border-radius: 10px
+  background: rgba(148, 163, 184, 0.12)
+
+.kr-diagram-tab
+  appearance: none
+  border: 0
+  background: transparent
+  color: var(--kr-theme-text-alt, #526071)
+  font-size: 13px
+  font-weight: 500
+  line-height: 1.4
+  padding: 4px 11px
+  border-radius: 8px
+  cursor: pointer
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease
+  white-space: nowrap
+
+  &:hover
+    color: var(--kr-theme-text, #1e293b)
+    background: rgba(255, 255, 255, 0.48)
+
+  &.is-active
+    background: var(--kr-glass-elevated-bg, rgba(255, 255, 255, 0.9))
+    color: var(--kr-accent, #2589d0)
+    font-weight: 600
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08)
+
+.kr-diagram-badge
+  display: inline-flex
+  align-items: center
+  font-size: 13px
+  font-weight: 600
+  color: var(--kr-accent, #2589d0)
+  padding: 3px 9px
+
+.kratos-page-content .kr-diagram-actions,
+.kr-diagram-actions
+  display: flex
+  align-items: center
+  gap: 8px
+  min-width: 0
+  margin: 0 0 0 auto
+
+.kr-diagram-zoom,
+.kr-diagram-copy
+  appearance: none
+  border: 1px solid var(--kr-border, rgba(148, 163, 184, 0.26))
+  background: rgba(255, 255, 255, 0.55)
+  color: var(--kr-theme-text-alt, #526071)
+  font-size: 12px
+  line-height: 1.4
+  padding: 3px 10px
+  border-radius: 7px
+  cursor: pointer
+  white-space: nowrap
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease
+
+  &:hover
+    border-color: var(--kr-accent, #2589d0)
+    color: var(--kr-accent, #2589d0)
+    background: rgba(255, 255, 255, 0.85)
+
+  &.is-copied
+    border-color: #22c55e
+    color: #15803d
+
+.kratos-page-content .kr-diagram-panel,
+.kr-diagram-panel
+  margin: 0
+
+.kr-diagram-panel[hidden]
+  display: none !important
+
+.kratos-page-content .kr-diagram-figure,
+.kr-diagram-figure
+  margin: 0
+  padding: 2px 0
+  display: flex
+  flex-direction: column
+  justify-content: center
+  align-items: center
+  text-align: center
+
+  img
+    display: block
+    margin: 0 auto !important
+    width: auto
+    height: auto
+    max-width: 100%
+    max-height: 300px
+    object-fit: contain
+    border-radius: 10px
+    cursor: zoom-in
+
+  .img-caption
+    display: none !important
+
+.kratos-page-content .kr-mermaid-host,
+.kr-mermaid-host
+  display: flex
+  align-items: center
+  overflow: auto
+  max-height: 460px
+  padding: 8px 4px
+  margin: 0
+
+  svg
+    display: block
+    margin: auto
+    flex-shrink: 0
+    background: transparent !important
+    cursor: zoom-in
+
+.kr-mermaid-host svg,
+.kr-mermaid-modal-stage svg
+  .node rect,
+  .node polygon,
+  .node circle,
+  .node ellipse,
+  .node path
+    filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.07))
+
+  .node .nodeLabel
+    line-height: 1.45
+    font-size: 13.5px
+
+  .cluster-label .nodeLabel
+    font-size: 12.5px
+    font-weight: 600
+    letter-spacing: 0.04em
+    opacity: 0.85
+
+  .edgeLabel
+    font-size: 12.5px
+
+  .edgeLabel .labelBkg
+    border-radius: 999px
+    padding: 2px 8px
+
+.kr-mermaid-status
+  margin: auto
+  padding: 22px 12px
+  font-size: 13px
+  color: var(--kr-theme-text-muted, #7c8b9e)
+
+.kr-mermaid-error
+  width: 100%
+  text-align: left
+  padding: 12px 14px
+  border-radius: 10px
+  background: rgba(239, 68, 68, 0.08)
+  border: 1px solid rgba(239, 68, 68, 0.25)
+  color: #b91c1c
+  font-size: 13px
+
+.kr-mermaid-error-title
+  font-weight: 600
+  margin-bottom: 8px
+
+.kr-mermaid-error-raw
+  pre
+    margin: 8px 0 0
+    padding: 10px
+    border-radius: 8px
+    font-size: 12px
+    overflow-x: auto
+
+// ==================
+// Mermaid 放大弹窗
+// ==================
+
+.kr-mermaid-modal[hidden]
+  display: none !important
+
+.kr-mermaid-modal
+  position: fixed
+  inset: 0
+  z-index: 9999
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: 18px
+
+.kr-mermaid-modal-backdrop
+  position: absolute
+  inset: 0
+  background: rgba(15, 23, 42, 0.58)
+  backdrop-filter: blur(6px)
+  -webkit-backdrop-filter: blur(6px)
+
+.kr-mermaid-modal-dialog
+  position: relative
+  z-index: 1
+  width: 92vw
+  max-width: 1240px
+  height: 86vh
+  max-height: 840px
+  display: flex
+  flex-direction: column
+  background: rgba(255, 255, 255, 0.94)
+  backdrop-filter: blur(16px)
+  -webkit-backdrop-filter: blur(16px)
+  border: 1px solid rgba(255, 255, 255, 0.78)
   border-radius: 16px
-
-.kratos-entry-border
-  border-radius: 12px
-
-// 侧边栏组件圆角
-#kratos-widget-area .widget
-  border-radius: 12px
-  transition: box-shadow 0.3s ease, transform 0.3s ease
-
-#kratos-widget-area .widget:hover
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important
-
-// 按钮圆角
-.btn
-  border-radius: 8px !important
-
-// 卡片容器圆角
-.kratos-card
-  border-radius: 12px
-
-// 导航栏圆角（如果有独立容器）
-.kratos-topnav
-  border-radius: 0 0 16px 16px
-
-// 面包屑圆角
-.kratos-breadcrumb
-  border-radius: 8px
-
-// 状态框圆角
-.kratos-status
-  border-radius: 8px
-
-// 折叠框圆角
-.collapse-box-control
-  border-radius: 8px
-
-// 分页按钮圆角
-.pagination a,
-.pagination span
-  border-radius: 8px
-
-// 面板圆角
-.panel
-  border-radius: 12px
-
-// 输入框圆角
-.form-control,
-.input-group-addon
-  border-radius: 8px
-
-// 代码块圆角
-pre
-  border-radius: 8px
-
-// 图片圆角
-.kratos-page-content img,
-.kratos-entry-thumb img
-  border-radius: 8px
-
-// 头像容器圆角 - 修复上方是方的问题
-.widget-kratos-about .photo-background
-  border-radius: 12px !important
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28)
   overflow: hidden
 
-.widget-kratos-about .photo-wrapper
-  border-radius: 12px
+.kr-mermaid-modal-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 12px
+  padding: 10px 16px
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22)
+  flex-shrink: 0
 
-.widget-kratos-about .about-photo
-  border-radius: 50%  // 确保头像图片本身是圆形
+.kr-mermaid-modal-title
+  font-size: 14px
+  font-weight: 600
+  color: #1e293b
+  overflow: hidden
+  text-overflow: ellipsis
+  white-space: nowrap
 
-// ==================
-// Mermaid 图表样式优化
-// ==================
+.kr-mermaid-modal-tools
+  display: flex
+  align-items: center
+  gap: 6px
+  flex-shrink: 0
 
-.mermaid
-  background: #f8f9fa
-  border-radius: 8px
-  padding: 16px
-  margin: 16px 0
-  overflow-x: auto
+.kr-mermaid-modal-scale
+  font-size: 12.5px
+  font-variant-numeric: tabular-nums
+  color: #526071
+  min-width: 44px
   text-align: center
-  transition: box-shadow 0.3s ease
 
-  // 悬停效果
+.kr-mermaid-modal-btn
+  appearance: none
+  border: 1px solid rgba(148, 163, 184, 0.3)
+  background: rgba(255, 255, 255, 0.85)
+  color: #334155
+  font-size: 13px
+  line-height: 1.3
+  padding: 4px 10px
+  border-radius: 8px
+  cursor: pointer
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease
+
   &:hover
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08)
+    border-color: #2589d0
+    color: #2589d0
+    background: #ffffff
 
-  // 暗色模式下的背景色
-  @media (prefers-color-scheme: dark)
-    background: #2a2a2a
-    border: 1px solid #444
+  &.is-close:hover
+    border-color: #ef4444
+    color: #dc2626
+
+.kr-mermaid-modal-stage
+  flex: 1 1 auto
+  overflow: auto
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: 20px
+  cursor: grab
+
+  &.is-dragging
+    cursor: grabbing
+    user-select: none
+
+  svg
+    flex-shrink: 0
+    margin: auto
+    background: transparent !important
+
+// 暗色模式适配
+html[data-theme="dark"]
+  .kratos-page-content .kr-diagram-tabs,
+  .kratos-page-content .kr-diagram-card,
+  .kr-diagram-tabs,
+  .kr-diagram-card
+    background: rgba(15, 21, 34, 0.62)
+    border-color: rgba(255, 255, 255, 0.12)
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3)
+
+  .kr-diagram-tablist
+    background: rgba(255, 255, 255, 0.06)
+
+  .kr-diagram-tab
+    color: var(--kr-theme-text-alt, #9aa8bc)
+
+    &:hover
+      color: var(--kr-theme-text, #e6edf6)
+      background: rgba(255, 255, 255, 0.08)
+
+    &.is-active
+      background: rgba(30, 41, 59, 0.92)
+      color: var(--kr-accent, #64b5f6)
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.32)
+
+  .kr-diagram-zoom,
+  .kr-diagram-copy
+    background: rgba(30, 41, 59, 0.65)
+    border-color: rgba(148, 163, 184, 0.24)
+    color: var(--kr-theme-text-alt, #9aa8bc)
+
+    &:hover
+      background: rgba(38, 50, 74, 0.92)
+      color: var(--kr-accent, #64b5f6)
+      border-color: var(--kr-accent, #64b5f6)
+
+    &.is-copied
+      border-color: #4ade80
+      color: #4ade80
+
+  .kr-mermaid-error
+    background: rgba(239, 68, 68, 0.14)
+    border-color: rgba(248, 113, 113, 0.32)
+    color: #fecaca
+
+  .kr-mermaid-host svg,
+  .kr-mermaid-modal-stage svg
+    .node rect,
+    .node polygon,
+    .node circle,
+    .node ellipse,
+    .node path
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.32))
+
+  .kr-mermaid-modal-dialog
+    background: rgba(15, 21, 34, 0.94)
+    border-color: rgba(255, 255, 255, 0.14)
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56)
+
+  .kr-mermaid-modal-header
+    border-bottom-color: rgba(148, 163, 184, 0.16)
+
+  .kr-mermaid-modal-title
+    color: #e6edf6
+
+  .kr-mermaid-modal-scale
+    color: #9aa8bc
+
+  .kr-mermaid-modal-btn
+    background: rgba(30, 41, 59, 0.8)
+    border-color: rgba(148, 163, 184, 0.25)
+    color: #cbd5e1
+
+    &:hover
+      background: rgba(38, 50, 74, 0.95)
+      border-color: #64b5f6
+      color: #64b5f6
+
+    &.is-close:hover
+      border-color: #f87171
+      color: #fca5a5
+
+// 隐藏 Viewer.js 冗长的图片 alt + 尺寸标题
+.viewer-title
+  display: none !important
+
+// 移动端适配
+@media (max-width: 640px)
+  .kratos-page-content .kr-diagram-tabs,
+  .kratos-page-content .kr-diagram-card,
+  .kr-diagram-tabs,
+  .kr-diagram-card
+    padding: 10px 10px 12px
+    border-radius: 12px
+
+  .kr-diagram-tab
+    padding: 4px 9px
+    font-size: 12.5px
+
+  .kratos-page-content .kr-diagram-figure img,
+  .kr-diagram-figure img
+    max-height: 230px
+
+  .kr-mermaid-modal
+    padding: 8px
+
+  .kr-mermaid-modal-dialog
+    width: 96vw
+    height: 88vh
+    border-radius: 12px
