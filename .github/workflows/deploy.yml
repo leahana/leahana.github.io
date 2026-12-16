@@ -60,6 +60,9 @@ jobs:
       - name: Generate static site
         run: pnpm run build
 
+      - name: Verify rendered diagrams
+        run: pnpm run check:diagrams
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
