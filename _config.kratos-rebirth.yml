@@ -17,9 +17,6 @@ vendors:
       version: "4.7.0"
     viewerjs:
       version: "1.11.6"
-    mermaid:
-      version: "10.6.1"
-      cdn_url: "https://unpkg.com/mermaid@10.6.1/"
 
 ################## 重要功能配置 ##################
 
@@ -115,7 +112,19 @@ footer:
 
 # Post 文章配置
 posts:
-  default_cover: "/images/default.webp" # 没有头图的文章使用的默认图片
+  default_cover: "/images/theme/covers/cover-01.webp" # 没有头图的文章使用的默认图片
+  default_covers:
+    - "/images/theme/covers/cover-08.webp"
+    - "/images/theme/covers/cover-09.webp"
+    - "/images/theme/covers/cover-01.webp"
+    - "/images/theme/covers/cover-02.webp"
+    - "/images/theme/covers/cover-10.webp"
+    - "/images/theme/covers/cover-11.webp"
+    - "/images/theme/covers/cover-03.webp"
+    - "/images/theme/covers/cover-04.webp"
+    - "/images/theme/covers/cover-05.webp"
+    - "/images/theme/covers/cover-06.webp"
+    - "/images/theme/covers/cover-07.webp"
   donate: true # 默认是否启用打赏功能
   share: true # 默认是否启用分享功能
   word_count: # 字数统计功能
