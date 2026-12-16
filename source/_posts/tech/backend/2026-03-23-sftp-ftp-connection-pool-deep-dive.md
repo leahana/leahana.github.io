@@ -123,16 +123,34 @@ FTP 相比稍轻量，但也需要 TCP 握手 + 登录认证 + 被动模式协�
 ### 3.1 设计思路
 
 ```mermaid
-graph LR
-    A["业务代码"] -->|"borrowConnection"| B["SimpleSftpPool"]
-    A -->|"returnConnection"| B
-    B -->|"管理"| C["ArrayBlockingQueue"]
-    B -->|"委托"| D["SftpConnectionFactory"]
-    D -->|"创建/销毁/验证"| E["JSch Session + ChannelSftp"]
+flowchart LR
+    App(["<b>业务代码</b><br/>调用方"])
 
-    style B fill:#c8e6c9,stroke:#333,color:#000
-    style D fill:#bbdefb,stroke:#333,color:#000
-    style E fill:#ffccbc,stroke:#333,color:#000
+    subgraph PoolLayer["连接池管理层"]
+        Pool["<b>SimpleSftpPool</b><br/>对外门面 · 借还调度"]
+        Queue[("<b>ArrayBlockingQueue</b><br/>空闲连接缓冲队列")]
+        Factory["<b>SftpConnectionFactory</b><br/>连接生命周期工厂"]
+    end
+
+    Transport[["<b>JSch Session + ChannelSftp</b><br/>底层 SSH / SFTP 通道"]]
+
+    App -->|"① borrowConnection()"| Pool
+    App -.->|"② returnConnection()"| Pool
+    Pool <-->|"存取空闲连接"| Queue
+    Pool -->|"委托管理"| Factory
+    Factory -->|"创建 / 验证 / 销毁"| Transport
+
+    classDef caller fill:#e3f2fd,stroke:#3b96e8,stroke-width:1.5px,color:#134670
+    classDef core fill:#c8e6c9,stroke:#34a873,stroke-width:1.5px,color:#145235
+    classDef storage fill:#e0f2f1,stroke:#28b5a6,stroke-width:1.5px,color:#114b46
+    classDef factory fill:#f3e5f5,stroke:#8b6ce8,stroke-width:1.5px,color:#44238a
+    classDef infra fill:#ffccbc,stroke:#e27358,stroke-width:1.5px,color:#7c2614
+
+    class App caller
+    class Pool core
+    class Queue storage
+    class Factory factory
+    class Transport infra
 ```
 
 <details>
@@ -631,3 +649,4 @@ Spring 的 prototype scope 每次注入都创建新实例，但**不负责销毁
 |------|------|------|
 | v1.0 | 2026-03-23 | 初始版本 |
 | v1.1 | 2026-04-17 | 为 3 个 Mermaid 图表追加 Chiikawa 风格插图（m2c-pipeline 生成） |
+| v1.2 | 2026-12-17 | 优化手动连接池设计思路 Mermaid 架构图分层与视觉样式 |
