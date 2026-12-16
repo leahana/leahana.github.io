@@ -124,10 +124,3 @@ css_compressor: cssnano
 #   branch: gh-pages
 #   message: '更新'
 # Note: 使用 GitHub Actions 自动部署，不再需要手动 hexo deploy
-
-# Mermaid
-mermaid:
-  enable: true
-  version: 'latest'
-  theme: default
-  cdn: https://cdn.jsdmirror.com/npm/mermaid@latest/dist/
