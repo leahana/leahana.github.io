@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh">
+    <head>
+  <!-- 元数据 -->
+  <meta charset="utf-8">
+  
+  
+  <title>2026 下半年个人开发者最值得用的 AI 编程演进（2026.7–12） | MamimiJa Nai</title>
+  
+    <link rel="canonical" href="https://leahana.github.io/2026/12/16/tech/ai/2026-12-17-ai-coding-evolution-2026-h2/">
+  
+  <meta name="author" content="Mamimi" />
+  <meta http-equiv="Cache-Control" content="no-transform" />
+  <meta http-equiv="Cache-Control" content="no-siteapp" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="robots" content="index,follow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="format-detection" content="telphone=no, email=no" />
+  
+    <meta name="keywords" content="2026, AI Coding, Agent, Claude Code, Codex, Gemini CLI, OpenCode" />
+  
+  <meta name="description" content="基于官方一手更新记录，系统梳理 2026.7–12 Codex、Claude Code、Gemini CLI 与 OpenCode 对个人开发者最具实用价值的演进趋势、落地组合与受限边界。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026 下半年个人开发者最值得用的 AI 编程演进（2026.7–12）">
+<meta property="og:url" content="https://leahana.github.io/2026/12/16/tech/ai/2026-12-17-ai-coding-evolution-2026-h2/index.html">
+<meta property="og:site_name" content="MamimiJa Nai">
+<meta property="og:description" content="基于官方一手更新记录，系统梳理 2026.7–12 Codex、Claude Code、Gemini CLI 与 OpenCode 对个人开发者最具实用价值的演进趋势、落地组合与受限边界。">
+<meta property="og:locale">
+<meta property="article:published_time" content="2026-12-16T12:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-17T19:35:10.867Z">
+<meta property="article:author" content="Mamimi">
+<meta property="article:tag" content="2026">
+<meta property="article:tag" content="AI Coding">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="Codex">
+<meta property="article:tag" content="Gemini CLI">
+<meta property="article:tag" content="OpenCode">
+<meta name="twitter:card" content="summary">
+  
+  <!-- JSON-LD 结构化数据 -->
+  
+  
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"2026 下半年个人开发者最值得用的 AI 编程演进（2026.7–12）","description":"基于官方一手更新记录，系统梳理 2026.7–12 Codex、Claude Code、Gemini CLI 与 OpenCode 对个人开发者最具实用价值的演进趋势、落地组合与受限边界。","image":"https://leahana.github.io/images/theme/Mamimi.JPG","author":{"@type":"Person","name":"Mamimi"},"publisher":{"@type":"Organization","name":"MamimiJa Nai","logo":{"@type":"ImageObject","url":"https://leahana.github.io/images/theme/Mamimi.JPG"}},"datePublished":"2026-12-16T12:00:00.000Z","dateModified":"2026-12-17T19:35:10.867Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://leahana.github.io/2026/12/16/tech/ai/2026-12-17-ai-coding-evolution-2026-h2/"}}
+    </script>
+  
+  <!-- Google Fonts (China Mirror: Cormorant Garamond, Noto Serif SC, Noto Sans SC, Rock Salt & JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Rock+Salt&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500&display=swap">
+  <!-- 关键 CSS 预加载 -->
+  <link rel="preload" href="/css/kr-core.min.css" as="style">
+  <link rel="preload" href="/css/kr-theme/light.min.css" as="style">
+  <link rel="preload" href="/css/kr-theme/dark.min.css" as="style">
+  <!-- 样式表文件 -->
+  <link rel="stylesheet" id="kratos-css" href="/css/kr-core.min.css" media="all">
+  <link rel="stylesheet" id="theme-light-css" href="/css/kr-theme/light.min.css" media="all">
+  <link rel="stylesheet" id="theme-dark-css" href="/css/kr-theme/dark.min.css" media="(prefers-color-scheme: dark)">
+  
+    <link rel="stylesheet"  id="highlight-css" href="/css/highlight/highlight.js/night-eighties.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/css/highlight/highlight.js/night-eighties.min.css"></noscript>
+  
+  <script src="/js/kr-theme.min.js"></script>
+  <!-- Mermaid 图表 Tab 交互与按需渲染 -->
+  <script defer src="/others/mermaid.js"></script>
+  <link rel="stylesheet"  id="fontawe-css" href="/vendors/font-awesome@4.7.0/css/font-awesome.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/font-awesome@4.7.0/css/font-awesome.min.css"></noscript>
+  
+    <link rel="stylesheet"  id="nprogress-css" href="/vendors/nprogress@0.2.0/nprogress.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/nprogress@0.2.0/nprogress.css"></noscript>
+  
+  
+    <link rel="stylesheet"  href="/vendors/viewerjs@1.11.6/dist/viewer.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/viewerjs@1.11.6/dist/viewer.min.css"></noscript>
+  
+  <!-- 预先加载的JS文件 -->
+  
+    <script src="/vendors/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+  
+  <!-- 自定义站点横幅和背景 -->
+  <style>
+    
+      .kratos-cover.kratos-cover-2 {
+        background-image: url('');
+      }
+      html[data-theme="dark"] .kratos-cover.kratos-cover-2 {
+        background-image: url('');
+      }
+    
+    
+      @media(min-width:768px) {
+        body.custom-background {
+          background-image: url('/images/theme/background.jpg');
+        }
+        html[data-theme="dark"] body.custom-background {
+          background-image: url('/images/theme/background.jpg');
+        }
+      }
+    
+    
+      .widget-kratos-about .photo-background {
+        background-image: url('/images/theme/avatar-bg.jpg');
+      }
+      html[data-theme="dark"] .widget-kratos-about .photo-background {
+        background-image: url('/images/theme/avatar-bg.jpg');
+      }
+    
+  </style>
+
+  <!-- 额外的追加注入项 -->
+  
+    <style>body.custom-background{background-image:url('/images/theme/background.jpg')!important;background-attachment:fixed!important;background-size:cover!important;background-position:center!important;}#kratos-widget-area .widget-kratos-about .photo-background{background-image:url('/images/theme/avatar-bg.jpg')!important;background-size:cover!important;background-position:35% 35%!important;background-repeat:no-repeat!important;}</style><link rel="stylesheet" href="/css/custom.css">
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+    <body class="custom-background">
+        <div id="kratos-wrapper">
+    <div id="kr-reading-progress" aria-hidden="true"><div class="kr-reading-progress-bar"></div></div>
+    <div id="kratos-page">
+        <div id="kratos-header">
+            <header id="kratos-desktop-topnav" class="kratos-topnav">
+                <div class="container">
+                    <div class="nav-header">
+                        <a class="kr-nav-brand" href="/">MamimiJa Nai</a>
+                        <nav id="kratos-menu-wrap">
+                            <ul id="kratos-primary-menu" class="sf-menu">
+                                
+                                    <li>
+                                        
+                                            <a href="/">
+                                        
+                                            
+                                                <i class="fa fa-home"></i>
+                                            
+                                            首页
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/archives">
+                                        
+                                            
+                                                <i class="fa fa-archive"></i>
+                                            
+                                            归档
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/categories">
+                                        
+                                            
+                                                <i class="fa fa-folder-open"></i>
+                                            
+                                            分类
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/tags">
+                                        
+                                            
+                                                <i class="fa fa-tags"></i>
+                                            
+                                            标签
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/search">
+                                        
+                                            
+                                                <i class="fa fa-search"></i>
+                                            
+                                            搜索
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a>
+                                        
+                                            
+                                                <i class="fa fa-th-list"></i>
+                                            
+                                            更多
+                                        </a>
+                                        
+                                            <ul class="sub-menu">
+                                                
+                                                    <li>
+                                                        <a href="/about">
+                                                            
+                                                                <i class="fa fa-user"></i>
+                                                            
+                                                            关于我
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li>
+                                                        <a href="/links">
+                                                            
+                                                                <i class="fa fa-link"></i>
+                                                            
+                                                            友情链接
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        
+                                    </li>
+                                
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </header>
+            <header id="kratos-mobile-topnav" class="kratos-topnav">
+                <div class="container">
+                    <div class="color-logo"><a href="/">MamimiJa Nai</a></div>
+                    <div id="kratos-nav-toggle-wrapper" class="nav-toggle">
+                        <a id="kratos-nav-toggle" class="kratos-nav-toggle">
+                            <i></i>
+                        </a>
+                    </div>
+                </div>
+            </header>
+        </div>
+        <div class="kratos-start kratos-hero-2">
+            <!-- <div class="kratos-overlay"></div> -->
+            <div class="kratos-cover kratos-cover-2 text-center">
+                <div class="kr-hero-scrim" aria-hidden="true"></div>
+                <div class="desc desc2 animate-box">
+                    <a class="kr-hero-title-link" href="/">
+                        <h2 class="kr-hero-title">MamimiJa Nai</h2>
+                    </a>
+                    <div class="kr-hero-subtitle-pill">
+                        <span id="kr-hero-subtitle" data-subtitle="Never Knows Best">Never Knows Best</span>
+                    </div>
+                </div>
+                <a class="kr-hero-scroll-cue" href="#kratos-blog-post" aria-label="向下浏览">
+                    <i class="fa fa-angle-down"></i>
+                </a>
+            </div>
+        </div>
+
+        <div id="kratos-blog-post">
+            <div class="container">
+                <div id="main" class="row">
+
+
+        
+
+        
+
+            
+
+            <section class="kr-main-col col-md-12 kr-post-main">
+
+        
+
+            <article itemscope itemtype="https://schema.org/Article">
+    <link itemprop="mainEntityOfPage" href="https://leahana.github.io/2026/12/16/tech/ai/2026-12-17-ai-coding-evolution-2026-h2/">
+    <div class="kratos-hentry kratos-page-inner clearfix">
+        <header class="kratos-page-header">
+            
+                <h1 class="kratos-page-title text-center" itemprop="name headline">2026 下半年个人开发者最值得用的 AI 编程演进（2026.7–12）</h1>
+            
+            <ul class="kratos-page-meta text-center">
+                <li><time datetime="2026-12-16T12:00:00.000Z" itemprop="datePublished"><i class="fa fa-calendar"></i> 2026-12-16</time></li>
+                <li itemprop="author" itemscope itemtype="https://schema.org/Person">
+                    <i class="fa fa-user"></i> 作者 <span itemprop="name">Mamimi</span>
+                </li>
+                
+                    
+                    
+                    <li>
+                        <i class="fa fa-edit"></i> 
+                        
+                            ~8.51K
+                        
+                        字
+                    </li>
+                    <li>
+                        <i class="fa fa-clock-o"></i> 约 21 分钟
+                    </li>
+                
+                
+                
+            </ul>
+        </header>
+        <div class="kratos-page-content kr-post">
+            
+            
+            
+                <div class="kratos-post-inner-toc toc-div-class" >
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%BC%94%E8%BF%9B%E6%80%BB%E8%A7%88%EF%BC%9A2026-%E4%B8%8B%E5%8D%8A%E5%B9%B4%E7%9A%84%E6%A0%B8%E5%BF%83%E4%B8%BB%E7%BA%BF"><span class="toc-number">1.</span> <span class="toc-text">演进总览：2026 下半年的核心主线</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E5%A4%A7%E5%B7%A5%E5%85%B7-H2-%E8%83%BD%E5%8A%9B%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94"><span class="toc-number">2.</span> <span class="toc-text">四大工具 H2 能力横向对比</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%AA%E4%BA%BA%E5%BC%80%E5%8F%91%E8%80%85%E6%9C%80%E5%80%BC%E5%BE%97%E7%94%A8%E7%9A%84%E5%AE%9E%E6%88%98%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95"><span class="toc-number">3.</span> <span class="toc-text">个人开发者最值得用的实战落地清单</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%97%A5%E5%B8%B8%E7%BC%96%E7%A0%81%E4%B8%8E%E4%BD%8E%E6%88%90%E6%9C%AC%E9%AB%98%E6%80%A7%E4%BB%B7%E6%AF%94%E4%B8%BB%E5%8A%9B%E5%88%87%E6%8D%A2"><span class="toc-number">3.1.</span> <span class="toc-text">1. 日常编码与低成本高性价比主力切换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%B7%A8%E6%96%87%E4%BB%B6%E9%87%8D%E6%9E%84%E4%B8%8E%E9%9A%94%E7%A6%BB%E5%B9%B6%E8%A1%8C"><span class="toc-number">3.2.</span> <span class="toc-text">2. 跨文件重构与隔离并行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%9C%AC%E5%9C%B0%E6%8F%90%E4%BA%A4%E5%89%8D%E8%87%AA%E5%AE%A1%E4%B8%8E%E8%A7%84%E5%88%99%E6%B2%89%E6%B7%80"><span class="toc-number">3.3.</span> <span class="toc-text">3. 本地提交前自审与规则沉淀</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E9%95%BF%E8%80%97%E6%97%B6%E4%BB%BB%E5%8A%A1%E4%B8%8E%E4%BA%8B%E4%BB%B6%E5%94%A4%E9%86%92%EF%BC%88%E5%91%8A%E5%88%AB%E6%AD%BB%E7%9B%AF%E7%BB%88%E7%AB%AF%EF%BC%89"><span class="toc-number">3.4.</span> <span class="toc-text">4. 长耗时任务与事件唤醒（告别死盯终端）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%99%90%E5%88%B6%E4%B8%8E%E6%9D%A5%E6%BA%90%E7%BC%BA%E5%8F%A3%E6%B8%85%E5%8D%95"><span class="toc-number">4.</span> <span class="toc-text">限制与来源缺口清单</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%A5%97%E9%A4%90%E3%80%81%E5%9C%B0%E5%8C%BA%E3%80%81%E9%A2%84%E8%A7%88%E3%80%81Credits-%E4%B8%8E%E7%AE%A1%E7%90%86%E5%91%98%E9%99%90%E5%88%B6%E6%B1%87%E6%80%BB"><span class="toc-number">4.1.</span> <span class="toc-text">1. 套餐、地区、预览、Credits 与管理员限制汇总</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%AE%98%E6%96%B9%E6%9D%A5%E6%BA%90%E7%BC%BA%E5%8F%A3%E4%B8%8E-Q2-%E8%A1%94%E6%8E%A5%E8%AF%B4%E6%98%8E"><span class="toc-number">4.2.</span> <span class="toc-text">2. 官方来源缺口与 Q2 衔接说明</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%84%E5%B7%A5%E5%85%B7%E5%AE%8C%E6%95%B4%E8%BF%BD%E8%B8%AA%E4%B8%8E%E5%AE%98%E6%96%B9%E4%BF%A1%E6%BA%90"><span class="toc-number">5.</span> <span class="toc-text">各工具完整追踪与官方信源</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BB%E8%A6%81%E5%AE%98%E6%96%B9%E5%8F%82%E8%80%83%E6%BA%90"><span class="toc-number">5.1.</span> <span class="toc-text">主要官方参考源</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95"><span class="toc-number">6.</span> <span class="toc-text">更新记录</span></a></li></ol>
+                </div>
+            
+            <hr />
+            <div itemprop="articleBody"><blockquote>
+<p>本文基于四大主力工具截至 <strong>2026-12-17</strong> 的官方 Release Notes、Changelog 与官方文档整理，聚焦<strong>个人开发者真正能提升日常研发杠杆率</strong>的演进与避坑边界，不做流水账式版本搬运。</p>
+</blockquote>
+<hr>
+<h2 id="演进总览：2026-下半年的核心主线"><a href="#演进总览：2026-下半年的核心主线" class="headerlink" title="演进总览：2026 下半年的核心主线"></a>演进总览：2026 下半年的核心主线</h2><p>2026 年 7 月至 12 月，AI 编程工具的演进重心从“单轮补全与命令执行”，全面转向**“长程目标闭环 + 缓存与上下文经济学 + 本地&#x2F;桌面自审 + 产品形态分化”**四条主线：</p>
+<div class="kr-diagram-card">
+  <div class="kr-diagram-tabs-header">
+    <div class="kr-diagram-tablist">
+      <span class="kr-diagram-badge">📐 流程图</span>
+    </div>
+    <div class="kr-diagram-actions">
+      <button type="button" class="kr-diagram-zoom" title="放大查看流程图">放大</button>
+      <button type="button" class="kr-diagram-copy" title="复制 Mermaid 源码">复制源码</button>
+    </div>
+  </div>
+  <div class="kr-mermaid-host" data-auto-render="true" data-mermaid-src="flowchart LR&#10;    A[&quot;2026 H2 个人开发者演进主线&quot;] --&gt; B[&quot;长程目标闭环：/goal、Persistent、Automations、DAG&quot;]&#10;    A --&gt; C[&quot;上下文与缓存经济学：1M 窗口、Cache 修复、Code Mode&quot;]&#10;    A --&gt; D[&quot;自审与事件协同：REVIEW.md、MCP Events、Desktop Browser&quot;]&#10;    A --&gt; E[&quot;格局重构与门槛分化：OmO 独立、OpenCode 2.0、Gemini CLI 企业化&quot;]"><div class="kr-mermaid-status">流程图加载中...</div></div>
+</div>
+
+<ol>
+<li><p><strong>从“一问一答”到目标驱动的自主闭环</strong>：</p>
+<ul>
+<li><strong>Codex</strong>（<code>rust-v0.178.0</code>，<code>2026-12-15</code>）将早期 <code>/goal</code> 演进为结合 <code>GPT-6.3 Astra</code> 的 <strong>Persistent mode</strong>（<code>/persistent</code>），在 <code>Resting</code> 等待期不消耗模型 token，并允许按 <code>Tab</code> 随时在睡眠期引导本轮；</li>
+<li><strong>Claude Code</strong> 在 <code>/goal</code> 与 <code>/loop</code>（<code>v2.1.248</code> 全面开放至 Bedrock&#x2F;Vertex&#x2F;Foundry）之外，于 <code>v2.1.345</code> 支持 <code>/workflows</code> 断点按 <code>p</code> 恢复失败或停止的编排，并把并发 subagent 上限扩至 64；</li>
+<li><strong>OpenCode 2.0</strong>（<code>v2.2.1 ~ v2.4.0</code>）一口气补齐 <code>/goal &lt;objective&gt;</code>、<code>/automation</code> 定时&#x2F;事件驱动、默认后台异步 subagents 与超时 Shell 自动转后台；</li>
+<li><strong>oh-my-openagent（OmO）</strong>（<code>v5.0.0</code>）则以 <code>mass ulw</code> 把复杂需求直接拆成跨模型 DAG 任务图，配合 <code>workpool</code> 保持温热 worker。</li>
+</ul>
+</li>
+<li><p><strong>上下文窗口普惠 1M 与 Prompt Cache 保鲜工程</strong>：</p>
+<ul>
+<li><strong>Claude Code</strong> 在 Q3–Q4 密集迭代 5.x 系列（<code>Opus 5</code> → <code>Fable 5.1</code> → <code>Opus 5.5</code> → <code>Sonnet 5.5</code> → <code>Haiku 5.5</code> → <code>Fable 5.2</code>），全系标配 <strong>1M 上下文</strong>，<code>Opus 5.5</code> 降至 <code>$4/$20</code> Mtok、<code>Sonnet 5.5</code> 降至 <code>$2/$10</code> Mtok（缓存读低至 <code>$0.20</code>）；</li>
+<li><strong>Codex</strong> 由 <code>GPT-5.4/5.5/5.6</code> 全面换代至 <code>GPT-6 / 6.1 / 6.2 / 6.3</code>（其中 <code>GPT-6.2 Sol</code> 在 Codex 拥有 500K 默认窗口并提升同套餐可完成任务量）；</li>
+<li>工程化细节同样决定账单：<strong>OpenCode <code>v2.3.2</code></strong> 修复了 <code>GPT-6.2</code> 系统提示词放在 <code>instructions</code> 字段导致无法命中缓存的问题，将 <code>gpt-6.2-sol</code> 单步未命中缓存 token 从约 14,000 降至 3；<strong>Claude Code <code>v2.1.248</code></strong> 修复 OAuth 小时级刷新重置缓存问题，并推出 <code>/cost</code> 缓存诊断行。</li>
+</ul>
+</li>
+<li><p><strong>代码自审、事件驱动与跨端桌面协同落地</strong>：</p>
+<ul>
+<li><strong>Claude Code</strong> 把 <code>/code-review</code> 转为后台 subagent 运行（<code>v2.1.218</code>），新增仓库&#x2F;目录级 <code>REVIEW.md</code>（<code>v2.1.333 ~ 334</code>）与 <code>/eval-builder</code> 回测工具（<code>v2.1.347</code>），并于 <code>v2.1.349</code> 推出 <strong>MCP 事件订阅 Beta</strong>（让构建完成等外部事件自动唤醒任务）；</li>
+<li><strong>Codex</strong> 并入 ChatGPT 桌面端（<code>26.707</code>），提供 PR Chat、多浏览器扩展（Edge&#x2F;Brave&#x2F;Opera&#x2F;Vivaldi）、WebMCP Site Tools、<code>codex --cloud</code> &#x2F; <code>codex exec --cloud</code>（替代已移除的 <code>codex cloud</code>）以及终端 <code>/diff</code> 并排预览；</li>
+<li><strong>OpenCode 2.0</strong> 内置持久化桌面浏览器（<code>v2.4.0</code>，可导入主流浏览器登录态与扩展）及 Code Mode 沙箱编程调用。</li>
+</ul>
+</li>
+<li><p><strong>生态格局重组：选型前必须先看清“谁还属于个人开发者”</strong>：</p>
+<ul>
+<li><strong>Google Gemini CLI 定位重大转变</strong>：虽然仍在稳定发版（<code>v0.74.0</code>，<code>2026-12-15</code>），但 Google 于 <code>2026-06-18</code> 将<strong>免费个人版与 Google AI Pro&#x2F;Ultra 迁移至 Antigravity CLI（<code>agy</code>）</strong>；Gemini CLI 现聚焦企业 <strong>Code Assist Standard&#x2F;Enterprise</strong>、Google Cloud <strong>Code Assist for GitHub</strong> 与付费 API&#x2F;Vertex key，且官方明示未针对 Gemini 4+ 调优。</li>
+<li><strong>OpenCode 与 OmO 正式分道扬镳</strong>：<code>oh-my-openagent</code> 于 <code>2026-09-26</code>（<code>v5.0.0</code>）脱离 OpenCode 插件模式独立为原生二进制 <strong>OmO Native（<code>omo</code>）</strong>，OpenCode v1 插件转入降级维护；而 OpenCode 自身进化为 <strong>2.0</strong>（<code>anomalyco/opencode</code>），并反过来在 <code>v2.2.3</code> 内置 <strong>Claude Agent</strong> provider 复用个人 Claude 订阅。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="四大工具-H2-能力横向对比"><a href="#四大工具-H2-能力横向对比" class="headerlink" title="四大工具 H2 能力横向对比"></a>四大工具 H2 能力横向对比</h2><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Codex（<code>0.143.0 ~ 0.178.0</code> &amp; App）</th>
+<th>Claude Code（<code>v2.1.198 ~ v2.1.350</code>）</th>
+<th>Gemini CLI（<code>v0.50.0 ~ v0.74.0</code>）</th>
+<th>OpenCode 2.0（<code>v1.17.13 ~ v2.5.1</code>） &amp; OmO（<code>v5.0 ~ v5.1.135</code>）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>主力模型与窗口</strong></td>
+<td><code>GPT-6.3 Astra</code>（272K 默认）、<code>GPT-6.2 Sol</code>（500K）、<code>GPT-6.1 Terra</code>（视觉&#x2F;操屏）</td>
+<td><code>Opus 5.5</code>、 <code>Sonnet 5.5</code>、<code>Haiku 5.5</code>、<code>Fable 5.2</code>（全系 1M 上下文）</td>
+<td>支持 <code>Gemini 3.8 Flash</code> &#x2F; <code>3.5 Flash Lite</code>；<strong>未针对 Gemini 4+ 调优</strong></td>
+<td>多模型路由：OpenCode 2.0 修复 <code>GPT-6.2</code> 缓存并支持直连 <strong>Claude Agent</strong>；OmO 接入 <code>GPT-6.3 Astra</code> &#x2F; <code>Opus 5.5</code> &#x2F; <code>Argon</code> 回退</td>
+</tr>
+<tr>
+<td><strong>长程自主执行</strong></td>
+<td><code>/goal</code> + <code>/persistent</code>（<code>Resting</code> 期零 token 消耗，<code>Tab</code> 随时介入）</td>
+<td><code>/goal</code>、<code>/loop</code>（含 Bedrock&#x2F;Vertex&#x2F;Foundry）、<code>/workflows</code>（<code>p</code> 键断点恢复）</td>
+<td>非交互模式下支持自主计划执行（<code>v0.63.0</code>）</td>
+<td>OpenCode：<code>/goal</code>、<code>/automation</code>、默认后台 subagents；OmO：<code>mass ulw</code> DAG 图编排 + <code>workpool</code></td>
+</tr>
+<tr>
+<td><strong>上下文与记忆</strong></td>
+<td><code>memory v2</code> 默认开启、支持 <code>/import</code> 外部记忆、500K&#x2F;272K 上下文</td>
+<td><code>/cost</code> 缓存诊断、1M 上下文、<code>MEMORY.md</code> 降级为参考建议（强规则放 <code>CLAUDE.md</code>）</td>
+<td>长会话 JSONL 与多部分工具输出内存优化（<code>v0.64</code>&#x2F;<code>v0.69</code>）</td>
+<td>OpenCode：<code>compaction.background</code> + 百分比 buffer；OmO：<strong>Kibitzer</strong> Git 仓库常驻旁路记忆 + Code Mode 批量合并读写</td>
+</tr>
+<tr>
+<td><strong>自审 &#x2F; 浏览器 &#x2F; 桌面</strong></td>
+<td>ChatGPT 桌面端合并、PR Chat、多浏览器扩展、WebMCP、终端并排 <code>/diff</code></td>
+<td>后台 <code>/code-review</code> + 目录级 <code>REVIEW.md</code> + <code>/eval-builder</code>；Pro&#x2F;Max&#x2F;Ultra 支持 <strong>MCP 事件 Beta</strong></td>
+<td>IDE 伴侣通过 stdio 桥接入容器沙箱（<code>v0.67.0</code>）；<code>/stats heatmap</code></td>
+<td>OpenCode 2.0 内置浏览器（可导登录态）、<code>generate_video</code>；OmO 原生含 <code>omowright</code> 浏览器与实验性桌面 <strong>Computer Use</strong></td>
+</tr>
+<tr>
+<td><strong>个人开发者准入门槛</strong></td>
+<td>Plus&#x2F;Pro&#x2F;Business 共享 ChatGPT &amp; Codex 额度；Ultrafast 限 Pro $200&#x2F;$500；API Key 不受退役限制</td>
+<td>Pro&#x2F;Max&#x2F;Ultra 享 Voice、MCP Events Beta、Remote Control、<code>--web</code> 等；API&#x2F;云厂商仅含本地核心 CLI</td>
+<td><strong>个人免费与 Google AI Pro&#x2F;Ultra 已于 <code>06-18</code> 停服迁至 <code>agy</code></strong>；仅剩付费 API&#x2F;Vertex&#x2F;企业 Code Assist</td>
+<td>开源免费自托管；各自支持复用个人 ChatGPT &#x2F; Claude &#x2F; Copilot 订阅或第三方网关；OmO 云账号体系尚未全量开放</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="个人开发者最值得用的实战落地清单"><a href="#个人开发者最值得用的实战落地清单" class="headerlink" title="个人开发者最值得用的实战落地清单"></a>个人开发者最值得用的实战落地清单</h2><h3 id="1-日常编码与低成本高性价比主力切换"><a href="#1-日常编码与低成本高性价比主力切换" class="headerlink" title="1. 日常编码与低成本高性价比主力切换"></a>1. 日常编码与低成本高性价比主力切换</h3><ul>
+<li><strong>Claude Code</strong>：首选 <code>claude-sonnet-5-5</code>（<code>$2/$10</code> Mtok）做日常开发，遇到复杂跨模块架构切 <code>claude-opus-5-5</code>（<code>$4/$20</code> Mtok），并随时用 <code>/cost</code> 检查缓存命中率：</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/model claude-sonnet-5-5</span><br><span class="line">/cost</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>Codex</strong>：2026-12 起 <code>GPT-5.4 / 5.5 / 5.6</code> 已在 ChatGPT 登录路径逐步退役或移出选择器；日常编码推荐 <strong>GPT-6.2 Sol</strong>（500K 窗口、同套餐任务数更高），高难度排障与 Persistent 任务选 <strong>GPT-6.3 Astra</strong>：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">codex --model gpt-6.2-sol</span><br><span class="line">codex --model gpt-6.3-astra</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-跨文件重构与隔离并行"><a href="#2-跨文件重构与隔离并行" class="headerlink" title="2. 跨文件重构与隔离并行"></a>2. 跨文件重构与隔离并行</h3><ul>
+<li><strong>Codex CLI</strong>（<code>0.156.0+</code> 默认启用 worktree，并可配合 <code>/presets</code> 保存高频模板）：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">codex --worktree <span class="string">&quot;拆分子模块并补全回归测试&quot;</span></span><br><span class="line"><span class="comment"># 提示：旧参数 --full-auto 已于 0.147.0 移除，脚本请改用 --sandbox workspace-write</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>OpenCode 2.0</strong>：脚本或 CI 批量任务推荐用 <code>--worktree</code> + <code>--archived</code> 隔离现场且不污染主会话列表；同时利用 <code>v2.5.0</code> 的跨目录远程 MCP 连接池减少本地僵尸进程：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">opencode run -w --archived <span class="string">&quot;修复类型校验并补充单测&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="3-本地提交前自审与规则沉淀"><a href="#3-本地提交前自审与规则沉淀" class="headerlink" title="3. 本地提交前自审与规则沉淀"></a>3. 本地提交前自审与规则沉淀</h3><ul>
+<li><strong>Claude Code</strong>：在仓库根目录或核心子目录维护 <code>REVIEW.md</code>，把团队或个人踩坑规范写进去；需要检验规则误报率时，使用付费订阅 Beta 命令 <code>/eval-builder</code> 对历史 PR 回测：</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">/code-review                  # 后台运行，聚焦实质 Bug</span><br><span class="line">/code-review --include-nits   # 展开细节与历史问题</span><br><span class="line">/eval-builder                 # 验证 REVIEW.md 有效性（付费订阅 Beta）</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>Codex</strong>：结合 <code>0.174.0+</code> 终端并排 <code>/diff</code>、<code>/copy</code> 块级复制以及桌面端 PR Chat 行内评审，减少在编辑器与终端之间来回切窗。</li>
+</ul>
+<h3 id="4-长耗时任务与事件唤醒（告别死盯终端）"><a href="#4-长耗时任务与事件唤醒（告别死盯终端）" class="headerlink" title="4. 长耗时任务与事件唤醒（告别死盯终端）"></a>4. 长耗时任务与事件唤醒（告别死盯终端）</h3><ul>
+<li><strong>Codex Persistent 模式</strong>（<code>0.178.0+</code>，<code>GPT-6.3 Astra</code>）：适合需要“写完→跑测试→按失败再改→等待外部评论”的多阶段任务，空闲期显示 <code>Resting</code> 不烧额度，需要插话时直接按 <code>Tab</code>：</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/goal</span><br><span class="line"># 或 /persistent 开启持续模式；密切关注 /status 的 70% / 85% 月度消费预警</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>Claude Code MCP 事件订阅</strong>（<code>v2.1.345+</code>，Pro&#x2F;Max&#x2F;Ultra Public Beta，需 HTTP MCP 且非 <code>bypassPermissions</code>&#x2F;<code>dontAsk</code>）：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude</span><br><span class="line"><span class="comment"># 对话内订阅如：&quot;Subscribe to build.finished for the main branch&quot;</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>OmO Native（<code>omo</code>）多模型编排与记忆</strong>：如果你同时拥有多个订阅（如 Claude + ChatGPT + Copilot），可用 <code>omo setup</code> 从旧版 OpenCode 无损迁移，并用 <code>mass ulw</code> 启动 DAG 并行编排与 Kibitzer 记忆：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">bunx oh-my-openagent install --platform=native</span><br><span class="line">omo setup</span><br><span class="line">omo doctor --models</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="限制与来源缺口清单"><a href="#限制与来源缺口清单" class="headerlink" title="限制与来源缺口清单"></a>限制与来源缺口清单</h2><h3 id="1-套餐、地区、预览、Credits-与管理员限制汇总"><a href="#1-套餐、地区、预览、Credits-与管理员限制汇总" class="headerlink" title="1. 套餐、地区、预览、Credits 与管理员限制汇总"></a>1. 套餐、地区、预览、Credits 与管理员限制汇总</h3><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>受限能力</th>
+<th>具体限制条件（以官方原文为准）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Codex</strong></td>
+<td><strong>Ultrafast 模式</strong></td>
+<td>限 <strong>Pro $200</strong>（仅 <code>GPT-6.2 Sol</code>）、<strong>Pro $500</strong>（<code>6.2 Sol</code> &amp; <code>Astra</code>）及合规企业&#x2F;教育版（管理员默认关闭）；<code>GPT-6.2</code> 仅<strong>美国</strong>数据驻留，<code>GPT-6.1 Sol</code> 覆盖美&#x2F;欧（EEA+CH）。</td>
+</tr>
+<tr>
+<td><strong>Codex</strong></td>
+<td><strong>Composer predictions &#x2F; Terra &#x2F; 额度</strong></td>
+<td>Composer 预测（Beta）限 ≥18 岁个人 Pro 本地&#x2F;SSH 会话；<code>GPT-6.1 Terra</code> 不支持 Chat 模式与 UAE 驻留；<code>12-14</code> 起 Plus&#x2F;Pro&#x2F;Business 共享 ChatGPT 与 Codex 额度；企业可禁用本地会话。</td>
+</tr>
+<tr>
+<td><strong>Codex</strong></td>
+<td><strong>模型退役</strong></td>
+<td>ChatGPT 登录路径已于 <code>08-31</code> 退役 <code>GPT-5.4/5.4 mini</code>、<code>09-14</code> 停服 <code>5.3-Codex-Spark</code>、<code>10-14</code> 退役 <code>GPT-5.5</code>、<code>12-02</code> 移除 <code>GPT-5.6 Sol/Terra</code>（<code>12-23</code> 强制切换）；<strong>API Key 路径不受影响</strong>。</td>
+</tr>
+<tr>
+<td><strong>Claude Code</strong></td>
+<td><strong>订阅专属能力</strong></td>
+<td><strong>Voice</strong>（仅 <code>claude.ai</code> 订阅 + 本地麦克风&#x2F;WSLg）、<strong>MCP Events Beta</strong>（仅 Pro&#x2F;Max&#x2F;Ultra，Team&#x2F;Enterprise 暂不支持，限 HTTP MCP 与非 <code>bypassPermissions</code>&#x2F;<code>dontAsk</code>）、<strong>Remote Control</strong>、<strong>&#x2F;ultrareview</strong>、<strong>&#x2F;eval-builder</strong>（Beta）及 <strong><code>claude mcp add --web</code></strong> 均不支持纯 API Key 或 Bedrock&#x2F;Vertex&#x2F;Foundry。</td>
+</tr>
+<tr>
+<td><strong>Claude Code</strong></td>
+<td><strong>组织管理员能力</strong></td>
+<td>GitHub PR 自动 <strong>Code Review &#x2F; PR Steward &#x2F; Approvals</strong> 仅限 Team&#x2F;Enterprise 且排除 Zero Data Retention 组织；<code>Opus 4.8</code> fast mode 已于 <code>2026-11-30</code> 移除。</td>
+</tr>
+<tr>
+<td><strong>Gemini CLI</strong></td>
+<td><strong>个人开发者准入限制</strong></td>
+<td>个人免费版与 <strong>Google AI Pro&#x2F;Ultra</strong> 已于 <code>2026-06-18</code> 停止服务并迁往 <strong>Antigravity CLI（<code>agy</code>）</strong>；Gemini CLI 仅保留企业 Code Assist、Code Assist for GitHub 及付费 API&#x2F;Vertex key，且<strong>未针对 Gemini 4+ 调优</strong>。</td>
+</tr>
+<tr>
+<td><strong>OpenCode &amp; OmO</strong></td>
+<td><strong>拆分与环境门控</strong></td>
+<td>OmO <code>v5.0.0</code> 起对 OpenCode v1 插件降级维护；OpenCode 2.0 需手动 <code>opencode upgrade --major</code>，已下线 Session sharing，Copilot 弃用 <code>GITHUB_TOKEN</code>；OmO <code>Computer Use</code> 为实验性，不支持 Linux&#x2F;Win ARM64；OmO 云账号体系（<code>omo login</code>）仅先对无桌面端设备恢复。</td>
+</tr>
+</tbody></table>
+<h3 id="2-官方来源缺口与-Q2-衔接说明"><a href="#2-官方来源缺口与-Q2-衔接说明" class="headerlink" title="2. 官方来源缺口与 Q2 衔接说明"></a>2. 官方来源缺口与 Q2 衔接说明</h3><ul>
+<li><strong>Q2 尾部基线衔接</strong>：本文聚焦 <code>2026-07-01 ~ 2026-12-17</code>；<code>4 月下旬 ~ 6 月</code> 的前置变更（如 Codex <code>GPT-5.6</code> 上线与 5 月 <code>Goal mode</code>、Claude Code <code>Sonnet 5</code> 与 <code>Auto mode</code>、Gemini CLI <code>6 月 18 日</code> 迁移生效、OpenCode 迁移至 <code>anomalyco/opencode</code> 与 OmO <code>v4.0 ~ v4.13</code>）仅作必要的上下文锚定，未在追踪文档中回写整个 Q2。</li>
+<li><strong>已知官方源缺口</strong>：<ol>
+<li><code>developers.openai.com/codex/changelog</code> 已重定向至 <code>learn.chatgpt.com/docs/changelog</code>，且 GitHub API <code>openai/codex/releases?page=3</code> 持续超时，早期 Q3（<code>v0.140 ~ v0.142.5</code>）通过 GitHub 网页版 tag 页核验日期，<code>v0.143.0 ~ v0.178.0</code> 全部由直接 Release API JSON 核验；</li>
+<li>Claude Code <code>v2.1.350</code>（<code>2026-12-16</code>）仅提供概览性修复说明，最新具体功能条目截至同日 <code>v2.1.349</code>；原 <code>docs.anthropic.com</code> 更新日志入口已归并至 <code>code.claude.com/docs/en/changelog</code>；</li>
+<li><code>geminicli.com/changelog</code> 返回 HTTP 404，官方入口已改为 <code>geminicli.com/docs/changelogs/</code>；</li>
+<li><code>anomalyco/opencode</code> 的公开 Release 列表未包含 <code>v2.0.0</code> &#x2F; <code>v2.1.0</code> 标签（v2 公开标签自 <code>v2.2.0</code> 起步）。</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h2 id="各工具完整追踪与官方信源"><a href="#各工具完整追踪与官方信源" class="headerlink" title="各工具完整追踪与官方信源"></a>各工具完整追踪与官方信源</h2><p>更多逐批次版本细节、命令示例与完整修复清单，请查阅以下持续维护的追踪文章：</p>
+<ul>
+<li><a href="/2026/04/12/tech/tools/tracking/2026-04-13-codex-update-tracking/" title="Codex 更新追踪">Codex 更新追踪</a></li>
+<li><a href="/2026/04/12/tech/tools/tracking/2026-04-13-claude-code-update-tracking/" title="Claude Code 更新追踪">Claude Code 更新追踪</a></li>
+<li><a href="/2026/04/14/tech/tools/tracking/2026-04-15-gemini-cli-update-tracking/" title="Google Gemini CLI 更新追踪">Google Gemini CLI 更新追踪</a></li>
+<li><a href="/2026/04/12/tech/tools/tracking/2026-04-13-opencode-update-tracking/" title="OpenCode &amp; oh-my-openagent 更新追踪">OpenCode &amp; oh-my-openagent 更新追踪</a></li>
+</ul>
+<h3 id="主要官方参考源"><a href="#主要官方参考源" class="headerlink" title="主要官方参考源"></a>主要官方参考源</h3><ul>
+<li>Codex：<a target="_blank" rel="noopener" href="https://github.com/openai/codex/releases">GitHub Releases (<code>openai/codex</code>)</a>、<a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/changelog">ChatGPT &amp; Codex Changelog</a>、<a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/models">Models</a>、<a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/agent-configuration/speed">Fast &amp; Ultrafast Modes</a>、<a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/long-running-work">Long-running work</a></li>
+<li>Claude Code：<a target="_blank" rel="noopener" href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">GitHub <code>CHANGELOG.md</code></a>、<a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/changelog">Claude Code Changelog</a>、<a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/feature-availability">Feature Availability</a>、<a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/mcp">MCP Events</a>、<a target="_blank" rel="noopener" href="https://code.claude.com/docs/en/voice-dictation">Voice Dictation</a></li>
+<li>Gemini CLI：<a target="_blank" rel="noopener" href="https://github.com/google-gemini/gemini-cli/releases">GitHub Releases (<code>google-gemini/gemini-cli</code>)</a>、<a target="_blank" rel="noopener" href="https://www.geminicli.com/docs/changelogs/">Gemini CLI Changelogs</a>、<a target="_blank" rel="noopener" href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/">Transitioning Gemini CLI to Antigravity CLI</a></li>
+<li>OpenCode &amp; OmO：<a target="_blank" rel="noopener" href="https://github.com/anomalyco/opencode/releases">OpenCode Releases (<code>anomalyco/opencode</code>)</a>、<a target="_blank" rel="noopener" href="https://opencode.ai/docs">OpenCode Docs</a>、<a target="_blank" rel="noopener" href="https://github.com/code-yeongyu/oh-my-openagent/releases">OmO Releases (<code>code-yeongyu/oh-my-openagent</code>)</a>、<a target="_blank" rel="noopener" href="https://github.com/code-yeongyu/oh-my-openagent/blob/dev/docs/guide/migrating-from-opencode.md">Migrating from OpenCode</a></li>
+</ul>
+<hr>
+<h2 id="更新记录"><a href="#更新记录" class="headerlink" title="更新记录"></a>更新记录</h2><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v1.0</td>
+<td>2026-12-17</td>
+<td>初始版本，整理 2026.7–12 四大 AI 编程工具面向个人开发者的核心演进与限制清单</td>
+</tr>
+</tbody></table>
+</div>
+        </div>
+        
+        <footer class="kratos-entry-footer clearfix">
+            
+            
+            
+                <div class="post-actions text-center clearfix" id="post-actions">
+                
+                    <a class="donate" href="javascript:;" onclick="krOpenDonateModal()"><i class="fa fa-bitcoin"></i> 打赏</a>
+                
+                
+                </div>
+            
+            <div class="footer-tag clearfix">
+                <div class="pull-left">
+                <i class="fa fa-tags"></i>
+                    <a class="tag-none-link" href="/tags/2026/" rel="tag">2026</a>, <a class="tag-none-link" href="/tags/AI-Coding/" rel="tag">AI Coding</a>, <a class="tag-none-link" href="/tags/Agent/" rel="tag">Agent</a>, <a class="tag-none-link" href="/tags/Claude-Code/" rel="tag">Claude Code</a>, <a class="tag-none-link" href="/tags/Codex/" rel="tag">Codex</a>, <a class="tag-none-link" href="/tags/Gemini-CLI/" rel="tag">Gemini CLI</a>, <a class="tag-none-link" href="/tags/OpenCode/" rel="tag">OpenCode</a>
+                </div>
+                <div class="pull-date">
+                    <time datetime="2026-12-17T19:35:10.867Z" itemprop="dateModified">最后编辑：2026-12-18</time>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    
+        <div class="kr-floating-toc-wrap">
+            <button type="button" id="kr-toc-toggle" class="kr-floating-toc-btn" title="文章目录" aria-label="展开或收起文章目录" aria-expanded="false" aria-controls="krw-toc">
+                <span class="fa fa-list-ul"></span>
+            </button>
+            <aside id="krw-toc" class="kr-floating-toc widget widget-kratos-toc clearfix toc-div-class" aria-hidden="true">
+                <h4 class="widget-title no-after">
+                    <i class="fa fa-compass"></i>
+                    文章目录
+                    <button type="button" class="kr-floating-toc-close" aria-label="关闭目录"><i class="fa fa-times"></i></button>
+                    <span class="toc-progress-bar" role="progressbar" aria-label="阅读进度："></span>
+                </h4>
+                <div class="textwidget">
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%BC%94%E8%BF%9B%E6%80%BB%E8%A7%88%EF%BC%9A2026-%E4%B8%8B%E5%8D%8A%E5%B9%B4%E7%9A%84%E6%A0%B8%E5%BF%83%E4%B8%BB%E7%BA%BF"><span class="toc-number">1.</span> <span class="toc-text">演进总览：2026 下半年的核心主线</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E5%A4%A7%E5%B7%A5%E5%85%B7-H2-%E8%83%BD%E5%8A%9B%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94"><span class="toc-number">2.</span> <span class="toc-text">四大工具 H2 能力横向对比</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%AA%E4%BA%BA%E5%BC%80%E5%8F%91%E8%80%85%E6%9C%80%E5%80%BC%E5%BE%97%E7%94%A8%E7%9A%84%E5%AE%9E%E6%88%98%E8%90%BD%E5%9C%B0%E6%B8%85%E5%8D%95"><span class="toc-number">3.</span> <span class="toc-text">个人开发者最值得用的实战落地清单</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%97%A5%E5%B8%B8%E7%BC%96%E7%A0%81%E4%B8%8E%E4%BD%8E%E6%88%90%E6%9C%AC%E9%AB%98%E6%80%A7%E4%BB%B7%E6%AF%94%E4%B8%BB%E5%8A%9B%E5%88%87%E6%8D%A2"><span class="toc-number">3.1.</span> <span class="toc-text">1. 日常编码与低成本高性价比主力切换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%B7%A8%E6%96%87%E4%BB%B6%E9%87%8D%E6%9E%84%E4%B8%8E%E9%9A%94%E7%A6%BB%E5%B9%B6%E8%A1%8C"><span class="toc-number">3.2.</span> <span class="toc-text">2. 跨文件重构与隔离并行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%9C%AC%E5%9C%B0%E6%8F%90%E4%BA%A4%E5%89%8D%E8%87%AA%E5%AE%A1%E4%B8%8E%E8%A7%84%E5%88%99%E6%B2%89%E6%B7%80"><span class="toc-number">3.3.</span> <span class="toc-text">3. 本地提交前自审与规则沉淀</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E9%95%BF%E8%80%97%E6%97%B6%E4%BB%BB%E5%8A%A1%E4%B8%8E%E4%BA%8B%E4%BB%B6%E5%94%A4%E9%86%92%EF%BC%88%E5%91%8A%E5%88%AB%E6%AD%BB%E7%9B%AF%E7%BB%88%E7%AB%AF%EF%BC%89"><span class="toc-number">3.4.</span> <span class="toc-text">4. 长耗时任务与事件唤醒（告别死盯终端）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%99%90%E5%88%B6%E4%B8%8E%E6%9D%A5%E6%BA%90%E7%BC%BA%E5%8F%A3%E6%B8%85%E5%8D%95"><span class="toc-number">4.</span> <span class="toc-text">限制与来源缺口清单</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%A5%97%E9%A4%90%E3%80%81%E5%9C%B0%E5%8C%BA%E3%80%81%E9%A2%84%E8%A7%88%E3%80%81Credits-%E4%B8%8E%E7%AE%A1%E7%90%86%E5%91%98%E9%99%90%E5%88%B6%E6%B1%87%E6%80%BB"><span class="toc-number">4.1.</span> <span class="toc-text">1. 套餐、地区、预览、Credits 与管理员限制汇总</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%AE%98%E6%96%B9%E6%9D%A5%E6%BA%90%E7%BC%BA%E5%8F%A3%E4%B8%8E-Q2-%E8%A1%94%E6%8E%A5%E8%AF%B4%E6%98%8E"><span class="toc-number">4.2.</span> <span class="toc-text">2. 官方来源缺口与 Q2 衔接说明</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%84%E5%B7%A5%E5%85%B7%E5%AE%8C%E6%95%B4%E8%BF%BD%E8%B8%AA%E4%B8%8E%E5%AE%98%E6%96%B9%E4%BF%A1%E6%BA%90"><span class="toc-number">5.</span> <span class="toc-text">各工具完整追踪与官方信源</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BB%E8%A6%81%E5%AE%98%E6%96%B9%E5%8F%82%E8%80%83%E6%BA%90"><span class="toc-number">5.1.</span> <span class="toc-text">主要官方参考源</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95"><span class="toc-number">6.</span> <span class="toc-text">更新记录</span></a></li></ol>
+                </div>
+            </aside>
+        </div>
+    
+    
+        <nav class="navigation post-navigation clearfix" role="navigation">
+            
+            <div class="nav-previous clearfix">
+                <a title="Hermes Agent 深度评测：自带学习循环的开源 AI Agent，能替代 Claude Code CLI 吗？" href="/2026/04/23/tech/ai/2026-04-24-hermes-agent-review/">
+                    <span class="nav-dir"><i class="fa fa-angle-left"></i> 上一篇</span>
+                    <span class="nav-title">Hermes Agent 深度评测：自带学习循环的开源 AI Agent，能替代 Claude Code CLI 吗？</span>
+                </a>
+            </div>
+            
+            
+        </nav>
+    
+    
+</article>
+
+        
+
+            </section>
+
+            
+
+        
+
+                </div>
+    </div>
+</div>
+
+<footer>
+    <div id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3 footer-list text-center">
+                    <ul class="kratos-social-icons">
+                        
+                    </ul>
+                    <ul class="kratos-copyright">
+                        <div>
+                            <li>&copy; 2026 MamimiJa Nai 版权所有.</li>
+                            <li>本站已运行<span id="kr-since">Loading...</span></li>
+                        </div>
+                        <div>
+                            <li>自豪地使用 <a href="https://github.com/Candinya/Kratos-Rebirth" target="_blank">Kratos:Rebirth</a> 主题</li>
+                            <li>站点由 Mamimi 用 <i class="fa fa-heart" style="color:#d43f57"></i> 搭建</li>
+                        </div>
+                        <!-- 额外的追加注入项 -->
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="kr-tool text-center">
+            <div class="tool">
+                <!-- 额外的追加注入项 -->
+                
+                
+                    <div class="box search-box" title="站内搜索">
+                        <a href="/search" aria-label="站内搜索">
+                            <span class="fa fa-search"></span>
+                        </a>
+                    </div>
+                
+                <div class="box theme-box" id="theme-toggle" title="切换亮/暗色主题" aria-label="切换亮/暗色主题" role="button" tabindex="0">
+                    <span class="fa fa-adjust"></span>
+                </div>
+            </div>
+            <div id="gotop-box" class="box gotop-box" title="返回顶部" aria-label="返回顶部" role="button" tabindex="0">
+                <svg class="gotop-progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+                    <circle class="gotop-progress-track" cx="22" cy="22" r="19" />
+                    <circle class="gotop-progress-bar" cx="22" cy="22" r="19" />
+                </svg>
+                <span class="fa fa-chevron-up"></span>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
+</div>
+
+
+    <div id="kr-donate-modal" class="kr-modal">
+    <div class="kr-modal-bg" onclick="krCloseDonateModal()"></div>
+    <div class="kr-modal-content">
+        <div class="kr-modal-header">
+            <div class="kr-modal-icon">
+                <i class="fa fa-bitcoin"></i>
+            </div>
+            <div class="kr-modal-title">打赏</div>
+            <button class="kr-modal-close" onclick="krCloseDonateModal()">
+                <i class="fa fa-times-circle"></i>
+            </button>
+        </div>
+        <div class="kr-modal-body">
+            <div class="kr-donate-message">求赞助一块小布丁！( ˘ ³˘)♥</div>
+            <div class="kr-donate-qr" id="kr-donate-qr">
+                
+            </div>
+            <div class="kr-donate-platforms">
+                
+                    
+                        <button class="kr-donate-platform-button" style="color: #00A0E9;" title="支付宝" onclick="krDonateModalShowPlatformQR('https://qr.alipay.com/fkx10074h80wdlc7rkhh73b', '#00A0E9', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g><path fill="none" d="M0 0h24v24H0z"/><path fill="currentColor" d="M21.422 15.358c-3.83-1.153-6.055-1.84-6.678-2.062a12.41 12.41 0 0 0 1.32-3.32H12.8V8.872h4v-.68h-4V6.344h-1.536c-.28 0-.312.248-.312.248v1.592H7.2v.68h3.752v1.104H7.88v.616h6.224a10.972 10.972 0 0 1-.888 2.176c-1.408-.464-2.192-.784-3.912-.944-3.256-.312-4.008 1.48-4.128 2.576C5 16.064 6.48 17.424 8.688 17.424s3.68-1.024 5.08-2.72c1.167.558 3.338 1.525 6.514 2.902A9.99 9.99 0 0 1 12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10a9.983 9.983 0 0 1-.578 3.358zm-12.99 1.01c-2.336 0-2.704-1.48-2.584-2.096.12-.616.8-1.416 2.104-1.416 1.496 0 2.832.384 4.44 1.16-1.136 1.48-2.52 2.352-3.96 2.352z"/></g></svg>
+                        </button>
+                    
+                
+                    
+                        <button class="kr-donate-platform-button" style="color: #07C160;" title="微信" onclick="krDonateModalShowPlatformQR('wxp://f2f0UZPu3nG1PA01tt-I5EDw0wx_G5jA-uDkAw8PuRT9VZtUj-T9s0_Cw7IRYUpTLq7Z', '#07C160', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g><path fill="none" d="M0 0h24v24H0z"/><path fill="currentColor" d="M9.27 14.669a.662.662 0 0 1-.88-.269l-.043-.095-1.818-3.998a.473.473 0 0 1 0-.145.327.327 0 0 1 .335-.328.305.305 0 0 1 .196.066l2.18 1.527a.989.989 0 0 0 .546.167.894.894 0 0 0 .342-.066l10.047-4.5a10.73 10.73 0 0 0-8.171-3.526C6.478 3.502 2 7.232 2 11.87a7.83 7.83 0 0 0 3.46 6.296.662.662 0 0 1 .24.727l-.45 1.701a.945.945 0 0 0-.051.24.327.327 0 0 0 .334.334.414.414 0 0 0 .19-.058l2.18-1.265c.16-.098.343-.151.531-.152.099 0 .197.014.29.043 1.063.3 2.161.452 3.265.45 5.525 0 10.01-3.729 10.01-8.33a7.226 7.226 0 0 0-1.097-3.883L9.35 14.625l-.08.044z"/></g></svg>
+                        </button>
+                    
+                
+            </div>
+        </div>
+    </div>
+</div>
+<script defer src="/js/kr-modal/donate.min.js"></script>
+
+
+
+
+
+<!-- 额外的追加注入项 -->
+
+
+        <script>
+    if (!window.kr) {
+        window.kr = {};
+    }
+    window.kr.notMobile = (!(navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i)));
+    window.kr.siteRoot = "/";
+</script>
+
+
+  <script defer src="/vendors/nprogress@0.2.0/nprogress.js"></script>
+
+
+
+  <script defer src="/vendors/viewerjs@1.11.6/dist/viewer.min.js"></script>
+
+
+<script defer src="/js/kr-core.min.js"></script>
+
+
+  <script defer src="/js/kr-pjax.min.js"></script>
+
+
+<!-- 额外的追加注入项 -->
+
+
+    </body>
+</html>

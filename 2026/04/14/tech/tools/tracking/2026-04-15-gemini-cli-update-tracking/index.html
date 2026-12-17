@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh">
+    <head>
+  <!-- 元数据 -->
+  <meta charset="utf-8">
+  
+  
+  <title>Google Gemini CLI 更新追踪 | MamimiJa Nai</title>
+  
+    <link rel="canonical" href="https://leahana.github.io/2026/04/14/tech/tools/tracking/2026-04-15-gemini-cli-update-tracking/">
+  
+  <meta name="author" content="Mamimi" />
+  <meta http-equiv="Cache-Control" content="no-transform" />
+  <meta http-equiv="Cache-Control" content="no-siteapp" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="robots" content="index,follow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="format-detection" content="telphone=no, email=no" />
+  
+    <meta name="keywords" content="CLI, gemini-cli, google, 更新追踪" />
+  
+  <meta name="description" content="持续追踪 Google Gemini CLI 的版本更新，记录新特性用法与关键修复。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Google Gemini CLI 更新追踪">
+<meta property="og:url" content="https://leahana.github.io/2026/04/14/tech/tools/tracking/2026-04-15-gemini-cli-update-tracking/index.html">
+<meta property="og:site_name" content="MamimiJa Nai">
+<meta property="og:description" content="持续追踪 Google Gemini CLI 的版本更新，记录新特性用法与关键修复。">
+<meta property="og:locale">
+<meta property="article:published_time" content="2026-04-14T20:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-17T19:35:10.873Z">
+<meta property="article:author" content="Mamimi">
+<meta property="article:tag" content="CLI">
+<meta property="article:tag" content="gemini-cli">
+<meta property="article:tag" content="google">
+<meta property="article:tag" content="更新追踪">
+<meta name="twitter:card" content="summary">
+  
+  <!-- JSON-LD 结构化数据 -->
+  
+  
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Google Gemini CLI 更新追踪","description":"持续追踪 Google Gemini CLI 的版本更新，记录新特性用法与关键修复。","image":"https://leahana.github.io/images/theme/Mamimi.JPG","author":{"@type":"Person","name":"Mamimi"},"publisher":{"@type":"Organization","name":"MamimiJa Nai","logo":{"@type":"ImageObject","url":"https://leahana.github.io/images/theme/Mamimi.JPG"}},"datePublished":"2026-04-14T20:00:00.000Z","dateModified":"2026-12-17T19:35:10.873Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://leahana.github.io/2026/04/14/tech/tools/tracking/2026-04-15-gemini-cli-update-tracking/"}}
+    </script>
+  
+  <!-- Google Fonts (China Mirror: Cormorant Garamond, Noto Serif SC, Noto Sans SC, Rock Salt & JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Rock+Salt&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500&display=swap">
+  <!-- 关键 CSS 预加载 -->
+  <link rel="preload" href="/css/kr-core.min.css" as="style">
+  <link rel="preload" href="/css/kr-theme/light.min.css" as="style">
+  <link rel="preload" href="/css/kr-theme/dark.min.css" as="style">
+  <!-- 样式表文件 -->
+  <link rel="stylesheet" id="kratos-css" href="/css/kr-core.min.css" media="all">
+  <link rel="stylesheet" id="theme-light-css" href="/css/kr-theme/light.min.css" media="all">
+  <link rel="stylesheet" id="theme-dark-css" href="/css/kr-theme/dark.min.css" media="(prefers-color-scheme: dark)">
+  
+    <link rel="stylesheet"  id="highlight-css" href="/css/highlight/highlight.js/night-eighties.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/css/highlight/highlight.js/night-eighties.min.css"></noscript>
+  
+  <script src="/js/kr-theme.min.js"></script>
+  <!-- Mermaid 图表 Tab 交互与按需渲染 -->
+  <script defer src="/others/mermaid.js"></script>
+  <link rel="stylesheet"  id="fontawe-css" href="/vendors/font-awesome@4.7.0/css/font-awesome.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/font-awesome@4.7.0/css/font-awesome.min.css"></noscript>
+  
+    <link rel="stylesheet"  id="nprogress-css" href="/vendors/nprogress@0.2.0/nprogress.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/nprogress@0.2.0/nprogress.css"></noscript>
+  
+  
+    <link rel="stylesheet"  href="/vendors/viewerjs@1.11.6/dist/viewer.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/viewerjs@1.11.6/dist/viewer.min.css"></noscript>
+  
+  <!-- 预先加载的JS文件 -->
+  
+    <script src="/vendors/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+  
+  <!-- 自定义站点横幅和背景 -->
+  <style>
+    
+      .kratos-cover.kratos-cover-2 {
+        background-image: url('');
+      }
+      html[data-theme="dark"] .kratos-cover.kratos-cover-2 {
+        background-image: url('');
+      }
+    
+    
+      @media(min-width:768px) {
+        body.custom-background {
+          background-image: url('/images/theme/background.jpg');
+        }
+        html[data-theme="dark"] body.custom-background {
+          background-image: url('/images/theme/background.jpg');
+        }
+      }
+    
+    
+      .widget-kratos-about .photo-background {
+        background-image: url('/images/theme/avatar-bg.jpg');
+      }
+      html[data-theme="dark"] .widget-kratos-about .photo-background {
+        background-image: url('/images/theme/avatar-bg.jpg');
+      }
+    
+  </style>
+
+  <!-- 额外的追加注入项 -->
+  
+    <style>body.custom-background{background-image:url('/images/theme/background.jpg')!important;background-attachment:fixed!important;background-size:cover!important;background-position:center!important;}#kratos-widget-area .widget-kratos-about .photo-background{background-image:url('/images/theme/avatar-bg.jpg')!important;background-size:cover!important;background-position:35% 35%!important;background-repeat:no-repeat!important;}</style><link rel="stylesheet" href="/css/custom.css">
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+    <body class="custom-background">
+        <div id="kratos-wrapper">
+    <div id="kr-reading-progress" aria-hidden="true"><div class="kr-reading-progress-bar"></div></div>
+    <div id="kratos-page">
+        <div id="kratos-header">
+            <header id="kratos-desktop-topnav" class="kratos-topnav">
+                <div class="container">
+                    <div class="nav-header">
+                        <a class="kr-nav-brand" href="/">MamimiJa Nai</a>
+                        <nav id="kratos-menu-wrap">
+                            <ul id="kratos-primary-menu" class="sf-menu">
+                                
+                                    <li>
+                                        
+                                            <a href="/">
+                                        
+                                            
+                                                <i class="fa fa-home"></i>
+                                            
+                                            首页
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/archives">
+                                        
+                                            
+                                                <i class="fa fa-archive"></i>
+                                            
+                                            归档
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/categories">
+                                        
+                                            
+                                                <i class="fa fa-folder-open"></i>
+                                            
+                                            分类
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/tags">
+                                        
+                                            
+                                                <i class="fa fa-tags"></i>
+                                            
+                                            标签
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/search">
+                                        
+                                            
+                                                <i class="fa fa-search"></i>
+                                            
+                                            搜索
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a>
+                                        
+                                            
+                                                <i class="fa fa-th-list"></i>
+                                            
+                                            更多
+                                        </a>
+                                        
+                                            <ul class="sub-menu">
+                                                
+                                                    <li>
+                                                        <a href="/about">
+                                                            
+                                                                <i class="fa fa-user"></i>
+                                                            
+                                                            关于我
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li>
+                                                        <a href="/links">
+                                                            
+                                                                <i class="fa fa-link"></i>
+                                                            
+                                                            友情链接
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        
+                                    </li>
+                                
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </header>
+            <header id="kratos-mobile-topnav" class="kratos-topnav">
+                <div class="container">
+                    <div class="color-logo"><a href="/">MamimiJa Nai</a></div>
+                    <div id="kratos-nav-toggle-wrapper" class="nav-toggle">
+                        <a id="kratos-nav-toggle" class="kratos-nav-toggle">
+                            <i></i>
+                        </a>
+                    </div>
+                </div>
+            </header>
+        </div>
+        <div class="kratos-start kratos-hero-2">
+            <!-- <div class="kratos-overlay"></div> -->
+            <div class="kratos-cover kratos-cover-2 text-center">
+                <div class="kr-hero-scrim" aria-hidden="true"></div>
+                <div class="desc desc2 animate-box">
+                    <a class="kr-hero-title-link" href="/">
+                        <h2 class="kr-hero-title">MamimiJa Nai</h2>
+                    </a>
+                    <div class="kr-hero-subtitle-pill">
+                        <span id="kr-hero-subtitle" data-subtitle="Never Knows Best">Never Knows Best</span>
+                    </div>
+                </div>
+                <a class="kr-hero-scroll-cue" href="#kratos-blog-post" aria-label="向下浏览">
+                    <i class="fa fa-angle-down"></i>
+                </a>
+            </div>
+        </div>
+
+        <div id="kratos-blog-post">
+            <div class="container">
+                <div id="main" class="row">
+
+
+        
+
+        
+
+            
+
+            <section class="kr-main-col col-md-12 kr-post-main">
+
+        
+
+            <article itemscope itemtype="https://schema.org/Article">
+    <link itemprop="mainEntityOfPage" href="https://leahana.github.io/2026/04/14/tech/tools/tracking/2026-04-15-gemini-cli-update-tracking/">
+    <div class="kratos-hentry kratos-page-inner clearfix">
+        <header class="kratos-page-header">
+            
+                <h1 class="kratos-page-title text-center" itemprop="name headline">Google Gemini CLI 更新追踪</h1>
+            
+            <ul class="kratos-page-meta text-center">
+                <li><time datetime="2026-04-14T20:00:00.000Z" itemprop="datePublished"><i class="fa fa-calendar"></i> 2026-04-15</time></li>
+                <li itemprop="author" itemscope itemtype="https://schema.org/Person">
+                    <i class="fa fa-user"></i> 作者 <span itemprop="name">Mamimi</span>
+                </li>
+                
+                    
+                    
+                    <li>
+                        <i class="fa fa-edit"></i> 
+                        
+                            ~6.73K
+                        
+                        字
+                    </li>
+                    <li>
+                        <i class="fa fa-clock-o"></i> 约 17 分钟
+                    </li>
+                
+                
+                
+            </ul>
+        </header>
+        <div class="kratos-page-content kr-post">
+            
+            
+            
+                <div class="kratos-post-inner-toc toc-div-class" >
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#2026-%E5%B9%B4"><span class="toc-number">1.</span> <span class="toc-text">2026 年</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q4%EF%BC%882026-10-12%EF%BC%89"><span class="toc-number">1.1.</span> <span class="toc-text">Q4（2026-10 ~ 12）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2026-10-12-v0-63-0-v0-74-0"><span class="toc-number">1.1.1.</span> <span class="toc-text">2026-10 ~ 12 | v0.63.0 ~ v0.74.0</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7%E7%94%A8%E6%B3%95"><span class="toc-number">1.1.1.1.</span> <span class="toc-text">新特性用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B3%E9%94%AE-fix"><span class="toc-number">1.1.1.2.</span> <span class="toc-text">关键 fix</span></a></li></ol></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3%EF%BC%882026-07-09%EF%BC%89"><span class="toc-number">1.2.</span> <span class="toc-text">Q3（2026-07 ~ 09）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2026-07-09-v0-50-0-v0-62-0"><span class="toc-number">1.2.1.</span> <span class="toc-text">2026-07 ~ 09 | v0.50.0 ~ v0.62.0</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7%E7%94%A8%E6%B3%95-1"><span class="toc-number">1.2.1.1.</span> <span class="toc-text">新特性用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B3%E9%94%AE-fix-1"><span class="toc-number">1.2.1.2.</span> <span class="toc-text">关键 fix</span></a></li></ol></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2%EF%BC%882026-04-06%EF%BC%89"><span class="toc-number">1.3.</span> <span class="toc-text">Q2（2026-04 ~ 06）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2026-04-v0-37-0-v0-37-1"><span class="toc-number">1.3.1.</span> <span class="toc-text">2026-04 | v0.37.0 ~ v0.37.1</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7%E7%94%A8%E6%B3%95-2"><span class="toc-number">1.3.1.1.</span> <span class="toc-text">新特性用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B3%E9%94%AE-fix-2"><span class="toc-number">1.3.1.2.</span> <span class="toc-text">关键 fix</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2026-04-v0-38-0-v0-38-2%EF%BC%88CLI-Stable%EF%BC%89"><span class="toc-number">1.3.2.</span> <span class="toc-text">2026-04 | v0.38.0 ~ v0.38.2（CLI Stable）</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7%E7%94%A8%E6%B3%95-3"><span class="toc-number">1.3.2.1.</span> <span class="toc-text">新特性用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B3%E9%94%AE-fix-3"><span class="toc-number">1.3.2.2.</span> <span class="toc-text">关键 fix</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2026-04-v0-40-0-nightly-20260424%EF%BC%88Nightly%EF%BC%89"><span class="toc-number">1.3.3.</span> <span class="toc-text">2026-04 | v0.40.0-nightly.20260424（Nightly）</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7%E7%94%A8%E6%B3%95-4"><span class="toc-number">1.3.3.1.</span> <span class="toc-text">新特性用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B3%E9%94%AE-fix-4"><span class="toc-number">1.3.3.2.</span> <span class="toc-text">关键 fix</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2026-04-05-v0-39-0-v0-42-0%EF%BC%88CLI-Stable%EF%BC%89"><span class="toc-number">1.3.4.</span> <span class="toc-text">2026-04 ~ 05 | v0.39.0 ~ v0.42.0（CLI Stable）</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7%E7%94%A8%E6%B3%95-5"><span class="toc-number">1.3.4.1.</span> <span class="toc-text">新特性用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B3%E9%94%AE-fix-5"><span class="toc-number">1.3.4.2.</span> <span class="toc-text">关键 fix</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95"><span class="toc-number">2.</span> <span class="toc-text">更新记录</span></a></li></ol>
+                </div>
+            
+            <hr />
+            <div itemprop="articleBody"><blockquote>
+<p>持续追加型文档，每次工具更新后由 AI 代理追加新批次。<br>主文章参见：<a href="/2026/04/01/tech/tools/2026-04-02-gemini-cli-sandbox-and-ghostty-isolation/" title="AI 时代的安全边界：Gemini CLI Sandbox vs. Ghostty Sandbox 深度解析">Gemini CLI Sandbox vs. Ghostty</a></p>
+</blockquote>
+<hr>
+<h2 id="2026-年"><a href="#2026-年" class="headerlink" title="2026 年"></a>2026 年</h2><h3 id="Q4（2026-10-12）"><a href="#Q4（2026-10-12）" class="headerlink" title="Q4（2026-10 ~ 12）"></a>Q4（2026-10 ~ 12）</h3><h4 id="2026-10-12-v0-63-0-v0-74-0"><a href="#2026-10-12-v0-63-0-v0-74-0" class="headerlink" title="2026-10 ~ 12 | v0.63.0 ~ v0.74.0"></a>2026-10 ~ 12 | v0.63.0 ~ v0.74.0</h4><p><strong>信息截止</strong>：2026-12-17 | <strong>最新 Release</strong>：<code>v0.74.0</code>（稳定版，2026-12-15）</p>
+<p>本批次仅纳入稳定版；同日发布的 <code>v0.75.0-preview.0</code>（<code>2026-12-15</code>）及 <code>nightly</code> 通道未混入主表。官方 changelog 入口已迁至 <code>https://www.geminicli.com/docs/changelogs/</code>（原 <code>/changelog</code> 返回 404）。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>v0.74.0</code></td>
+<td>2026-12-15</td>
+<td>容器沙箱升级为多阶段精简 Node 22 镜像（默认不含全局 <code>npm</code>&#x2F;<code>npx</code>）；WebSearch 增加硬超时与取消止损</td>
+</tr>
+<tr>
+<td><code>v0.73.0</code></td>
+<td>2026-12-08</td>
+<td>扩展安装&#x2F;更新确认覆盖全部内容与 hooks；MCP OAuth 校验源一致性；支持 ACP <code>session/close</code> 与 <code>GOOGLE_CLOUD_PROJECT_ID</code> 回退</td>
+</tr>
+<tr>
+<td><code>v0.72.0 ~ v0.72.1</code></td>
+<td>2026-12-02 ~ 07</td>
+<td><code>--resume</code> 改为恢复最近活跃会话；支持 <code>.gitignore</code> <code>dir/**</code> 嵌套否定规则；A2A server 强制 Bearer 鉴权</td>
+</tr>
+<tr>
+<td><code>v0.69.0 ~ v0.71.1</code></td>
+<td>2026-11-19 ~ 24</td>
+<td>新增 <code>/stats heatmap</code> 用量热力图与独立 <code>theme.json</code>；PowerShell 异步解析防卡顿；支持覆盖 60s 请求头超时（<code>GEMINI_API_HEADERS_TIMEOUT_MS</code>）</td>
+</tr>
+<tr>
+<td><code>v0.67.0 ~ v0.68.0</code></td>
+<td>2026-11-04 ~ 10</td>
+<td>新增 <code>models</code> 命令与 <code>--list-models</code>；IDE 伴侣通过 stdio 桥接入容器沙箱；README 明确标注不针对 Gemini 4+ 调优</td>
+</tr>
+<tr>
+<td><code>v0.63.0 ~ v0.66.0</code></td>
+<td>2026-10-06 ~ 27</td>
+<td>新增自定义 OTLP headers；非交互模式支持自主计划执行；修复长会话 JSONL 卡顿与 Windows ConPTY IME 光标</td>
+</tr>
+</tbody></table>
+<h5 id="新特性用法"><a href="#新特性用法" class="headerlink" title="新特性用法"></a>新特性用法</h5><ul>
+<li><strong>每日用量热力图与模型列表查询</strong>（<code>v0.67.0</code>、<code>v0.69.0</code>）：快速排查可用模型与 Token 日消耗趋势：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gemini --list-models</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/stats heatmap</span><br><span class="line">/model &lt;model-name&gt;   # v0.69.0 起支持直接传参并校验模型名</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>自定义主题与超长请求头超时调整</strong>（<code>v0.69.0</code>）：支持独立 <code>theme.json</code> 定义主题，在慢网络或高推理延时下放宽 60s 默认请求头超时：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> GEMINI_API_HEADERS_TIMEOUT_MS=180000</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>容器沙箱精简基线（<code>v0.74.0</code> 变更提示）</strong>：内置 Docker 沙箱已切换为多阶段 Node 22 镜像，为缩减攻击面默认不再预装全局 <code>npm</code>&#x2F;<code>npx</code>，依赖全局包管理器的自定义脚本需按需显式开启或自行安装。</li>
+<li><strong>预发布观察</strong>（截至 <code>2026-12-17</code>）：<code>2026-12-15</code> 同步发布了 <code>v0.75.0-preview.0</code>（<code>npm install -g @google/gemini-cli@preview</code>），待晋升稳定版后归档。</li>
+</ul>
+<h5 id="关键-fix"><a href="#关键-fix" class="headerlink" title="关键 fix"></a>关键 fix</h5><ul>
+<li><strong>个人开发者 Windows 与会话恢复痛点修复</strong>（<code>v0.64.0 ~ v0.73.0</code>）：修复 Windows ConPTY 下中文输入法光标丢失、PowerShell 命令解析阻塞 UI 旋转指示器、Windows <code>~</code> 反斜杠路径展开、以及 <code>cmd.exe</code> 下 IDE 命令路径未加引号的问题。</li>
+<li><strong>非交互中断与搜索卡死</strong>（<code>v0.69.0</code>、<code>v0.74.0</code>）：<code>v0.74.0</code> 为 WebSearch 增加超时限制并禁止取消后继续重试；<code>v0.69.0</code> 确保无头模式中止时彻底终止子进程并保留信号退出码。</li>
+<li><strong>权限与安全硬化</strong>（<code>v0.65.0 ~ v0.73.0</code>）：未信任目录强制只读；检查 shell 包装器嵌套命令注入；系统 MCP 配置跳过不安全权限项；MCP OAuth 强制来源一致并默认不信任私有网段回调（需 opt-in）。</li>
+</ul>
+<hr>
+<h3 id="Q3（2026-07-09）"><a href="#Q3（2026-07-09）" class="headerlink" title="Q3（2026-07 ~ 09）"></a>Q3（2026-07 ~ 09）</h3><h4 id="2026-07-09-v0-50-0-v0-62-0"><a href="#2026-07-09-v0-50-0-v0-62-0" class="headerlink" title="2026-07 ~ 09 | v0.50.0 ~ v0.62.0"></a>2026-07 ~ 09 | v0.50.0 ~ v0.62.0</h4><p><strong>信息截止</strong>：2026-12-17 | <strong>最新 Release</strong>：<code>v0.62.0</code>（2026-09-29）</p>
+<blockquote>
+<p><strong>重要准入基线提醒（<code>2026-06-18</code> 生效，官方 README 持续标注）</strong>：Google 于 <code>2026-05-19</code> 公告并在 <code>2026-06-18</code> 完成切换——<strong>个人免费版</strong>与 <strong>Google AI Pro &#x2F; Ultra（Google One）</strong> 已迁移至 <strong>Antigravity CLI（<code>agy</code>）</strong>；Gemini CLI（<code>gemini</code>）现主要服务于 <strong>Gemini Code Assist Standard &#x2F; Enterprise</strong>、Google Cloud <strong>Code Assist for GitHub</strong> 及付费 <strong>Gemini &#x2F; Vertex API Key</strong>，且官方明确提示<strong>未针对 Gemini 4+ 系列模型调优</strong>。个人开发者若使用免费或 Google AI 订阅，应优先迁移至 <code>agy</code>；仅使用 API Key 或企业授权时再继续沿用 <code>gemini</code>。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>v0.61.0 ~ v0.62.0</code></td>
+<td>2026-09-23 ~ 29</td>
+<td>新增 <code>Gemini 3.8 Flash</code> 与 <code>3.5 Flash Lite</code> 支持；同步 ConPTY 退出清理；修复符号链接与构建文件间接提示注入</td>
+</tr>
+<tr>
+<td><code>v0.58.0 ~ v0.60.0</code></td>
+<td>2026-09-01 ~ 15</td>
+<td>macOS Seatbelt 沙箱改为默认拒绝（deny-default）并隔离 Docker socket；MCP OAuth 强制 RFC 9207 与防 SSRF</td>
+</tr>
+<tr>
+<td><code>v0.54.0 ~ v0.57.0</code></td>
+<td>2026-08-06 ~ 25</td>
+<td>强制 Google 凭据走 HTTPS；模型回退时轮换 Session ID 避免有状态报错；修复多轮取消回滚与无界 TUI 卡死</td>
+</tr>
+<tr>
+<td><code>v0.50.0 ~ v0.53.1</code></td>
+<td>2026-07-08 ~ 31</td>
+<td>工具注册发现增强；写入 JSON&#x2F;IPYNB 绕过 LLM 纠偏；A2A server 强制 workspace trust 防 RCE；遏制无限 ReAct 循环</td>
+</tr>
+</tbody></table>
+<h5 id="新特性用法-1"><a href="#新特性用法-1" class="headerlink" title="新特性用法"></a>新特性用法</h5><ul>
+<li><strong>个人开发者 API Key 保留用法与新版模型选择</strong>（<code>v0.62.0</code>；无 Google AI Pro&#x2F;Ultra 登录通道，仅限付费 API Key &#x2F; Vertex &#x2F; Code Assist 企业授权）：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> GEMINI_API_KEY=<span class="string">&quot;your-paid-api-key&quot;</span></span><br><span class="line">gemini -m gemini-3.8-flash <span class="string">&quot;检查当前分支差异并生成测试&quot;</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>强化沙箱与非交互 Plan 模式</strong>（<code>v0.52.0 ~ v0.60.0</code>）：macOS 下 <code>gemini -s</code> 默认采用更严格的 deny-default Seatbelt 策略并隔离容器套接字；Plan Mode 在相对路径写入策略上简化了跨目录判断。</li>
+</ul>
+<h5 id="关键-fix-1"><a href="#关键-fix-1" class="headerlink" title="关键 fix"></a>关键 fix</h5><ul>
+<li><strong>安全边界与防注入批量加固</strong>（<code>v0.51.0 ~ v0.61.0</code>）：修复了 A2A Server 缺少工作区信任校验导致的潜在 RCE、NTFS 8.3 短文件名路径绕过、MCP OAuth 元数据发现 SSRF、以及通过修改构建文件发起的间接提示注入。</li>
+<li><strong>JSON&#x2F;Notebook 文件写入损坏修复</strong>（<code>v0.52.0</code>）：<code>write_file</code> 与 <code>replace</code> 工具在写 <code>.json</code> 和 <code>.ipynb</code> 时跳过模型二次纠偏，避免格式被意外改写。</li>
+<li><strong>静默挂起与 400 报错修复</strong>（<code>v0.53.0</code>、<code>v0.57.0</code>）：合并连续角色与已取消工具响应以消除 <code>400 Bad Request</code>；为 TUI 与静默重试加入超时和容量冷却 TTL，减少无限重试卡死。</li>
+</ul>
+<hr>
+<h3 id="Q2（2026-04-06）"><a href="#Q2（2026-04-06）" class="headerlink" title="Q2（2026-04 ~ 06）"></a>Q2（2026-04 ~ 06）</h3><h4 id="2026-04-v0-37-0-v0-37-1"><a href="#2026-04-v0-37-0-v0-37-1" class="headerlink" title="2026-04 | v0.37.0 ~ v0.37.1"></a>2026-04 | v0.37.0 ~ v0.37.1</h4><p><strong>信息截止</strong>：2026-04-15 | <strong>最新 Release</strong>：v0.37.1</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>v0.37.1</code></td>
+<td>2026-04-09</td>
+<td>动态沙箱扩展、Chapters 叙事流、浏览器 Agent 增强</td>
+</tr>
+<tr>
+<td><code>v0.37.0</code></td>
+<td>2026-04-08</td>
+<td>初始 v0.37 特性集发布，上下文压缩与后台内存服务</td>
+</tr>
+<tr>
+<td><code>v0.38.0-p0</code></td>
+<td>2026-04-08</td>
+<td>(Preview) 上下文压缩、后台任务监控、计划模式安全增强</td>
+</tr>
+</tbody></table>
+<h5 id="新特性用法-2"><a href="#新特性用法-2" class="headerlink" title="新特性用法"></a>新特性用法</h5><ul>
+<li><p><strong>动态沙箱扩展 (Dynamic Sandbox Expansion)</strong>：<br>在 Linux 和 Windows 上实现了动态沙箱扩展和 Git worktree 支持，增强了在受限&#x2F;隔离环境中的开发灵活性。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 开启沙箱并结合 Git Worktree 进行大规模重构</span></span><br><span class="line">gemini -s -w <span class="string">&quot;Refactor legacy modules with isolation&quot;</span></span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>章节式叙事流 (Chapters Narrative Flow)</strong>：<br>引入了基于工具的主题分组（“Chapters”），将 Agent 的交互按意图和工具使用进行逻辑分组，长会话结构更清晰。</p>
+</li>
+<li><p><strong>增强型浏览器 Agent</strong>：<br>新增了持久化会话管理和动态只读工具发现，支持沙箱感知的初始化。</p>
+</li>
+<li><p><strong>上下文压缩服务 (Context Compression Service)</strong>：<br>自动优化长对话中的 Token 使用，并落地了后台内存服务，用于自动提取和管理 Skill。</p>
+</li>
+</ul>
+<h5 id="关键-fix-2"><a href="#关键-fix-2" class="headerlink" title="关键 fix"></a>关键 fix</h5><ul>
+<li><strong>计划模式 (Plan Mode) 安全硬化</strong>：Plan Mode 现在默认开启，并在调用 <code>activate_skill</code> 或 <code>web_fetch</code> 等敏感工具时强制要求用户确认。</li>
+<li><strong>Linux 沙箱崩溃修复</strong>：修复了因 <code>ARG_MAX</code> 限制导致的崩溃问题。</li>
+<li><strong>Windows 安全修复</strong>：解决了 Windows 下的符号链接绕过漏洞。</li>
+<li><strong>交互优化</strong>：支持 Windows 终端 Ctrl+Backspace 删除单词，改进工具确认界面的选择布局。</li>
+</ul>
+<h4 id="2026-04-v0-38-0-v0-38-2（CLI-Stable）"><a href="#2026-04-v0-38-0-v0-38-2（CLI-Stable）" class="headerlink" title="2026-04 | v0.38.0 ~ v0.38.2（CLI Stable）"></a>2026-04 | v0.38.0 ~ v0.38.2（CLI Stable）</h4><p><strong>信息截止</strong>：2026-04-21 | <strong>最新 Release</strong>：v0.38.2</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>v0.38.2</code></td>
+<td>2026-04-21</td>
+<td>进程清理加固与 SSL 错误重试优化</td>
+</tr>
+<tr>
+<td><code>v0.38.1</code></td>
+<td>2026-04-17</td>
+<td>修复 <code>/skills reload</code> 后的斜杠命令显示问题</td>
+</tr>
+<tr>
+<td><code>v0.38.0</code></td>
+<td>2026-04-15</td>
+<td>稳定版发布：持久审批策略、后台进程监控、终端缓冲区模式</td>
+</tr>
+</tbody></table>
+<h5 id="新特性用法-3"><a href="#新特性用法-3" class="headerlink" title="新特性用法"></a>新特性用法</h5><ul>
+<li><strong>上下文感知持久审批 (Context-Aware Policy Approval)</strong>：支持在特定上下文（如特定目录或任务）下授予工具持久审批权限，大幅减少重复确认。</li>
+<li><strong>后台进程监控 (Background Process Monitoring)</strong>：新增工具集用于检查、监控和管理后台运行的异步 Shell 进程。</li>
+<li><strong>终端缓冲区模式 (Terminal Buffer Mode)</strong>：可选的渲染模式，解决部分终端下的界面闪烁问题。</li>
+<li><strong><code>/memory</code> 审查命令</strong>：新增收件箱式命令，用于统一审查和管理 Agent 自动提取的技能。</li>
+</ul>
+<h5 id="关键-fix-3"><a href="#关键-fix-3" class="headerlink" title="关键 fix"></a>关键 fix</h5><ul>
+<li><strong>SSL 状态机加固</strong>：优化了流式传输期间针对 OpenSSL 3.x 异常错误的重试逻辑。</li>
+<li><strong>沙箱清理优化</strong>：确保在所有异常退出路径下都能强制清理沙箱进程。</li>
+<li><strong>YOLO 模式保护</strong>：修复了在特定配置合并时导致 YOLO 模式被降级为普通模式的漏洞。</li>
+</ul>
+<hr>
+<h4 id="2026-04-v0-40-0-nightly-20260424（Nightly）"><a href="#2026-04-v0-40-0-nightly-20260424（Nightly）" class="headerlink" title="2026-04 | v0.40.0-nightly.20260424（Nightly）"></a>2026-04 | v0.40.0-nightly.20260424（Nightly）</h4><p><strong>信息截止</strong>：2026-04-24 | <strong>最新 Release</strong>：v0.40.0-nightly.20260424（预发布，不建议生产使用）</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>v0.40.0-nightly.20260424</code></td>
+<td>2026-04-24</td>
+<td>离线搜索支持（内建 ripgrep）、技能提取证据要求</td>
+</tr>
+</tbody></table>
+<h5 id="新特性用法-4"><a href="#新特性用法-4" class="headerlink" title="新特性用法"></a>新特性用法</h5><ul>
+<li><strong>离线搜索增强</strong>：SEA（单可执行应用）现在捆绑了 <code>ripgrep</code> 二进制文件，支持在无网络环境下执行高性能搜索。</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># nightly 安装（不建议生产环境使用）</span></span><br><span class="line">npm install -g @google/gemini-cli@0.40.0-nightly.20260424</span><br></pre></td></tr></table></figure>
+
+<h5 id="关键-fix-4"><a href="#关键-fix-4" class="headerlink" title="关键 fix"></a>关键 fix</h5><ul>
+<li>本批次无已公开 fix 列表（预发布观察）。</li>
+</ul>
+<h4 id="2026-04-05-v0-39-0-v0-42-0（CLI-Stable）"><a href="#2026-04-05-v0-39-0-v0-42-0（CLI-Stable）" class="headerlink" title="2026-04 ~ 05 | v0.39.0 ~ v0.42.0（CLI Stable）"></a>2026-04 ~ 05 | v0.39.0 ~ v0.42.0（CLI Stable）</h4><p><strong>信息截止</strong>：2026-05-12 | <strong>最新 Release</strong>：v0.42.0</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>v0.42.0</code></td>
+<td>2026-05-12</td>
+<td>内置 agent skills 正式进入发布流，技能反馈更透明，忽略规则缓存与重试机制继续补强</td>
+</tr>
+<tr>
+<td><code>v0.40.0</code></td>
+<td>2026-04-28</td>
+<td>内置 ripgrep 提供离线搜索；引入 GitHub 风格色弱主题；MCP resource tools 与四层 memory 管理一起落地</td>
+</tr>
+<tr>
+<td><code>v0.39.0</code></td>
+<td>2026-04-23</td>
+<td>新增 <code>/memory</code> inbox 命令；Plan Mode 对技能激活改为显式确认；ContextManager 解耦并修复内存泄漏&#x2F;PTy 耗尽</td>
+</tr>
+</tbody></table>
+<h5 id="新特性用法-5"><a href="#新特性用法-5" class="headerlink" title="新特性用法"></a>新特性用法</h5><ul>
+<li><p><strong><code>/memory</code> 收口技能记忆</strong>：<code>v0.39.0</code> 后可以直接在会话里打开<br><code>/memory</code>，查看本轮抽取出的 skill 片段并做补丁式修正，减少技能越用越飘。</p>
+</li>
+<li><p><strong>离线搜索 + MCP 资源组合</strong>：<code>v0.40.0</code> 把内置 <code>rg</code> 和 MCP resource<br>tools 一起补上后，本地代码搜索和外部资源查询不再完全依赖联网环境。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">gemini</span><br><span class="line"><span class="comment"># 会话内先用 rg 找本地代码，再调用 MCP resource tool 取补充上下文</span></span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>内置 agent skills</strong>：<code>v0.42.0</code> 开始，内置技能进入主发布流，适合把常见<br>拆解动作直接交给 CLI，而不是每次重复手写长提示词。</p>
+</li>
+</ul>
+<h5 id="关键-fix-5"><a href="#关键-fix-5" class="headerlink" title="关键 fix"></a>关键 fix</h5><ul>
+<li><code>v0.39.0</code> 修复了 ContextManager 相关的内存泄漏和 PTY 耗尽问题。</li>
+<li><code>v0.40.0</code> 把忽略规则缓存与重试机制继续补强，减少离线搜索和上下文抽取<br>的抖动。</li>
+<li><code>v0.42.0</code> 继续修复 subagent delegation、Unicode 字符崩溃与 sticky<br>header 回归。</li>
+</ul>
+<hr>
+<h2 id="更新记录"><a href="#更新记录" class="headerlink" title="更新记录"></a>更新记录</h2><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v1.0</td>
+<td>2026-04-15</td>
+<td>初始版本，记录 2026-04 核心更新内容</td>
+</tr>
+<tr>
+<td>v1.1</td>
+<td>2026-04-15</td>
+<td>修复主文章 <code>post_link</code> 链接解析失败问题</td>
+</tr>
+<tr>
+<td>v1.2</td>
+<td>2026-04-24</td>
+<td>增加 v0.38.x 稳定版及后续更新，补充持久审批与进程监控特性</td>
+</tr>
+<tr>
+<td>v1.3</td>
+<td>2026-04-29</td>
+<td>回填漏写的更新记录行（补记 v1.2 条目中含 v0.40.0-nightly 内容）</td>
+</tr>
+<tr>
+<td>v1.4</td>
+<td>2026-05-06</td>
+<td>全量结构对齐：channel 拆批（CLI Stable &#x2F; Nightly）、tags 标准化、date 统一 12:00:00、表头分隔符规范化</td>
+</tr>
+<tr>
+<td>v1.5</td>
+<td>2026-05-18</td>
+<td>追加 v0.39.0~v0.42.0 稳定版更新；修正 frontmatter tags</td>
+</tr>
+<tr>
+<td>v1.6</td>
+<td>2026-12-17</td>
+<td>追加 2026 Q3–Q4（<code>v0.50.0 ~ v0.74.0</code>），并注明 <code>2026-06-18</code> 个人版迁往 Antigravity CLI 的准入与模型边界</td>
+</tr>
+</tbody></table>
+</div>
+        </div>
+        
+        <footer class="kratos-entry-footer clearfix">
+            
+            
+            
+                <div class="post-actions text-center clearfix" id="post-actions">
+                
+                    <a class="donate" href="javascript:;" onclick="krOpenDonateModal()"><i class="fa fa-bitcoin"></i> 打赏</a>
+                
+                
+                </div>
+            
+            <div class="footer-tag clearfix">
+                <div class="pull-left">
+                <i class="fa fa-tags"></i>
+                    <a class="tag-none-link" href="/tags/CLI/" rel="tag">CLI</a>, <a class="tag-none-link" href="/tags/gemini-cli/" rel="tag">gemini-cli</a>, <a class="tag-none-link" href="/tags/google/" rel="tag">google</a>, <a class="tag-none-link" href="/tags/%E6%9B%B4%E6%96%B0%E8%BF%BD%E8%B8%AA/" rel="tag">更新追踪</a>
+                </div>
+                <div class="pull-date">
+                    <time datetime="2026-12-17T19:35:10.873Z" itemprop="dateModified">最后编辑：2026-12-18</time>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    
+        <div class="kr-floating-toc-wrap">
+            <button type="button" id="kr-toc-toggle" class="kr-floating-toc-btn" title="文章目录" aria-label="展开或收起文章目录" aria-expanded="false" aria-controls="krw-toc">
+                <span class="fa fa-list-ul"></span>
+            </button>
+            <aside id="krw-toc" class="kr-floating-toc widget widget-kratos-toc clearfix toc-div-class" aria-hidden="true">
+                <h4 class="widget-title no-after">
+                    <i class="fa fa-compass"></i>
+                    文章目录
+                    <button type="button" class="kr-floating-toc-close" aria-label="关闭目录"><i class="fa fa-times"></i></button>
+                    <span class="toc-progress-bar" role="progressbar" aria-label="阅读进度："></span>
+                </h4>
+                <div class="textwidget">
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#2026-%E5%B9%B4"><span class="toc-number">1.</span> <span class="toc-text">2026 年</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q4%EF%BC%882026-10-12%EF%BC%89"><span class="toc-number">1.1.</span> <span class="toc-text">Q4（2026-10 ~ 12）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2026-10-12-v0-63-0-v0-74-0"><span class="toc-number">1.1.1.</span> <span class="toc-text">2026-10 ~ 12 | v0.63.0 ~ v0.74.0</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7%E7%94%A8%E6%B3%95"><span class="toc-number">1.1.1.1.</span> <span class="toc-text">新特性用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B3%E9%94%AE-fix"><span class="toc-number">1.1.1.2.</span> <span class="toc-text">关键 fix</span></a></li></ol></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3%EF%BC%882026-07-09%EF%BC%89"><span class="toc-number">1.2.</span> <span class="toc-text">Q3（2026-07 ~ 09）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2026-07-09-v0-50-0-v0-62-0"><span class="toc-number">1.2.1.</span> <span class="toc-text">2026-07 ~ 09 | v0.50.0 ~ v0.62.0</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7%E7%94%A8%E6%B3%95-1"><span class="toc-number">1.2.1.1.</span> <span class="toc-text">新特性用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B3%E9%94%AE-fix-1"><span class="toc-number">1.2.1.2.</span> <span class="toc-text">关键 fix</span></a></li></ol></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2%EF%BC%882026-04-06%EF%BC%89"><span class="toc-number">1.3.</span> <span class="toc-text">Q2（2026-04 ~ 06）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2026-04-v0-37-0-v0-37-1"><span class="toc-number">1.3.1.</span> <span class="toc-text">2026-04 | v0.37.0 ~ v0.37.1</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7%E7%94%A8%E6%B3%95-2"><span class="toc-number">1.3.1.1.</span> <span class="toc-text">新特性用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B3%E9%94%AE-fix-2"><span class="toc-number">1.3.1.2.</span> <span class="toc-text">关键 fix</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2026-04-v0-38-0-v0-38-2%EF%BC%88CLI-Stable%EF%BC%89"><span class="toc-number">1.3.2.</span> <span class="toc-text">2026-04 | v0.38.0 ~ v0.38.2（CLI Stable）</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7%E7%94%A8%E6%B3%95-3"><span class="toc-number">1.3.2.1.</span> <span class="toc-text">新特性用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B3%E9%94%AE-fix-3"><span class="toc-number">1.3.2.2.</span> <span class="toc-text">关键 fix</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2026-04-v0-40-0-nightly-20260424%EF%BC%88Nightly%EF%BC%89"><span class="toc-number">1.3.3.</span> <span class="toc-text">2026-04 | v0.40.0-nightly.20260424（Nightly）</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7%E7%94%A8%E6%B3%95-4"><span class="toc-number">1.3.3.1.</span> <span class="toc-text">新特性用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B3%E9%94%AE-fix-4"><span class="toc-number">1.3.3.2.</span> <span class="toc-text">关键 fix</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2026-04-05-v0-39-0-v0-42-0%EF%BC%88CLI-Stable%EF%BC%89"><span class="toc-number">1.3.4.</span> <span class="toc-text">2026-04 ~ 05 | v0.39.0 ~ v0.42.0（CLI Stable）</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7%E7%94%A8%E6%B3%95-5"><span class="toc-number">1.3.4.1.</span> <span class="toc-text">新特性用法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%85%B3%E9%94%AE-fix-5"><span class="toc-number">1.3.4.2.</span> <span class="toc-text">关键 fix</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95"><span class="toc-number">2.</span> <span class="toc-text">更新记录</span></a></li></ol>
+                </div>
+            </aside>
+        </div>
+    
+    
+        <nav class="navigation post-navigation clearfix" role="navigation">
+            
+            <div class="nav-previous clearfix">
+                <a title="Claude Code 更新追踪" href="/2026/04/12/tech/tools/tracking/2026-04-13-claude-code-update-tracking/">
+                    <span class="nav-dir"><i class="fa fa-angle-left"></i> 上一篇</span>
+                    <span class="nav-title">Claude Code 更新追踪</span>
+                </a>
+            </div>
+            
+            
+            <div class="nav-next clearfix">
+                <a title="多主 Agent 架构：避免巨型项目的上下文灾难" href="/2026/04/20/tech/ai/2026-04-21-multi-main-agent-architecture/">
+                    <span class="nav-dir">下一篇 <i class="fa fa-angle-right"></i></span>
+                    <span class="nav-title">多主 Agent 架构：避免巨型项目的上下文灾难</span>
+                </a>
+            </div>
+            
+        </nav>
+    
+    
+</article>
+
+        
+
+            </section>
+
+            
+
+        
+
+                </div>
+    </div>
+</div>
+
+<footer>
+    <div id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3 footer-list text-center">
+                    <ul class="kratos-social-icons">
+                        
+                    </ul>
+                    <ul class="kratos-copyright">
+                        <div>
+                            <li>&copy; 2026 MamimiJa Nai 版权所有.</li>
+                            <li>本站已运行<span id="kr-since">Loading...</span></li>
+                        </div>
+                        <div>
+                            <li>自豪地使用 <a href="https://github.com/Candinya/Kratos-Rebirth" target="_blank">Kratos:Rebirth</a> 主题</li>
+                            <li>站点由 Mamimi 用 <i class="fa fa-heart" style="color:#d43f57"></i> 搭建</li>
+                        </div>
+                        <!-- 额外的追加注入项 -->
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="kr-tool text-center">
+            <div class="tool">
+                <!-- 额外的追加注入项 -->
+                
+                
+                    <div class="box search-box" title="站内搜索">
+                        <a href="/search" aria-label="站内搜索">
+                            <span class="fa fa-search"></span>
+                        </a>
+                    </div>
+                
+                <div class="box theme-box" id="theme-toggle" title="切换亮/暗色主题" aria-label="切换亮/暗色主题" role="button" tabindex="0">
+                    <span class="fa fa-adjust"></span>
+                </div>
+            </div>
+            <div id="gotop-box" class="box gotop-box" title="返回顶部" aria-label="返回顶部" role="button" tabindex="0">
+                <svg class="gotop-progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+                    <circle class="gotop-progress-track" cx="22" cy="22" r="19" />
+                    <circle class="gotop-progress-bar" cx="22" cy="22" r="19" />
+                </svg>
+                <span class="fa fa-chevron-up"></span>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
+</div>
+
+
+    <div id="kr-donate-modal" class="kr-modal">
+    <div class="kr-modal-bg" onclick="krCloseDonateModal()"></div>
+    <div class="kr-modal-content">
+        <div class="kr-modal-header">
+            <div class="kr-modal-icon">
+                <i class="fa fa-bitcoin"></i>
+            </div>
+            <div class="kr-modal-title">打赏</div>
+            <button class="kr-modal-close" onclick="krCloseDonateModal()">
+                <i class="fa fa-times-circle"></i>
+            </button>
+        </div>
+        <div class="kr-modal-body">
+            <div class="kr-donate-message">求赞助一块小布丁！( ˘ ³˘)♥</div>
+            <div class="kr-donate-qr" id="kr-donate-qr">
+                
+            </div>
+            <div class="kr-donate-platforms">
+                
+                    
+                        <button class="kr-donate-platform-button" style="color: #00A0E9;" title="支付宝" onclick="krDonateModalShowPlatformQR('https://qr.alipay.com/fkx10074h80wdlc7rkhh73b', '#00A0E9', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g><path fill="none" d="M0 0h24v24H0z"/><path fill="currentColor" d="M21.422 15.358c-3.83-1.153-6.055-1.84-6.678-2.062a12.41 12.41 0 0 0 1.32-3.32H12.8V8.872h4v-.68h-4V6.344h-1.536c-.28 0-.312.248-.312.248v1.592H7.2v.68h3.752v1.104H7.88v.616h6.224a10.972 10.972 0 0 1-.888 2.176c-1.408-.464-2.192-.784-3.912-.944-3.256-.312-4.008 1.48-4.128 2.576C5 16.064 6.48 17.424 8.688 17.424s3.68-1.024 5.08-2.72c1.167.558 3.338 1.525 6.514 2.902A9.99 9.99 0 0 1 12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10a9.983 9.983 0 0 1-.578 3.358zm-12.99 1.01c-2.336 0-2.704-1.48-2.584-2.096.12-.616.8-1.416 2.104-1.416 1.496 0 2.832.384 4.44 1.16-1.136 1.48-2.52 2.352-3.96 2.352z"/></g></svg>
+                        </button>
+                    
+                
+                    
+                        <button class="kr-donate-platform-button" style="color: #07C160;" title="微信" onclick="krDonateModalShowPlatformQR('wxp://f2f0UZPu3nG1PA01tt-I5EDw0wx_G5jA-uDkAw8PuRT9VZtUj-T9s0_Cw7IRYUpTLq7Z', '#07C160', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g><path fill="none" d="M0 0h24v24H0z"/><path fill="currentColor" d="M9.27 14.669a.662.662 0 0 1-.88-.269l-.043-.095-1.818-3.998a.473.473 0 0 1 0-.145.327.327 0 0 1 .335-.328.305.305 0 0 1 .196.066l2.18 1.527a.989.989 0 0 0 .546.167.894.894 0 0 0 .342-.066l10.047-4.5a10.73 10.73 0 0 0-8.171-3.526C6.478 3.502 2 7.232 2 11.87a7.83 7.83 0 0 0 3.46 6.296.662.662 0 0 1 .24.727l-.45 1.701a.945.945 0 0 0-.051.24.327.327 0 0 0 .334.334.414.414 0 0 0 .19-.058l2.18-1.265c.16-.098.343-.151.531-.152.099 0 .197.014.29.043 1.063.3 2.161.452 3.265.45 5.525 0 10.01-3.729 10.01-8.33a7.226 7.226 0 0 0-1.097-3.883L9.35 14.625l-.08.044z"/></g></svg>
+                        </button>
+                    
+                
+            </div>
+        </div>
+    </div>
+</div>
+<script defer src="/js/kr-modal/donate.min.js"></script>
+
+
+
+
+
+<!-- 额外的追加注入项 -->
+
+
+        <script>
+    if (!window.kr) {
+        window.kr = {};
+    }
+    window.kr.notMobile = (!(navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i)));
+    window.kr.siteRoot = "/";
+</script>
+
+
+  <script defer src="/vendors/nprogress@0.2.0/nprogress.js"></script>
+
+
+
+  <script defer src="/vendors/viewerjs@1.11.6/dist/viewer.min.js"></script>
+
+
+<script defer src="/js/kr-core.min.js"></script>
+
+
+  <script defer src="/js/kr-pjax.min.js"></script>
+
+
+<!-- 额外的追加注入项 -->
+
+
+    </body>
+</html>
