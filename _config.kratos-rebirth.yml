@@ -114,10 +114,13 @@ footer:
 posts:
   default_cover: "/images/theme/covers/cover-01.webp" # 没有头图的文章使用的默认图片
   default_covers:
+    - "/images/theme/covers/cover-12.webp"
     - "/images/theme/covers/cover-08.webp"
     - "/images/theme/covers/cover-09.webp"
+    - "/images/theme/covers/cover-13.webp"
     - "/images/theme/covers/cover-01.webp"
     - "/images/theme/covers/cover-02.webp"
+    - "/images/theme/covers/cover-14.webp"
     - "/images/theme/covers/cover-10.webp"
     - "/images/theme/covers/cover-11.webp"
     - "/images/theme/covers/cover-03.webp"

@@ -406,6 +406,12 @@ html[data-theme="dark"]
   display: none !important
 
 // 移动端适配
+@media (max-width: 767.98px)
+  // 主题用底部内边距撑开封面，链接需覆盖整个区域，避免图片高度为零。
+  .kratos-entry-border .kratos-entry-thumb > a
+    position: absolute
+    inset: 0
+
 @media (max-width: 640px)
   .kratos-page-content .kr-diagram-tabs,
   .kratos-page-content .kr-diagram-card,
