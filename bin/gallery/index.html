@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>博客图库 · Mamimi</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+        <rect x="4" y="4" width="27" height="29" rx="6" fill="#f3a674" transform="rotate(-12 17 19)"/>
+        <rect x="8" y="7" width="30" height="30" rx="7" fill="#175d54" stroke="#fffcf6" stroke-width="2"/>
+        <circle cx="27" cy="16" r="3" fill="#ffe2a3"/>
+        <path d="M13 30L20 19 25 26 28 23 34 30Z" fill="#fcf8ef"/>
+      </svg>
+      Mamimi <span>博客图库</span>
+    </div>
+    <label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="search" type="search" aria-label="搜索图库" placeholder="搜索文章、图片名称或路径"><kbd>/</kbd>
+    </label>
+    <button id="refresh" title="重新扫描本机文件" aria-label="刷新图库">↻</button>
+    <button id="add" class="primary" disabled>＋ 导入图片</button>
+  </div></header>
+  <main class="wrap">
+    <div class="intro"><div><div class="kicker">MAMIMI / LIBRARY</div><h1>我的图片 <span id="total"></span></h1></div>
+      <div class="summary"><button id="pending" aria-pressed="false">待发布</button><button id="duplicates" aria-pressed="false">重复图片</button><div id="status"></div></div>
+    </div>
+    <div id="notice" hidden></div>
+    <div class="toolbar">
+      <nav aria-label="图片来源">
+        <button data-scope="all" aria-pressed="true">全部</button>
+        <button data-scope="cdn">GitHub 图床</button>
+        <button data-scope="theme">主题素材</button>
+      </nav>
+      <div class="filters">
+        <select id="usage" aria-label="引用状态"><option value="all">所有引用状态</option><option value="linked">已找到引用</option><option value="unused">未找到引用</option></select>
+        <select id="sort" aria-label="排序"><option value="default">默认排序</option><option value="name">按路径</option><option value="size">文件从大到小</option></select>
+      </div>
+    </div>
+    <div id="grid"></div>
+    <div id="empty" hidden>没有符合条件的图片。<button id="clear">清除筛选</button></div>
+    <footer>扫描范围包括文章、站点 Markdown 文件和主题配置。未找到引用的图片仍可能被其他页面使用。</footer>
+  </main>
+  <template id="card">
+    <article><button class="preview"><img loading="lazy" alt=""></button>
+      <div class="row">
+        <button class="info"><strong></strong><small></small></button>
+        <button class="copy" title="复制图片地址" aria-label="复制图片地址"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg></button>
+      </div>
+    </article>
+  </template>
+  <dialog id="details" aria-labelledby="name">
+    <form method="dialog"><button aria-label="关闭" class="close">×</button></form>
+    <img id="large" alt="">
+    <div class="panel">
+      <h2 id="name"></h2><p id="meta"></p>
+      <div class="actions"><button id="markdown" class="primary">复制 Markdown</button><button id="link">复制图片地址</button></div>
+      <h3>文件位置</h3><code id="location"></code>
+      <div id="same"></div>
+      <div id="release" hidden>
+        <p>仅发布上方图片到公开仓库 <strong>leahana/blog-images · dev</strong>。同路径的旧内容会被更新。</p>
+        <button class="primary" id="publish">发布到 GitHub</button>
+        <p id="result" role="status"></p>
+      </div>
+      <h3>引用位置</h3><div id="references"></div>
+    </div>
+  </dialog>
+  <dialog id="importer" aria-labelledby="importTitle">
+    <form method="dialog"><button aria-label="关闭" class="close">×</button></form>
+    <form id="upload" class="panel">
+      <h2 id="importTitle">导入文章插图</h2>
+      <p>先保存到本地图床，再从图片详情发布到 GitHub。</p>
+      <label id="drop">拖入、粘贴或点击选择图片<small>PNG、JPEG、WebP，最大 10 MB</small><input type="file" accept="image/jpeg,image/png,image/webp" id="file"><img id="sample" alt="" hidden></label>
+      <label class="option"><input id="compress" type="checkbox" checked>自动压缩为 WebP，仅在文件变小时采用</label>
+      <p id="savings" role="status"></p>
+      <div id="matches" hidden>
+        <strong>已有相同图片，可复制原链接</strong>
+        <div id="reuse"></div>
+        <label class="option"><input id="allow" type="checkbox">仍要另存一份</label>
+      </div>
+      <label>目标文章<select id="post" required></select></label>
+      <label>文件名<input id="filename" required maxlength="101" placeholder="overview.png"></label>
+      <code id="target"></code>
+      <p id="error" role="alert"></p>
+      <button id="save" class="primary" type="submit">保存到本地图床</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

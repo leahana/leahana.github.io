@@ -4,11 +4,14 @@
   "private": true,
   "packageManager": "pnpm@10.27.0",
   "scripts": {
+    "images": "node bin/gallery/server.mjs",
+    "images:test": "node --test bin/gallery/gallery.test.mjs",
     "build": "hexo generate",
     "clean": "hexo clean",
     "dev": "hexo server",
     "preview": "hexo clean && hexo generate && hexo server --drafts",
     "check:secrets": "bash bin/check-secrets.sh",
+    "check:diagrams": "node bin/check-diagrams.mjs",
     "hooks:install": "bash bin/install-hooks.sh"
   },
   "hexo": {
@@ -17,7 +20,6 @@
   "dependencies": {
     "hexo": "^8.1.1",
     "hexo-deployer-git": "^4.0.0",
-    "hexo-filter-mermaid-diagrams": "^1.0.5",
     "hexo-generator-archive": "^2.0.0",
     "hexo-generator-category": "^2.0.0",
     "hexo-generator-index": "^4.0.0",
