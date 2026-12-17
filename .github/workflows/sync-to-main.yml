@@ -5,64 +5,71 @@ on:
     - cron: '0 0 * * 1'  # 每周一 00:00 UTC（北京时间 08:00）
   workflow_dispatch:
 
+concurrency:
+  group: sync-hexo-to-main
+  cancel-in-progress: false
+
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
 
 jobs:
   sync:
+    if: github.repository == 'leahana/leahana.github.io' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/hexo')
     runs-on: ubuntu-latest
-
+    timeout-minutes: 5
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
+      - name: Create or resume backup PR and merge hexo into main
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
-          fetch-depth: 0
+          script: |
+            const repo = context.repo;
+            const base = 'main';
+            const head = 'hexo';
+            const { repos, pulls } = github.rest;
+            const { data: source } = await repos.getBranch({ ...repo, branch: head });
+            const sha = source.commit.sha;
+            const { data: diff } = await github.request('GET /repos/{owner}/{repo}/compare/{basehead}', {
+              ...repo, basehead: base + '...' + sha, per_page: 1
+            });
+            if (!diff.ahead_by) {
+              core.info('main 已包含 hexo 的全部提交，跳过备份。');
+              return;
+            }
 
-      - name: Check if sync needed
-        id: check
-        run: |
-          AHEAD=$(git rev-list --count origin/main..origin/hexo)
-          echo "ahead=$AHEAD" >> "$GITHUB_OUTPUT"
-          if [ "$AHEAD" -eq 0 ]; then
-            echo "hexo 与 main 已同步，无需操作。"
-          else
-            echo "hexo 领先 main ${AHEAD} 个提交。"
-          fi
-
-      - name: Check for existing open PR
-        if: steps.check.outputs.ahead != '0'
-        id: existing
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          COUNT=$(gh pr list --base main --head hexo --state open --json number --jq 'length')
-          echo "open_prs=$COUNT" >> "$GITHUB_OUTPUT"
-          if [ "$COUNT" -gt 0 ]; then
-            PR_NUM=$(gh pr list --base main --head hexo --state open --json number --jq '.[0].number')
-            echo "已有开放 PR #${PR_NUM}，跳过创建。"
-          fi
-
-      - name: Create sync PR
-        if: steps.check.outputs.ahead != '0' && steps.existing.outputs.open_prs == '0'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          AHEAD=${{ steps.check.outputs.ahead }}
-          DATE=$(date +'%Y-%m-%d')
-          gh pr create \
-            --base main \
-            --head hexo \
-            --title "chore: sync hexo → main (${DATE})" \
-            --body "## Automated Sync
-
-          同步 **hexo** → **main**（领先 ${AHEAD} 个提交）。
-
-          此 PR 由 GitHub Actions 自动创建，用于保持 \`main\` 分支与 \`hexo\` 同步作为备份。
-
-          - **源分支**: \`hexo\`（开发主分支）
-          - **目标分支**: \`main\`（备份存档分支）
-          - **部署不受影响**: \`gh-pages\` 由 \`hexo\` 分支独立触发
-
-          ---
-          *Created by [sync-to-main](${{ github.server_url }}/${{ github.repository }}/actions/workflows/sync-to-main.yml)*"
+            const { data: open } = await pulls.list({
+              ...repo, base, head: repo.owner + ':' + head, state: 'open'
+            });
+            let pr = open[0];
+            if (!pr) {
+              const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
+              const created = await pulls.create({
+                ...repo, base, head,
+                title: 'chore: sync hexo → main (' + date + ')',
+                body: '自动备份 hexo 到 main。创建时有 ' + diff.ahead_by +
+                  ' 个待同步提交。使用合并提交保留历史，保留 hexo 分支。'
+              });
+              pr = created.data;
+            }
+            core.info('检查备份 PR ' + pr.html_url);
+            const target = { ...repo, pull_number: pr.number };
+            // GitHub 在创建 PR 后异步计算可合并状态。
+            for (let attempt = 0; attempt < 10; attempt++) {
+              pr = (await pulls.get(target)).data;
+              if (pr.mergeable != null) break;
+              await new Promise(resolve => setTimeout(resolve, 2000));
+            }
+            const fullName = repo.owner + '/' + repo.repo;
+            if (pr.head.repo?.full_name !== fullName || pr.base.repo.full_name !== fullName ||
+                pr.head.ref !== head || pr.base.ref !== base || pr.draft ||
+                pr.user.login !== 'github-actions[bot]' ||
+                !/^chore: sync hexo → main \(\d{4}-\d{2}-\d{2}\)$/.test(pr.title)) {
+              throw new Error('仅合并本仓库的自动备份 PR，请检查 #' + pr.number);
+            }
+            if (pr.head.sha !== sha || !pr.mergeable || pr.mergeable_state === 'blocked') {
+              throw new Error('分支已更新或暂时无法合并，保留 PR #' + pr.number + ' 等待下次同步。');
+            }
+            // 在服务端再次校验源提交，避免把检查期间的新推送一并合入。
+            const { data: result } = await pulls.merge({ ...target, sha, merge_method: 'merge' });
+            if (!result.merged) throw new Error(result.message);
+            core.info('备份完成 #' + pr.number + '，合并提交 ' + result.sha);
