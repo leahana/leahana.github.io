@@ -14,6 +14,235 @@ toc: true
 
 ## 2026 年
 
+### Q4（2026-10 ~ 12）
+
+#### 2026-10 ~ 12 | rust-v0.170.0 ~ v0.178.0（CLI Stable）
+
+**信息截止**：2026-12-17 | **最新 Release**：`rust-v0.178.0`（稳定版，2026-12-15）
+
+本批次属于 `cli-oss / stable`，汇总 2026-11 中下旬至 12 月中旬影响个人开发者日常工作流的 CLI 稳定版演进。
+
+| 版本 | 日期 | 一句话 |
+|------|------|--------|
+| `rust-v0.178.0` | 2026-12-15 | 默认模型切至 `GPT-6.3 Astra`；支持 `/goal`、`/persistent` 持续运行与 `/status` 70%/85% 消费预警；`codex exec --json` 补齐工具/子 Agent/Hook 事件 |
+| `rust-v0.177.0 ~ v0.177.4` | 2026-12-11 ~ 12 | `GPT-6.3 Astra` 登陆 Bedrock 与 Vertex AI；Vim 支持 `3w`/`2dd`/`P`/`X`/`S`；Command Center 多会话切屏保留流式输出 |
+| `rust-v0.175.0` | 2026-12-09 | 新增 `codex exec --cloud` 替代移除的 `codex cloud`/`codex apply`；`/diff` 覆盖整棵 worktree；插件支持声明 hooks；弃用 `-c/--config`（限旧键） |
+| `rust-v0.174.0` | 2026-12-04 | 新增 `codex --cloud` / `codex resume --cloud`；Terminal 默认接入 Vertex AI 与自定义网关 `/models` 引导；`/diff` 并排预览与 `/status` 分页报告 |
+| `rust-v0.173.0` | 2026-12-02 | 默认共享 MCP 连接；`PreToolUse` hooks 支持 `onFailure: "block"` 阻断执行；管理员可通过 `features.daemon_updates = false` 禁后台更新 |
+| `rust-v0.171.0 ~ v0.172.0` | 2026-11-20 ~ 24 | 引入 `GPT-6.2 Sol/Astra`（默认 `Sol`）；`tui_workspace` 默认开启；新增 `/rc`/`/remote`、非 Vim 撤销重做、`Tab` 斜杠参数补全与 `codex exec --remote` |
+
+##### 新特性用法
+
+- **切换 GPT-6.3 Astra 与单线程试用**（`0.178.0`，ChatGPT 合规付费与企业账号；`Try in this thread` 可不改全局默认）：
+
+```bash
+codex --model gpt-6.3-astra
+# 或在已有会话内通过 /model 选 "Try in this thread"
+```
+
+- **Persistent 模式与 `/goal` 闭环**（`0.178.0`，需模型支持；高消耗预警，建议关注 `/status` 70%/85% 提醒）：
+
+```text
+/goal
+# 发送目标任务；/persistent 切换持续模式
+# Codex 在 Resting 等待期不消耗 token，按 Tab 可在睡眠期直接引导本轮
+```
+
+- **非交互 Cloud 与远程 App-Server 执行**（`0.174.0 ~ 0.175.0`；`0.175.0` 已移除旧命令 `codex cloud` 与 `codex apply`）：
+
+```bash
+codex --cloud --env <ENV_ID>
+codex exec --cloud "运行测试并修复回归" --json
+codex exec --remote 127.0.0.1:8080 "继续当前排查"
+```
+
+- **Hook 失败阻断（`PreToolUse` `onFailure: "block"`）与 MCP 连接共享**（`0.173.0`；插件亦可在 `plugin.json` 声明 hooks）：
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "apply_patch|Bash",
+        "command": "./scripts/guard.sh",
+        "onFailure": "block"
+      }
+    ]
+  }
+}
+```
+
+##### 关键 fix
+
+- **断连与重启恢复不再丢回复或误重发**（`0.174.0`、`0.178.0`）：Cloud 断连后自动回补遗漏回复（可按 `Ctrl+R` 手动重连），不确定是否送达或权限变更未确认的队列消息会暂停待人确认；此前断线后需人工核对是否重复执行。
+- **跨重启/分支的权限与工作区隔离加固**（`0.178.0`、`0.174.0`）：`codex exec resume/fork` 继承已保存的模型、provider、effort 与审批策略；Linux/macOS/Windows 沙箱修补了软链/junction 与重叠可写目录的元数据绕过。
+- **Windows / WSL 与进程清理**（`0.175.0`、`0.178.0`）：修复 WSL 剪贴板粘贴图片卡死 TUI 与非 ASCII 键盘 `Ctrl+C`/`Ctrl+D` 失效；Unix 下退出或启动失败时自动清理本地 MCP 子进程残留。
+- **预发布观察**（截至 `2026-12-17`）：`2026-12-16` 已滚动至 `rust-v0.179.0-alpha.5` 与 `rust-v0.180.0-alpha.2`（prerelease），公开 release 页无完整说明，待后续稳定版回收后再纳入正式批次。
+
+---
+
+#### 2026-10 ~ 11 | rust-v0.160.0 ~ v0.169.1（CLI Stable）
+
+**信息截止**：2026-12-17 | **最新 Release**：`rust-v0.169.1`（稳定版，2026-11-17）
+
+本批次属于 `cli-oss / stable`，记录 2026-10 初至 11 中旬 Codex CLI 的配置体验、多网关接入与侧边工作区成型。
+
+| 版本 | 日期 | 一句话 |
+|------|------|--------|
+| `rust-v0.168.0 ~ v0.169.1` | 2026-11-13 ~ 17 | `tui_workspace` 支持多标签 side-chat 分屏与 `leader z` 缩放；支持在 TUI 内自助新增/SSH 设备码登录自定义网关 |
+| `rust-v0.167.0 ~ v0.167.2` | 2026-11-06 ~ 11 | 新增 `codex agents --no-daemon`；支持 Vertex AI 向导与系统代理开关（`/experimental`）；Vertex 默认增量流式工具更新 |
+| `rust-v0.165.0 ~ v0.166.0` | 2026-10-27 ~ 29 | 内置 `model_provider = "gcp"` 与 `GPT-6.1 Terra`；`memory v2` 默认开启；新增 `/codex doctor --network-only` 与 `codex queue --resume` |
+| `rust-v0.163.0 ~ v0.164.0` | 2026-10-15 ~ 23 | 新增 10 槽位 `/presets`、`/config` 搜索、`/keymap` leader 键（`Ctrl+X`）、`/daemon` 重启、只读工具并行与 `Daybreak` 默认启用（限合规账号） |
+| `rust-v0.160.0 ~ v0.162.1` | 2026-10-01 ~ 09 | 成为 `GPT-6.1 Sol` 默认基线；支持创建/管理 Git worktree 工具、`/mcp login <name>` 与 `/copy` 代码块/表格选择 |
+
+##### 新特性用法
+
+- **可复用 `/presets` 与内联参数切换**（`0.164.0`）：把常用提示词或斜杠命令存进 10 个编号槽位，也可直接单行传参切换模型与权限：
+
+```text
+/presets
+/model gpt-6.1-sol high
+/permissions
+```
+
+- **GCP Vertex AI 内置 Provider 与网络诊断**（`0.165.0 ~ 0.166.0`）：无需第三方中转即可通过 ADC 或凭证文件直连 Vertex AI，并用 `--network-only` 定位代理/WebSocket 故障：
+
+```toml
+# ~/.codex/config.toml
+model_provider = "gcp"
+```
+
+```bash
+codex doctor --network-only
+codex queue --resume <thread-id> "继续排查"
+```
+
+- **Side-chat 分屏与终端内图片预览**（`0.164.0`、`0.168.0 ~ 0.169.0`；Kitty/Sixel、Ghostty 与 `tmux allow-passthrough all` 可渲染图片）：
+
+```toml
+# ~/.codex/config.toml（0.171.0 起已默认开启）
+[features]
+tui_workspace = true
+```
+
+##### 关键 fix
+
+- **未信任目录的 `codex exec` 安全加固**（`0.169.0`）：即使显式传入 `--sandbox workspace-write`，`codex exec` 在未信任目录仍默认禁用项目配置与 MCP，需显式加 `--trust` 保存信任（之前易在自动化脚本中误放行或报未知阻塞）。
+- **计划交付与多客户端状态一致性**（`0.166.0`、`0.169.0`）：确认“清空上下文并执行”时若交接失败会保留原会话；恢复线程时完整还原推理 token 统计与权限配置，避免提前触发 compaction 或丢弃已批权限。
+- **沙箱与代理鉴权修复**（`0.163.0 ~ 0.164.0`）：代理先做权限校验再做 DNS 查询，Windows HTTPS/WebSocket 支持 Negotiate/NTLM 代理挑战，并修补 macOS 大小写变体路径与 `zsh` 遗产配置。
+
+---
+
+#### 2026-10 ~ 12 | GPT-6.2 / GPT-6.3 / Chat & Work 整合（App Product）
+
+**信息截止**：2026-12-17 | **最新 Release**：2026-12-14 Product Update（桌面端 `26.1209`）
+
+本批次属于 `app-product`，来源为 OpenAI / ChatGPT 官方 Changelog 与模型/速率文档（`learn.chatgpt.com`），与 GitHub CLI Release 分流记录。
+
+| 更新 | 日期 | 一句话 |
+|------|------|--------|
+| Chat & Work 合并 | 2026-12-14 | ChatGPT 与 Work 合并，Plus/Pro/Business 共享 Codex 额度（Instant 文本回复不计入）；Mac 推出语音/文本控屏工具 Skydive |
+| `GPT-5.6` 退役通知 | 2026-12-02 | `GPT-5.6 Sol/Terra` 移出选择器，`12-23` 起旧线程自动切换至 `GPT-6.2 Sol` 与 `GPT-6.1 Terra` |
+| `GPT-6.2 Astra & Sol` | 2026-11-17 | `GPT-6.2 Astra`（272K 上下文）与 `Sol`（500K 上下文，同套餐可执行更多任务）上线；Pro $200/$500 差异化开放 Ultrafast |
+| `GPT-6.1 Terra` 上线 | 2026-10-26 | 面向视觉理解与桌面/浏览器操控的高效模型，覆盖 Plus~Edu（不支持 Chat 与 UAE 驻留） |
+| `GPT-5.5` 退役 | 2026-10-14 | `GPT-5.5` 从 ChatGPT 登录的 Codex 全面退役（API Key 路径不受影响），官方建议迁往 `GPT-6.1 Sol` |
+| `GPT-6.1 Sol Ultrafast` & Composer 预测 | 2026-10-08 ~ 09 | 推出 `GPT-6.1 Sol Ultrafast`（Pro $500/合规企业）；桌面端个人 Pro（≥18 岁，支持地区）Beta 推出 `Tab` 预测下一条 prompt |
+
+##### 新特性用法
+
+- **GPT-6.2 / 6.3 选型与 Ultrafast 速率控制**（速率倍率与模型详见 `learn.chatgpt.com/docs/agent-configuration/speed`）：
+
+```bash
+# CLI / 桌面端按任务复杂度与额度效率分层选型
+codex --model gpt-6.3-astra   # 复杂跨服务排障与 Persistent 模式（Pro 支持 Pro 档）
+codex --model gpt-6.2-sol     # 日常编码与 500K 长上下文主力（性价比最高）
+codex --model gpt-6.1-terra   # 偏重 UI 视觉理解与 Browser/Computer Use
+```
+
+- **桌面端中断自动续接与本地会话管控**（`26.1106` ~ `26.1204`）：意外退出或崩溃后重启，24 小时内同账号的本地中断对话会自动恢复；桌面端支持浏览器下载按站点记白名单与 SSH 文件下载。
+
+##### 关键 fix
+
+- **模型退役脚本检查**：ChatGPT 登录路径已先后退役 `GPT-5.5`（`10-14`）与 `GPT-5.6 Sol/Terra`（`12-02`，`12-23` 强制切换）；团队与个人需排查自定义 agent、定时任务及配置文件中的硬编码模型名（API Key 用户不受限）。
+- **套餐、地区与管理员限制**：
+  - `GPT-6.2` 家族 Ultrafast（最高 4.5x）限 **Pro $200（仅 Sol）**、**Pro $500（Sol 与 Astra）** 及合规 Enterprise/Edu（默认关闭），且仅支持**美国**推理驻留；`GPT-6.1 Sol Ultrafast` 支持美/欧（EEA+CH）。
+  - Composer predictions（Beta）限 ≥18 岁个人 Pro 用户的本地/SSH 会话；企业管理员自 `26.1204` 起可在受管设备上禁止本地 Codex 会话。
+
+---
+
+### Q3（2026-07 ~ 09）
+
+#### 2026-07 ~ 09 | rust-v0.143.0 ~ v0.159.3（CLI Stable）
+
+**信息截止**：2026-12-17 | **最新 Release**：`rust-v0.159.3`（稳定版，2026-09-30）
+
+本批次属于 `cli-oss / stable`；其中 `rust-v0.142.5` 发布于 `2026-07-01`，Q3 完整稳定版主线由 `0.143.0`（`2026-07-08`）跨度至 `0.159.3`（`2026-09-30`）。
+
+| 版本 | 日期 | 一句话 |
+|------|------|--------|
+| `rust-v0.159.0 ~ v0.159.3` | 2026-09-29 ~ 30 | `GPT-6.1 Sol` 成为默认模型；新增 `instant_interrupt` 抢占式引导与流畅 Mermaid 流程图渲染 |
+| `rust-v0.156.0 ~ v0.157.1` | 2026-09-22 ~ 26 | `GPT-6 Sol/Luna` 上线；worktree 与语音（`F8`）默认开启；新增 `/tui` 全屏与 `/usage` 面板；默认启用全屏 transcript |
+| `rust-v0.152.0 ~ v0.155.1` | 2026-09-01 ~ 18 | 上线 `GPT-6 Astra`；新增 `--worktree` / `/worktree` 隔离开发与异步行内提问；`0.154.0` 正式移除 `codex mcp-server`；Mac 支持 Touch ID 审批 MCP |
+| `rust-v0.147.0 ~ v0.151.0` | 2026-08-07 ~ 29 | 新增 `--approve-for-me`、`codex agents`、`codex queue`、`codex doctor` 与 `/export`；`0.147.0` 移除 `--full-auto`；`Interrupt` 与异步 hooks |
+| `rust-v0.143.0 ~ v0.146.1` | 2026-07-08 ~ 29 | `/import` 支持迁移 Claude Code 与 Cursor 设置/MCP/会话/记忆；Multi-Agent V2 趋稳；原生音频与 Realtime V3 上线；Bedrock 接入 |
+
+##### 新特性用法
+
+- **从 Claude Code / Cursor 一键迁移与隔离 Worktree**（`0.145.0`、`/import` 随 `0.147.0` 继续增强；`0.154.0` 引入 `--worktree` 并于 `0.156.0` 默认开启）：
+
+```text
+/import
+# 交互导入 Claude Code / Cursor 的规则、MCP、插件、会话与记忆
+```
+
+```bash
+codex --worktree "重构认证模块"
+codex --sandbox workspace-write   # 替代已移除的 codex exec --full-auto
+```
+
+- **全屏 TUI、语音模式与诊断导出**（`0.148.0 ~ 0.156.0`）：
+
+```text
+/tui         # 启用带全文搜索、鼠标选区复制、Mermaid 与公式渲染的全屏界面
+/voice       # F8 一键切换语音对话（Linux/Windows 已内置音频运行时）
+/usage       # 查看额度消耗、token 统计与技能/插件活动
+/export      # 将完整终端会话导出为 Markdown 文件或剪贴板
+```
+
+##### 关键 fix
+
+- **破坏性命令与入口清理提醒**：`0.147.0` 移除 `codex exec --full-auto`（需改为 `--sandbox workspace-write`）；`0.154.0` 正式删除已弃用的 `codex mcp-server` 入口，第三方集成需改用实验性的 `codex app-server`。
+- **提示词分支回退与超长会话卡顿**（`0.145.0 ~ 0.146.0`）：编辑早期 prompt 或重试被安全拦截的轮次改为生成上下文分支，不丢失原对话与附件引用；增量 Markdown 渲染显著减轻长输出卡顿。
+- **跨平台沙箱与代理链路修复**（`0.143.0 ~ 0.159.0`）：支持 macOS/Windows 系统代理与 PAC/WPAD；保护 `.aws` 与 `.git` 元数据在重叠可写目录中只读；抑制 Windows 后台进程与 MCP 弹出闪烁黑框。
+
+---
+
+#### 2026-07 ~ 09 | 并入 ChatGPT 桌面端与 GPT-6 / 6.1 家族（App Product）
+
+**信息截止**：2026-12-17 | **最新 Release**：2026-09-29 Product Update
+
+本批次属于 `app-product`，记录 2026 Q3 Codex 桌面端整合、浏览器/GitLab 扩展与 GPT-6 模型切换。
+
+| 更新 | 日期 | 一句话 |
+|------|------|--------|
+| `GPT-6.1 Sol` 上线 | 2026-09-29 | 近 Astra 级复杂编码能力但更省额度，适合长时间高频任务 |
+| `GPT-6 Sol & Luna` 上线 | 2026-09-22 | token 单价低于 GPT-5.6；Free/Go 桌面端可用 Luna，Plus~Edu 用双模型（Enterprise 需管理员开启） |
+| `GPT-5.3-Codex-Spark` 弃用 & `5.5` 退场预告 | 2026-09-14 | `GPT-5.3-Codex-Spark` 停服；预告 `GPT-5.5` 于 `10-14` 从 ChatGPT 登录路径退役 |
+| `GPT-5.4` 退役 & 扩展浏览器 / 事件触发 | 2026-07-31 ~ 08-25 | `08-31` 从 ChatGPT 登录移除 `GPT-5.4/5.4 mini`；新增 Edge/Brave/Opera/Vivaldi 扩展、WebMCP Site Tools、GitLab Cloud (Beta) 与定时事件触发 |
+| Codex 并入 ChatGPT 桌面端 & Linux 预览 | 2026-07-09 ~ 08-13 | 桌面端 `26.707` 合体并上线 PR Chat / 多文件夹项目；`08-11` 发布 Linux 桌面端预览（`.deb`/`.rpm`）与外部 Agent 导入；推出 macOS Computer History |
+
+##### 新特性用法
+
+- **多浏览器侧边协作与 GitLab Merge Request 审查**（`26.820`、`2026-08-19`）：Chrome 扩展支持扩展至 Edge、Brave、Opera（不含侧聊）、Vivaldi；在 Codex Cloud 绑定 GitLab 项目后可在 Issue/MR 中 `@codex` 触发自动评审（自托管需 GitLab 19.0+ 与管理员配置）。
+- **多文件夹本地项目与只读线程快照分享**（`26.715`、`2026-08-20`）：一个本地项目可关联多个代码仓库并在 PR Review 面板统一查看 diff；macOS 桌面端支持生成脱敏只读线程链接分享给外部（工作区账号仅限同工作区访问）。
+
+##### 关键 fix
+
+- **Q3 模型退役清单**：`GPT-5.4` 与 `GPT-5.4 mini` 已于 `2026-08-31` 从 ChatGPT 登录路径下线（API Key 仍可用），官方推荐替换为 `GPT-5.6/6.x` 系列；`GPT-5.3-Codex-Spark` 于 `2026-09-14` 停服。
+- **地区与套餐门控**：Linux 桌面端为 Preview；WebMCP Site tools 不支持 Enterprise/Edu 与 Luna；macOS `Record & Replay` 于 `07-31` 开放至 EU/UK/CH，而 `Computer History` 在 `08-13` 发布初期排除 EEA/CH/UK 后于 `08-20` 扩展至欧洲（Pro/Business/Enterprise 可用，企业需管理员开启）。
+
+---
+
 ### Q2（2026-04 ~ 06）
 
 #### 2026-04 | Model Availability Update
@@ -761,3 +990,4 @@ requires_openai_auth = true
 | v1.8 | 2026-04-29 | 追加 0.125.0 稳定版与 0.126.0-alpha.1 ~ alpha.11 预发布观察 |
 | v1.9 | 2026-05-06 | tags 收敛（删除 GPT-5.4）、2025-Q3 批次补齐三段式占位、`(无)` 文案统一为「本批次无关键 fix」 |
 | v1.10 | 2026-05-18 | 追踪 2026-05 App 与 CLI 稳定版更新；修正 frontmatter tags |
+| v1.11 | 2026-12-17 | 追加 2026 Q3–Q4（`rust-v0.143.0 ~ v0.178.0` CLI Stable 与 App/Product 批次），涵盖 GPT-6/6.1/6.2/6.3 演进、`/goal`/`/persistent`、Worktree、Cloud CLI 与退役门控提示 |
