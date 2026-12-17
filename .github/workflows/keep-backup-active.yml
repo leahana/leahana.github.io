@@ -1,0 +1,51 @@
+name: Keep weekly backup active
+
+# 独立于定时任务，长期停更后仍可由下一次推送唤醒。
+on:
+  push:
+    branches: [hexo]
+  workflow_run:
+    workflows: ['Sync hexo to main']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: keep-backup-active
+  cancel-in-progress: false
+
+jobs:
+  maintain:
+    if: github.repository == 'leahana/leahana.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Refresh the weekly backup or recover from inactivity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/actions/workflows/sync-to-main.yml"
+          state=$(gh api "$endpoint" --jq .state)
+          echo "Backup workflow state: $state"
+          case "$state" in
+            active)
+              # 每周预防性启用，不产生空提交。日常推送只检查状态。
+              if [[ "$GITHUB_EVENT_NAME" == push ]]; then exit 0; fi
+              ;;
+            disabled_inactivity) ;;
+            disabled_manually)
+              echo "Keeping the backup disabled by user request."
+              exit 0
+              ;;
+            *)
+              echo "::error::Unexpected backup state: $state"
+              exit 1
+              ;;
+          esac
+          gh api --method PUT "$endpoint/enable"
+          test "$(gh api "$endpoint" --jq .state)" = active
+          echo "Weekly backup is active."
