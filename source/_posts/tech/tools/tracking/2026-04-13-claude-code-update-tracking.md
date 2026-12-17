@@ -41,6 +41,112 @@ toc: true
 
 ## 2026 年
 
+### Q4（2026-10 ~ 12）
+
+#### 2026-10 ~ 12 | v2.1.287 ~ v2.1.350
+
+**信息截止**：2026-12-17 | **最新 Release**：`v2.1.350`（2026-12-16；最近具体特性锚定 `v2.1.349`）
+
+| 版本 | 日期 | 一句话 |
+|------|------|--------|
+| `v2.1.347 ~ v2.1.350` | 2026-12-14 ~ 16 | 支持 **MCP 事件订阅**（Pro/Max/Ultra Opt-in Beta）与 `/eval-builder` 回测；并发 subagent 上限提至 64；`MEMORY.md` 降级为非强制建议；新增 `CLAUDE_CODE_WEB_SEARCH_MODEL` |
+| `v2.1.333 ~ v2.1.345` | 2026-11-30 ~ 12-10 | 本地 `/code-review` 支持仓库根及目录级 `REVIEW.md`；新增 `claude mcp add --web` 连接器添加；`/workflows` 按 `p` 断点恢复 |
+| `v2.1.321` | 2026-11-09 | **Claude Fable 5.2**（`claude-fable-5-2`）成为默认 Fable 模型，1M 上下文，`$8/$40` per Mtok（`$0.20` 缓存读） |
+| `v2.1.311 ~ v2.1.316` | 2026-10-26 ~ 31 | `ultrathink` 支持 `Opus 5.5`/`Sonnet 5.5`/`Haiku 5.5`/`Fable 5.1` 的 `xhigh` 档位；新增 `blockWritesOutsideWorkingDirectories`；Opus 4.8 fast mode 于 `11-30` 移除 |
+| `v2.1.293` | 2026-10-07 | **Claude Haiku 5.5**（`claude-haiku-5-5`）成为默认 Haiku 模型，1M 上下文，`$0.10/$0.50` per Mtok（超 100K 为 `$0.50/$2.50`） |
+
+##### 新特性用法
+
+- **订阅 MCP 外部事件自动触发**（`v2.1.345+` / `v2.1.349`，**Public Beta**：仅限 **Pro / Max / Ultra** 个人订阅，Team/Enterprise 暂不支持；仅支持 HTTP MCP，且不可在 `bypassPermissions` 或 `dontAsk` 模式下启用）：
+
+```bash
+CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude
+# 会话内让 Claude 查询并订阅事件，如：
+# "Subscribe to build.finished for the main branch"
+# 退订：运行 /tasks 选中订阅按 x
+```
+
+- **仓库级 / 目录级 `REVIEW.md` 与 `/eval-builder` 自审回测**（`v2.1.333 ~ v2.1.347`；`/eval-builder` 为付费订阅 Beta；GitHub PR 自动 Code Review 为 Team/Enterprise 专属且不含 Zero Data Retention）：
+
+```text
+# 在仓库根目录或子目录放置 REVIEW.md 约定审查规则
+/code-review                  # 本地自动按 REVIEW.md 审查；默认隐藏 nit
+/code-review --include-nits   # 显示轻微问题与历史问题
+/eval-builder                 # 用历史 PR 回测 REVIEW.md 命中质量
+```
+
+- **长流程中断恢复与并发扩展**（`v2.1.345 ~ v2.1.349`；≤4GB 内存设备并发默认降为 32）：
+
+```bash
+export CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=64
+export CLAUDE_CODE_WEB_SEARCH_MODEL=claude-haiku-5-5
+claude mcp add --web <name> <url>   # 付费方案注册为 claude.ai 连接器
+```
+
+- **语音听写（Voice Dictation）前置条件**（`v2.1.331 ~ v2.1.332` 优化超时至无说话 60 秒 / 最长 10 分钟，不消耗用量额度）：需使用 `claude.ai` 订阅账号与本地麦克风（WSL 需 WSLg），Console API Key、SSH 与 Cloud 会话不可用。
+
+##### 关键 fix
+
+- **Memory 与沙箱行为变更避坑**（`v2.1.348 ~ v2.1.349`）：`MEMORY.md` 不再作为必须严格执行的指令呈现（硬性规则请写进 `CLAUDE.md`）；独立 Claude Design 下线并移除 `/design-login` 等命令；沙箱内 shell 启动文件改在空目录执行，项目级 alias/函数默认不加载。
+- **网关 / 代理 403 回归与长耗时挂起修复**（`v2.1.333`、`v2.1.348`）：修复 `v2.1.347` 引入的代理网关拒绝新 beta header 导致全量报错，以及 `git status` 慢、token 计数无响应、LSP 静默和 Linux 大量文件构建导致数 GB 内存/CPU 100% 飙升问题。
+- **崩溃重启防重复执行与凭据保护**（`v2.1.348 ~ v2.1.349`）：修复崩溃恢复后可能重复执行中断命令的问题（会先提示 Claude 可能已执行过）；修复 `2.1.341 ~ 2.1.346` 误删 auto memory 内容及中断后台进程后无法用 `Ctrl+C` 恢复的问题。
+
+---
+
+### Q3（2026-07 ~ 09）
+
+#### 2026-07 ~ 09 | v2.1.198 ~ v2.1.286
+
+**信息截止**：2026-12-17 | **最新 Release**：`v2.1.286`（2026-09-30）
+
+| 版本 | 日期 | 一句话 |
+|------|------|--------|
+| `v2.1.280 ~ v2.1.286` | 2026-09-22 ~ 30 | **Opus 5.5**（`$4/$20`）与 **Sonnet 5.5**（`$2/$10`）先后成默认模型；新增 `claude --desktop`、`claude plugin configure`、`allowedProviders` 与 30 分钟后台命令超时 |
+| `v2.1.257` | 2026-09-01 | **Claude Fable 5.1**（`claude-fable-5-1`）成为默认 Fable 模型，1M 上下文，`$10/$50` per Mtok（`$0.25` 缓存读） |
+| `v2.1.246 ~ v2.1.251` | 2026-08-25 ~ 28 | 新增 `PreModelSwitch`/`PostModelSwitch` hooks、`--restricted` 安全模式、`/cost` 缓存命中分析、`/claude-api cost-optimize` 与跨会话同机 `SendMessage`；`/effort` 按模型记忆；`/loop` 开放给 Bedrock/Vertex/Foundry |
+| `v2.1.212 ~ v2.1.219` | 2026-07-17 ~ 24 | **Claude Opus 5**（`claude-opus-5`）上线（1M 上下文）；`/code-review` 与 `context: fork` 技能默认后台运行；MCP 超 2 分钟自动转后台；`sandbox.network.strictAllowlist` 上线 |
+| `v2.1.202` | 2026-07-06 | `/review <pr>` 回归单轮快评，多 Agent 深度评审分离至 `/code-review <level> <pr#>`；`/config` 新增动态工作流规模参考 |
+
+##### 新特性用法
+
+- **Claude 5 / 5.5 全系 1M 上下文与成本优化工具**（`v2.1.219 ~ v2.1.284`）：Opus 5.5 将单价降至 `$4/$20` Mtok、Sonnet 5.5 降至 `$2/$10` Mtok（缓存读低至 `$0.20`），配合 `/cost` 缓存命中统计与一键调优：
+
+```text
+/model claude-opus-5-5        # 复杂推理与架构任务（1M 上下文）
+/model claude-sonnet-5-5      # 高性价比日常开发主力
+/cost                         # 查看本会话 Prompt Cache 命中率与失效重缓存量
+/claude-api cost-optimize     # 针对 API 项目的缓存/批处理/模型档位诊断
+```
+
+- **受限安全运行与自动化门控**（`v2.1.219`、`v2.1.248`、`v2.1.285`）：
+
+```bash
+# 仅限当前目录读写，禁用命令/代码执行与 WebFetch，忽略外部 settings
+claude --restricted "只读审计当前仓库结构"
+# 直接在当前目录或指定会话拉起 Claude Desktop
+claude --desktop --resume <session-id>
+```
+
+```json
+{
+  "sandbox": {
+    "network": {
+      "strictAllowlist": true
+    }
+  }
+}
+```
+
+- **防失控默认配额保护**（`v2.1.212`、`v2.1.217`、`v2.1.285`）：单会话 WebSearch 与 Subagent 派生默认上限均为 200 次，并发 Subagent 默认 20 个且默认禁止嵌套派生，后台 Shell 默认 30 分钟（最长 2 小时）自动收口，可通过 `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION`、`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` 按需放宽。
+
+##### 关键 fix
+
+- **小时级 OAuth 刷新导致的 Prompt Cache 失效**（`v2.1.248`）：修复订阅登录每隔约 1 小时刷新 token 时重渲染工具定义，导致 1M 长会话思维链与缓存全量失效的隐蔽高成本 Bug。
+- **长会话性能退化与数 GB 内存泄漏**（`v2.1.216 ~ v2.1.217`）：修复消息标准化随轮次 O(n²) 变慢、被截断的 MCP 输出长期驻留内存，以及 `SKILL.md` 大括号路径展开触发 OOM 的问题。
+- **安全边界与 Windows 编码修复**（`v2.1.217 ~ v2.1.218`、`v2.1.251`）：修复文件工具被符号链接切换绕过工作目录限制、Windows `C:\Users\u...` 中 `\u` 被误解析为 CJK 字符、以及 Windows 自动更新失败导致 `claude.exe` 丢失的问题。
+
+---
+
 ### Q2（2026-04 ~ 06）
 
 #### 2026-04 | v2.1.89 ~ v2.1.97
@@ -440,3 +546,4 @@ toc: true
 | v1.6 | 2026-04-29 | 增量追踪至 v2.1.122；补记 v2.1.120 resume 崩溃回滚、HTTP/SSE MCP、Bedrock service tier、企业托管策略与 hook/model 元数据 |
 | v1.7 | 2026-05-06 | 全量结构对齐：tags 标准化为 kebab-case、frontmatter 同步至 v4.4 规范、复核占位章节 |
 | v1.8 | 2026-05-18 | 追踪至 v2.1.143；补入 agents、goal、插件依赖与后台会话更新 |
+| v1.9 | 2026-12-17 | 增量追踪 2026 Q3–Q4（`v2.1.198 ~ v2.1.350`），记录 Claude 5/5.5/Fable 5.x 系列上线、MCP 事件订阅、Voice/`REVIEW.md`/`/eval-builder`、缓存与内存稳定性修复 |
