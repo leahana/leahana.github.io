@@ -4,6 +4,8 @@
   "private": true,
   "packageManager": "pnpm@10.27.0",
   "scripts": {
+    "images": "node bin/gallery/server.mjs",
+    "images:test": "node --test bin/gallery/gallery.test.mjs",
     "build": "hexo generate",
     "clean": "hexo clean",
     "dev": "hexo server",
