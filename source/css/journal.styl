@@ -1,0 +1,759 @@
+// 雨后晴空。沿用 Kratos 的毛玻璃变量、飞鸟背景和手写签名。
+:root
+  --kr-theme-text: #172f48
+  --kr-theme-text-alt: #4a6074
+  --kr-theme-text-muted: #536e82
+  --kr-accent: #126c99
+  --kr-accent-hover: #075477
+  --kr-accent-soft: rgba(38, 133, 176, .1)
+  --kr-accent-secondary: #df8059
+  --kr-nav-text: #173651
+  --kr-nav-bg: rgba(250, 254, 255, .88)
+  --kr-glass-bg: rgba(253, 254, 255, .9)
+  --kr-glass-divider: rgba(41, 95, 132, .14)
+  --kr-glass-border: rgba(255, 255, 255, .84)
+  --kr-glass-shadow: 0 8px 28px rgba(32, 72, 115, .1)
+  --kr-glass-shadow-hover: 0 12px 36px rgba(32, 72, 115, .17)
+  --kr-bg-scrim: linear-gradient(180deg, transparent 24%, rgba(216, 240, 252, .38) 56%, rgba(211, 231, 252, .72))
+  --journal-paper: rgba(253, 254, 255, .96)
+  --journal-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif
+  --journal-copy: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif
+
+html[data-theme="dark"]
+  --kr-theme-text: #eaf4ff
+  --kr-theme-text-alt: #bdcee1
+  --kr-theme-text-muted: #a4bcd0
+  --kr-accent: #83d4f7
+  --kr-accent-hover: #b6eaff
+  --kr-accent-soft: rgba(131, 212, 247, .12)
+  --kr-accent-secondary: #ffc69b
+  --kr-nav-text: #e4f2ff
+  --kr-nav-bg: rgba(14, 32, 52, .9)
+  --kr-glass-bg: rgba(20, 38, 61, .87)
+  --kr-glass-divider: rgba(189, 225, 255, .15)
+  --kr-glass-border: rgba(193, 221, 255, .16)
+  --kr-glass-shadow: 0 8px 32px rgba(7, 15, 34, .21)
+  --kr-glass-shadow-hover: 0 14px 40px rgba(5, 12, 30, .38)
+  --kr-bg-scrim: linear-gradient(180deg, rgba(12, 30, 66, .38), rgba(9, 27, 57, .78) 85%)
+  --journal-paper: rgba(18, 35, 56, .96)
+
+  .kratos-cover.kratos-cover-2 .kr-hero-subtitle-pill
+    background: none
+
+:focus-visible
+  outline: 3px solid var(--kr-accent)
+  outline-offset: 3px
+
+// 导航与题签。纸飞机呼应背景的飞鸟，标题仍可点击返回首页。
+#kratos-desktop-topnav .kr-nav-brand,
+#kratos-mobile-topnav .color-logo a
+  display: inline-flex
+  align-items: center
+  gap: 10px
+  padding: 0
+  font-size: 24px
+  letter-spacing: .01em
+
+  &::before
+    content: ""
+    width: 28px
+    height: 27px
+    background: url("/images/theme/plane.svg") center / contain no-repeat
+    transition: transform .25s ease
+
+  &:hover::before
+    transform: translate(3px, -2px)
+
+#kratos-desktop-topnav
+  .sf-menu > li
+    &:last-child > ul.sub-menu
+      right: 0
+      left: auto
+      transform: none
+
+    > a
+      height: 38px
+      font-size: 15px
+      gap: 8px
+
+    &.kr-nav-active > a
+      background: transparent
+
+      &::after
+        content: ""
+        position: absolute
+        bottom: -2px
+        width: 22px
+        height: 3px
+        border-radius: 4px
+        background: var(--kr-accent)
+
+#kratos-mobile-topnav
+  background: var(--kr-nav-bg)
+
+#kratos-header #kratos-mobile-topnav .kratos-nav-toggle
+  top: 6px
+  right: 10px
+  height: 44px
+  width: 44px
+  display: grid
+  place-items: center
+  cursor: pointer
+
+  i, i::before, i::after
+    width: 22px
+    height: 2px
+    border-radius: 2px
+    background: var(--kr-nav-text)
+
+#offcanvas-menu:not(.show)
+  visibility: hidden
+
+// 翻页时 PJAX 只替换 #main，直接随当前内容改变横幅高度。
+.kratos-start.kratos-hero-2
+  height: 328px
+
+.kratos-cover.kratos-cover-2
+  height: 100%
+
+  .kr-hero-scrim
+    background: radial-gradient(ellipse at 50% 42%, rgba(23, 73, 107, .44), transparent 68%)
+
+  .desc
+    margin-top: 36px
+
+    .kr-hero-title
+      font-size: clamp(48px, 5.9vw, 84px)
+      letter-spacing: .015em
+      text-shadow: 0 3px 12px rgba(19, 61, 98, .36)
+
+    .kr-hero-subtitle-pill
+      margin: 10px 2px 0 0
+      transform: rotate(-3deg)
+
+      span
+        font-size: 14px
+        letter-spacing: .12em
+
+    &::after
+      content: ""
+      position: absolute
+      pointer-events: none
+      right: -135px
+      top: -12px
+      width: 156px
+      height: 100px
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 156 100'%3E%3Cpath fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-dasharray='4 6' d='M5 79C30 98 88 74 69 51C50 28 21 79 80 63Q98 58 119 34'/%3E%3Cpath fill='white' d='M105 24L149 6L137 46L123 33L117 42L116 32L141 12L115 29Z'/%3E%3C/svg%3E") center / contain no-repeat
+      filter: drop-shadow(0 2px 4px rgba(21, 75, 105, .25))
+
+  .kr-hero-scroll-cue
+    background: rgba(26, 81, 114, .28)
+    bottom: 8px
+
+body:has(.kratos-page-inner) .kratos-start.kratos-hero-2
+  height: 228px
+
+  .desc
+    margin-top: 58px
+
+    .kr-hero-title
+      font-size: 54px
+
+    &::after
+      width: 112px
+      right: -92px
+
+  .kr-hero-scroll-cue
+    display: none
+
+// 列表的封面贯穿文字和页脚。无图、普通页面与搜索结果保持各自的布局。
+@media (min-width: 992px)
+  #main
+    .kr-main-col.col-md-8
+      width: 70.5%
+
+    #kratos-widget-area
+      width: 29.5%
+
+.kratos-entry-border
+  &:has(.kratos-entry-post-main)
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: 12px 24px
+    padding: 18px 24px
+
+    &::before, &::after
+      display: none
+
+    &:has(.kratos-entry-thumb)
+      grid-template-columns: 36% minmax(0, 1fr)
+      padding-left: 18px
+
+    .kratos-entry-post-main
+      display: contents
+
+    .kratos-entry-thumb
+      grid-row: 1 / 3
+      width: auto
+      height: auto
+      min-height: 184px
+      padding: 0
+      box-shadow: none
+
+      a
+        position: absolute
+        inset: 0
+
+    .kratos-entry-post-inner
+      align-self: center
+
+    .kratos-entry-post-meta
+      align-self: end
+      display: flex
+      align-items: center
+      justify-content: space-between
+      gap: 12px
+      padding: 8px 0 0
+      background: none
+      border-radius: 0
+      line-height: 24px
+      font-variant-numeric: tabular-nums
+
+      .pull-left
+        overflow: hidden
+        white-space: nowrap
+        text-overflow: ellipsis
+
+        > a
+          display: inline
+
+      .pull-right
+        flex-shrink: 0
+
+      time
+        margin-right: 10px
+
+      i
+        margin: 0 4px 0 0
+        color: var(--kr-theme-text-muted)
+
+      .read-more
+        margin: 0
+        font-size: 13px
+
+        i::before
+          content: "\f178"
+
+  .kratos-entry-post-inner
+    .kratos-entry-header
+      gap: 8px
+      margin-bottom: 9px
+
+      .label-link
+        background: none
+        color: var(--kr-accent)
+        padding: 0
+        font-size: 12px
+        letter-spacing: .1em
+        text-transform: uppercase
+        font-weight: 700
+        box-shadow: none
+
+        &:hover
+          color: var(--kr-accent-hover) !important
+          box-shadow: none
+
+        & + .label-link::before
+          content: "/"
+          color: var(--kr-theme-text-muted)
+          margin-right: 8px
+          opacity: .6
+          font-weight: 400
+
+    .kratos-entry-title
+      font: 700 23px/1.42 var(--journal-serif)
+      text-wrap: balance
+      overflow-wrap: anywhere
+
+    .kratos-entry-content p
+      font-size: 14.5px
+      line-height: 1.75
+      overflow: hidden
+      display: -webkit-box
+      -webkit-box-orient: vertical
+      -webkit-line-clamp: 3
+      overflow-wrap: anywhere
+
+#kratos-widget-area .widget
+  &.widget-kratos-about
+    .about-author
+      font-size: 25px
+      margin-top: 6px
+
+    .textwidget p
+      font: italic 600 18px/1.4 var(--journal-serif)
+
+    .site-meta > .meta-item
+      display: flex
+      flex-direction: column-reverse
+      gap: 5px
+      padding: 2px 0
+
+      .count
+        font-size: 20px
+
+  > .widget-title
+    font: 700 18px/1.5 var(--journal-serif)
+
+    &:not(.no-after)::after
+      background: var(--kr-accent)
+      width: 30px
+
+  &.widget-kratos-tags .tag-clouds a
+    border-color: var(--kr-glass-divider)
+    padding: 3px 10px
+    border-radius: 8px
+
+// 阅读页固定行长，保留主题现有的浮动目录与返回顶部工具。
+#kratos-blog-post .row > .kr-post-main
+  width: 100%
+  max-width: 1010px
+  float: none
+  margin-inline: auto
+
+  .kratos-page-inner
+    background: var(--journal-paper)
+
+.kratos-page-inner
+  .kratos-page-header
+    padding-bottom: 20px
+    margin-bottom: 22px
+
+    .kratos-page-title
+      text-wrap: balance
+      line-height: 1.5
+      padding: 0
+      margin-bottom: 12px
+      font-size: clamp(25px, 2.4vw, 34px)
+
+      &:only-child
+        margin-bottom: 0
+
+      &::after
+        display: none
+
+    ul.kratos-page-meta
+      gap: 6px 22px
+
+      > li
+        font-size: 13px
+        padding: 0
+        border: none
+        background: transparent
+
+  .kratos-page-content.kr-post
+    font-size: 17px
+    line-height: 1.95
+
+    [itemprop="articleBody"] > p:first-child
+      font-size: 1.06em
+      line-height: 1.9
+      text-wrap: pretty
+
+    img
+      box-shadow: 0 6px 20px rgba(18, 42, 76, .09)
+
+    h2
+      font-size: 1.45em
+      margin-top: 1.8em
+      padding-left: 18px
+
+      &::before
+        background: var(--kr-accent)
+        height: 1em
+        top: .45em
+
+    h3
+      border-bottom: none
+      font-size: 1.24em
+
+    blockquote
+      border: none
+      border-left: 3px solid var(--kr-accent)
+      border-radius: 0 12px 12px 0
+      padding: 12px 26px 12px 20px
+
+    .kr-table-wrap
+      border-color: var(--kr-glass-divider)
+
+      th, td
+        line-height: 1.75
+        font-size: 15px
+        padding: 12px 16px
+
+    :not(pre) > code
+      border-radius: 5px
+      padding: .06em .32em
+      overflow-wrap: anywhere
+
+// 保留标题锚点，悬停时再显示链接图标。
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post
+  h2, h3, h4, h5, h6
+    position: relative
+
+    .headerlink
+      position: absolute
+      left: -1em
+      text-decoration: none
+
+      &::before
+        opacity: 0
+        left: 0
+
+    &:hover .headerlink::before, .headerlink:focus-visible::before
+      opacity: 1
+
+// 代码头固定，长行在代码区域内部滚动。
+.kratos-page-inner .kratos-page-content figure.highlight
+  background: #20384e
+  box-shadow: 0 6px 16px rgba(14, 35, 57, .11)
+  border: none
+  overflow: hidden
+
+  .code-lang-badge
+    background: transparent
+    color: #c0d6e8
+    top: 10px
+    padding: 2px 0
+
+  .copy-code
+    top: 6px
+    border-radius: 7px
+    color: #ecf6ff
+    opacity: 1
+
+  table
+    display: block
+    margin: 40px 0 0
+
+    td
+      padding: 0
+      border: 0
+      background: #122638
+
+      pre
+        padding-block: 15px
+        font: 400 14px/1.8 "JetBrains Mono", Consolas, "Noto Sans SC", "Microsoft YaHei", monospace
+        color: #e5eff8
+
+      &.gutter pre
+        color: #94b3c8
+        background: #172e43
+
+  &.text
+    .gutter
+      display: none
+
+    td.code
+      margin-left: 0
+
+      pre
+        white-space: pre-wrap
+        overflow-wrap: anywhere
+
+        .line
+          display: inline
+          padding: 0
+
+        padding-inline: 18px
+
+.kratos-page-content .kr-diagram-card,
+.kratos-page-content .kr-diagram-tabs
+  border-color: var(--kr-glass-divider)
+  box-shadow: none
+
+// 检索、归档、分类、标签页。
+.kratos-entry-border .kratos-entry-post-inner.kr-search-result
+  padding: 22px
+  margin: 0
+
+.kratos-page-content.kr-search-input
+  #search-input
+    min-width: 0
+
+  .btn.btn-primary
+    flex-shrink: 0
+    color: var(--journal-paper)
+
+.kratos-page-content.kr-search-result
+  margin: 0
+
+  .search-demo-tags
+    display: flex
+    flex-wrap: wrap
+    gap: 6px 12px
+
+    a
+      margin: 0
+      font-size: 15px !important
+      color: var(--kr-accent) !important
+
+      &:hover
+        text-decoration-color: currentColor
+
+.kratos-page-content:is(.kr-tags, .kr-categories) > div,
+.kratos-page-content.kr-archive .archive.post-block
+  margin-left: 0 !important
+
+.kratos-page-inner .kratos-page-content
+  .categories
+    ul
+      padding-left: 0
+
+    .category-list-child
+      border-left: 1px solid var(--kr-glass-divider)
+      padding-left: 24px
+      margin: 0 0 0 22px
+
+    .category-list-item
+      padding: 0
+
+      .category-list-link
+        display: block
+        padding: 9px 12px 9px 38px
+        margin-left: 0
+        font-size: 16px
+        border-radius: 8px
+        text-decoration: none
+
+        &::before
+          content: "\f114"
+          font: 16px/1 FontAwesome
+          color: var(--kr-accent)
+          background: none
+          left: 12px
+          width: auto
+          height: auto
+          margin: -8px 0 0
+
+        &:hover
+          background: var(--kr-accent-soft)
+
+  .archive-page-counter
+    text-align: center
+    font: 400 15px/1.7 var(--journal-copy)
+    color: var(--kr-theme-text-alt)
+    margin-bottom: 24px
+
+  .posts-collapse
+    margin: 0 0 0 6px
+
+    .post-header .post-title
+      font-family: var(--journal-copy)
+      margin-block: 16px
+
+      a
+        text-decoration: none
+
+    .archive-year
+      font-size: 26px
+
+  .arc-tags
+    display: flex
+    flex-wrap: wrap
+    gap: 8px
+
+    a[rel="tag"]
+      display: inline-block
+      margin: 0
+      border-radius: 8px
+      padding: 5px 12px
+      box-shadow: none
+      font-size: 14px
+      text-decoration: none
+      max-width: 100%
+      white-space: normal
+
+@media (max-width: 991px)
+  .kratos-page-inner .kratos-page-content .kratos-post-inner-toc
+    margin: 0 0 20px
+    padding: 0 16px
+    border: 1px solid var(--kr-glass-divider)
+    background: var(--kr-accent-soft)
+    border-radius: 10px
+
+    summary
+      color: var(--kr-accent)
+      cursor: pointer
+      font: 600 15px/46px var(--journal-copy)
+      list-style: none
+
+      &::after
+        content: "\f107"
+        float: right
+        font: 18px/46px FontAwesome
+
+    details[open] > summary::after
+      transform: rotate(180deg)
+
+    .toc
+      margin: 0
+      padding: 0 0 12px
+      font-size: 14px
+      line-height: 1.65
+
+      .toc-link
+        display: block
+        padding: 5px 0
+        text-decoration: none
+
+// 主题页脚的 backdrop-filter 会让固定工具栏跟着页脚滚走。
+#footer
+  backdrop-filter: none
+  -webkit-backdrop-filter: none
+  background: var(--kr-glass-bg)
+
+.kr-tool .tool > .box
+  right: auto
+
+.pagination
+  flex-wrap: wrap
+
+@media (max-width: 767.98px)
+  #kratos-desktop-topnav
+    display: none
+
+  .navigation.post-navigation
+    grid-template-columns: minmax(0, 1fr)
+
+  .pagination
+    gap: 4px
+
+    a, span
+      min-width: 30px
+      padding-inline: 5px
+
+  .kratos-start.kratos-hero-2
+    height: 188px !important
+
+    .desc
+      margin-top: 0
+
+      .kr-hero-title
+        font-size: clamp(34px, 10vw, 46px)
+
+      &::after
+        right: -34px
+        top: -31px
+        width: 66px
+        height: 54px
+
+      .kr-hero-subtitle-pill
+        align-self: center
+        margin-top: 12px
+
+        span
+          font-size: 11px
+
+  body:has(.kratos-page-inner) .kratos-start.kratos-hero-2
+    height: 144px !important
+
+    .desc
+      margin-top: 0
+
+      .kr-hero-title
+        font-size: 34px
+
+      &::after
+        right: -34px
+        width: 66px
+
+  #kratos-blog-post
+    padding-top: 0
+
+  .kratos-entry-border
+    &:has(.kratos-entry-post-main)
+      padding: 16px
+      gap: 14px
+
+      &:has(.kratos-entry-thumb)
+        grid-template-columns: minmax(0, 1fr)
+        padding-left: 16px
+
+      .kratos-entry-thumb
+        grid-row: auto
+        aspect-ratio: 16 / 9
+        min-height: 0
+
+    .kratos-entry-post-inner .kratos-entry-title
+      font-size: 21px
+
+  .kr-post-main .kratos-page-inner
+    padding: 20px 16px
+
+    .kratos-page-header
+      padding-bottom: 14px
+      margin-bottom: 16px
+
+      .kratos-page-title
+        font-size: 23px !important
+
+      ul.kratos-page-meta
+        display: grid
+        grid-template-columns: repeat(2, auto)
+        gap: 4px 22px
+
+        > li
+          font-size: 12px
+          text-align: left
+
+    .kratos-page-content.kr-post
+      font-size: 16px
+
+      h2
+        font-size: 1.3em
+
+      .kr-table-wrap
+        th, td
+          font-size: 14px
+          padding: 9px 10px
+
+      .kr-diagram-card, .kr-diagram-tabs
+        width: calc(100% + 12px)
+        margin-inline: -6px
+        padding-inline: 6px
+
+      .kr-mermaid-host
+        padding-inline: 0
+
+  .kratos-hentry.kratos-page-inner .kratos-page-content.kr-post
+    .headerlink
+      left: -.8em
+
+  .kr-tool
+    .tool
+      top: 7px
+      left: 10px
+      right: auto
+      bottom: auto
+      height: 42px
+
+      .search-box
+        display: none
+
+      .theme-box
+        width: 42px
+        height: 42px
+        border: none
+        box-shadow: none
+        background: transparent
+        color: var(--kr-nav-text)
+
+    .box.gotop-box
+      right: 8px
+      width: 38px
+      height: 38px
+
+@media (max-width: 349px)
+  .kratos-start.kratos-hero-2 .desc::after
+    display: none

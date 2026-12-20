@@ -262,8 +262,8 @@
         htmlLabels: true,
         useMaxWidth: false,
         curve: "basis",
-        padding: 16,
-        nodeSpacing: 36,
+        padding: window.innerWidth < 480 ? 10 : 16,
+        nodeSpacing: window.innerWidth < 480 ? 18 : 36,
         rankSpacing: 48,
         subGraphTitleMargin: { top: 10, bottom: 10 },
       },
@@ -309,16 +309,18 @@
     if (!size) return;
 
     const { vbWidth, vbHeight } = size;
-    const containerWidth = Math.max((host.clientWidth || 640) - 16, 280);
+    const containerWidth = (host.clientWidth || 640) - 12;
+    // 手机竖屏上尽量放下双分支图，复杂宽图仍允许横向滚动和放大。
+    const minScale = containerWidth < 420 ? 0.7 : 0.82;
 
     let scale = 1;
     if (vbWidth < containerWidth && vbHeight < 340) {
       scale = Math.min(1.15, (containerWidth * 0.92) / vbWidth, 340 / vbHeight);
     } else if (vbWidth > containerWidth) {
-      scale = Math.max(0.82, containerWidth / vbWidth);
+      scale = Math.max(minScale, containerWidth / vbWidth);
     }
     if (vbHeight * scale > 440) {
-      scale = Math.max(0.82, Math.min(scale, 440 / vbHeight));
+      scale = Math.max(minScale, Math.min(scale, 440 / vbHeight));
     }
 
     const targetW = Math.round(vbWidth * scale);
