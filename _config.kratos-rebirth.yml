@@ -78,6 +78,9 @@ nav:
     - label: "更多"
       icon: "fa-th-list"
       submenu:
+        - label: "知识图谱"
+          icon: "fa-share-alt"
+          url: "/knowledge-graph/"
         - label: "关于我"
           icon: "fa-user"
           url: "/about"
