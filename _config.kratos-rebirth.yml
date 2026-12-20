@@ -128,6 +128,19 @@ posts:
     - "/images/theme/covers/cover-05.webp"
     - "/images/theme/covers/cover-06.webp"
     - "/images/theme/covers/cover-07.webp"
+    - "/images/theme/covers/cover-15.webp"
+    - "/images/theme/covers/cover-16.webp"
+    - "/images/theme/covers/cover-17.webp"
+    - "/images/theme/covers/cover-18.webp"
+    - "/images/theme/covers/cover-19.webp"
+    - "/images/theme/covers/cover-20.webp"
+    - "/images/theme/covers/cover-21.webp"
+    - "/images/theme/covers/cover-22.webp"
+    - "/images/theme/covers/cover-23.webp"
+    - "/images/theme/covers/cover-24.webp"
+    - "/images/theme/covers/cover-25.webp"
+    - "/images/theme/covers/cover-26.webp"
+    - "/images/theme/covers/cover-27.webp"
   donate: true # 默认是否启用打赏功能
   share: true # 默认是否启用分享功能
   word_count: # 字数统计功能
