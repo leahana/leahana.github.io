@@ -12,6 +12,7 @@
     "preview": "hexo clean && hexo generate && hexo server --drafts",
     "check:secrets": "bash bin/check-secrets.sh",
     "check:diagrams": "node bin/check-diagrams.mjs",
+    "check:dates": "node bin/check-post-dates.mjs",
     "hooks:install": "bash bin/install-hooks.sh"
   },
   "hexo": {
