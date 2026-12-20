@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 const read = file => readFileSync(file, 'utf8');
 const published = JSON.parse(read('config/published-post-paths.json'));
 const index = JSON.parse(read('public/search-index.json'));
-const dates = new Map(index.map(post => [post.url, post.date]));
+const posts = new Map(index.map(post => [post.url, post]));
 
 // 以发布前的 URL 验证实际输出。旧文章的文件名日期与发布日期不一定相同。
 for (const path of published) {
@@ -14,7 +14,9 @@ for (const path of published) {
   assert.ok(date, `找不到原始发布日期：${slug}`);
   const [, day, time] = date;
   const iso = new Date(`${day}T${time}+08:00`).toISOString();
-  assert.equal(dates.get('/' + path), iso, `搜索索引中的路径或时间有误：${path}`);
+  const post = posts.get('/' + path);
+  assert.equal(post?.date, iso, `搜索索引中的路径或时间有误：${path}`);
+  assert.equal(post.displayDate, day, `搜索和 404 推荐日期有误：${path}`);
 
   const html = read(`public/${path}index.html`);
   assert.ok(html.includes(`"datePublished":"${iso}"`), `页面发布时间有误：${path}`);
