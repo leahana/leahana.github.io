@@ -44,7 +44,7 @@ search:
 
 # 图片配置
 image:
-  favicon: "" # 站点图标
+  favicon: "/images/theme/plane.svg" # 站点图标
   avatar: "/images/theme/Mamimi.JPG" # 个人信息挂件上的头像
   banner: # 站点横幅
     light: "" # 亮色模式
@@ -78,6 +78,9 @@ nav:
     - label: "更多"
       icon: "fa-th-list"
       submenu:
+        - label: "知识图谱"
+          icon: "fa-share-alt"
+          url: "/knowledge-graph/"
         - label: "关于我"
           icon: "fa-user"
           url: "/about"
@@ -112,22 +115,30 @@ footer:
 
 # Post 文章配置
 posts:
-  default_cover: "/images/theme/covers/cover-01.webp" # 没有头图的文章使用的默认图片
+  default_cover: "/images/theme/covers/cover-15.webp" # 没有头图的文章使用的默认图片
   default_covers:
     - "/images/theme/covers/cover-12.webp"
     - "/images/theme/covers/cover-08.webp"
+    - "/images/theme/covers/cover-15.webp"
+    - "/images/theme/covers/cover-16.webp"
+    - "/images/theme/covers/cover-18.webp"
+    - "/images/theme/covers/cover-26.webp"
     - "/images/theme/covers/cover-09.webp"
     - "/images/theme/covers/cover-13.webp"
-    - "/images/theme/covers/cover-01.webp"
-    - "/images/theme/covers/cover-02.webp"
-    - "/images/theme/covers/cover-14.webp"
     - "/images/theme/covers/cover-10.webp"
     - "/images/theme/covers/cover-11.webp"
     - "/images/theme/covers/cover-03.webp"
-    - "/images/theme/covers/cover-04.webp"
     - "/images/theme/covers/cover-05.webp"
-    - "/images/theme/covers/cover-06.webp"
     - "/images/theme/covers/cover-07.webp"
+    - "/images/theme/covers/cover-17.webp"
+    - "/images/theme/covers/cover-19.webp"
+    - "/images/theme/covers/cover-20.webp"
+    - "/images/theme/covers/cover-21.webp"
+    - "/images/theme/covers/cover-22.webp"
+    - "/images/theme/covers/cover-23.webp"
+    - "/images/theme/covers/cover-24.webp"
+    - "/images/theme/covers/cover-25.webp"
+    - "/images/theme/covers/cover-27.webp"
   donate: true # 默认是否启用打赏功能
   share: true # 默认是否启用分享功能
   word_count: # 字数统计功能
@@ -258,6 +269,9 @@ visit_count:
 
 ################## 额外的注入代码 ##################
 additional_injections:
-  head: "<style>body.custom-background{background-image:url('/images/theme/background.jpg')!important;background-attachment:fixed!important;background-size:cover!important;background-position:center!important;}#kratos-widget-area .widget-kratos-about .photo-background{background-image:url('/images/theme/avatar-bg.jpg')!important;background-size:cover!important;background-position:35% 35%!important;background-repeat:no-repeat!important;}</style><link rel=\"stylesheet\" href=\"/css/custom.css\">" # 注入到 head 标签里的内容，例如额外的样式表
+  head: |
+    <style>body.custom-background{background-image:url('/images/theme/background.jpg')!important;background-attachment:fixed!important;background-size:cover!important;background-position:center!important;}#kratos-widget-area .widget-kratos-about .photo-background{background-image:url('/images/theme/avatar-bg.jpg')!important;background-size:cover!important;background-position:35% 35%!important;background-repeat:no-repeat!important;}</style>
+    <link rel="stylesheet" href="/css/custom.css">
+    <link rel="stylesheet" href="/css/journal.css">
   footer: "" # 注入到页面主体的内容，例如额外的可见组件
-  after_footer: "" # 注入到页面内容之后的内容，例如各种额外的脚本文件
+  after_footer: '<script defer src="/others/reading.js"></script>'

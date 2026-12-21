@@ -65,6 +65,16 @@ hexo server --drafts    # 预览（含草稿）
 hexo new post <title>   # 新建文章
 ```
 
+### 发布时间与旧链接
+
+本地和 GitHub Actions 都按北京时间（`Asia/Shanghai`）构建。
+新文章按 `date: YYYY-MM-DD HH:mm:ss +0800` 填写首次发布时间。
+
+时区修复前发布的文章沿用 [原始路径清单](config/published-post-paths.json)
+中的网址，页面和归档显示北京时间。新文章自动按北京时间生成路径，
+无需加入清单。旧环境首次切换时运行 `pnpm clean` 清除日期缓存，
+再用 `pnpm build` 和 `pnpm check:dates` 验证。
+
 ### 本地图片管理
 
 博客图库同时展示文章图床和站点主题素材。首次使用时，在博客根目录运行
