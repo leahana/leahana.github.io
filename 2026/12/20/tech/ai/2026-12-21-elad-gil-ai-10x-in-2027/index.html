@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh">
+    <head>
+  <!-- 元数据 -->
+  <meta charset="utf-8">
+  
+    <link rel="icon" href="/images/theme/plane.svg">
+  
+  
+  <title>Elad Gil 谈 2027 年的 AI「十倍加速」（中文编译） | MamimiJa Nai</title>
+  
+    <link rel="canonical" href="https://leahana.github.io/2026/12/20/tech/ai/2026-12-21-elad-gil-ai-10x-in-2027/">
+  
+  <meta name="author" content="Elad Gil（原作） / Mamimi（编译）" />
+  <meta http-equiv="Cache-Control" content="no-transform" />
+  <meta http-equiv="Cache-Control" content="no-siteapp" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="robots" content="index,follow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="format-detection" content="telphone=no, email=no" />
+  
+    <meta name="keywords" content="AI, AI Coding, Agent, Elad Gil, multi-agent" />
+  
+  <meta name="description" content="从 Elad Gil 的年末随笔看 AI 的能力与应用为何有时差。再用一个收藏按钮，拆解给开发者的五条建议。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Elad Gil 谈 2027 年的 AI「十倍加速」（中文编译）">
+<meta property="og:url" content="https://leahana.github.io/2026/12/20/tech/ai/2026-12-21-elad-gil-ai-10x-in-2027/index.html">
+<meta property="og:site_name" content="MamimiJa Nai">
+<meta property="og:description" content="从 Elad Gil 的年末随笔看 AI 的能力与应用为何有时差。再用一个收藏按钮，拆解给开发者的五条建议。">
+<meta property="og:locale">
+<meta property="og:image" content="https://leahana.github.io/images/theme/covers/cover-17.webp">
+<meta property="article:published_time" content="2026-12-20T16:07:00.000Z">
+<meta property="article:modified_time" content="2026-12-24T01:03:03.733Z">
+<meta property="article:author" content="Mamimi">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="AI Coding">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="Elad Gil">
+<meta property="article:tag" content="multi-agent">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leahana.github.io/images/theme/covers/cover-17.webp">
+  
+  <!-- JSON-LD 结构化数据 -->
+  
+  
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Elad Gil 谈 2027 年的 AI「十倍加速」（中文编译）","description":"从 Elad Gil 的年末随笔看 AI 的能力与应用为何有时差。再用一个收藏按钮，拆解给开发者的五条建议。","image":"https://leahana.github.io/2026/12/20/tech/ai/2026-12-21-elad-gil-ai-10x-in-2027/images/theme/covers/cover-17.webp","author":{"@type":"Person","name":"Elad Gil（原作） / Mamimi（编译）"},"publisher":{"@type":"Organization","name":"MamimiJa Nai","logo":{"@type":"ImageObject","url":"https://leahana.github.io/images/theme/Mamimi.JPG"}},"datePublished":"2026-12-20T16:07:00.000Z","dateModified":"2026-12-24T01:03:03.733Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://leahana.github.io/2026/12/20/tech/ai/2026-12-21-elad-gil-ai-10x-in-2027/"}}
+    </script>
+  
+  <!-- Google Fonts (China Mirror: Cormorant Garamond, Noto Serif SC, Noto Sans SC, Rock Salt & JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Rock+Salt&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500&display=swap">
+  <!-- 关键 CSS 预加载 -->
+  <link rel="preload" href="/css/kr-core.min.css" as="style">
+  <link rel="preload" href="/css/kr-theme/light.min.css" as="style">
+  <link rel="preload" href="/css/kr-theme/dark.min.css" as="style">
+  <!-- 样式表文件 -->
+  <link rel="stylesheet" id="kratos-css" href="/css/kr-core.min.css" media="all">
+  <link rel="stylesheet" id="theme-light-css" href="/css/kr-theme/light.min.css" media="all">
+  <link rel="stylesheet" id="theme-dark-css" href="/css/kr-theme/dark.min.css" media="(prefers-color-scheme: dark)">
+  
+    <link rel="stylesheet"  id="highlight-css" href="/css/highlight/highlight.js/night-eighties.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/css/highlight/highlight.js/night-eighties.min.css"></noscript>
+  
+  <script src="/js/kr-theme.min.js"></script>
+  <!-- Mermaid 图表 Tab 交互与按需渲染 -->
+  <script defer src="/others/mermaid.js"></script>
+  <link rel="stylesheet"  id="fontawe-css" href="/vendors/font-awesome@4.7.0/css/font-awesome.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/font-awesome@4.7.0/css/font-awesome.min.css"></noscript>
+  
+    <link rel="stylesheet"  id="nprogress-css" href="/vendors/nprogress@0.2.0/nprogress.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/nprogress@0.2.0/nprogress.css"></noscript>
+  
+  
+    <link rel="stylesheet"  href="/vendors/viewerjs@1.11.6/dist/viewer.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/viewerjs@1.11.6/dist/viewer.min.css"></noscript>
+  
+  <!-- 预先加载的JS文件 -->
+  
+    <script src="/vendors/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+  
+  <!-- 自定义站点横幅和背景 -->
+  <style>
+    
+      .kratos-cover.kratos-cover-2 {
+        background-image: url('');
+      }
+      html[data-theme="dark"] .kratos-cover.kratos-cover-2 {
+        background-image: url('');
+      }
+    
+    
+      @media(min-width:768px) {
+        body.custom-background {
+          background-image: url('/images/theme/background.jpg');
+        }
+        html[data-theme="dark"] body.custom-background {
+          background-image: url('/images/theme/background.jpg');
+        }
+      }
+    
+    
+      .widget-kratos-about .photo-background {
+        background-image: url('/images/theme/avatar-bg.jpg');
+      }
+      html[data-theme="dark"] .widget-kratos-about .photo-background {
+        background-image: url('/images/theme/avatar-bg.jpg');
+      }
+    
+  </style>
+
+  <!-- 额外的追加注入项 -->
+  
+    <style>body.custom-background{background-image:url('/images/theme/background.jpg')!important;background-attachment:fixed!important;background-size:cover!important;background-position:center!important;}#kratos-widget-area .widget-kratos-about .photo-background{background-image:url('/images/theme/avatar-bg.jpg')!important;background-size:cover!important;background-position:35% 35%!important;background-repeat:no-repeat!important;}</style>
+<link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/journal.css">
+
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+    <body class="custom-background">
+        <div id="kratos-wrapper">
+    <div id="kr-reading-progress" aria-hidden="true"><div class="kr-reading-progress-bar"></div></div>
+    <div id="kratos-page">
+        <div id="kratos-header">
+            <header id="kratos-desktop-topnav" class="kratos-topnav">
+                <div class="container">
+                    <div class="nav-header">
+                        <a class="kr-nav-brand" href="/">MamimiJa Nai</a>
+                        <nav id="kratos-menu-wrap">
+                            <ul id="kratos-primary-menu" class="sf-menu">
+                                
+                                    <li>
+                                        
+                                            <a href="/">
+                                        
+                                            
+                                                <i class="fa fa-home"></i>
+                                            
+                                            首页
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/archives">
+                                        
+                                            
+                                                <i class="fa fa-archive"></i>
+                                            
+                                            归档
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/categories">
+                                        
+                                            
+                                                <i class="fa fa-folder-open"></i>
+                                            
+                                            分类
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/tags">
+                                        
+                                            
+                                                <i class="fa fa-tags"></i>
+                                            
+                                            标签
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/search">
+                                        
+                                            
+                                                <i class="fa fa-search"></i>
+                                            
+                                            搜索
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a>
+                                        
+                                            
+                                                <i class="fa fa-th-list"></i>
+                                            
+                                            更多
+                                        </a>
+                                        
+                                            <ul class="sub-menu">
+                                                
+                                                    <li>
+                                                        <a href="/knowledge-graph/">
+                                                            
+                                                                <i class="fa fa-share-alt"></i>
+                                                            
+                                                            知识图谱
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li>
+                                                        <a href="/about">
+                                                            
+                                                                <i class="fa fa-user"></i>
+                                                            
+                                                            关于我
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li>
+                                                        <a href="/links">
+                                                            
+                                                                <i class="fa fa-link"></i>
+                                                            
+                                                            友情链接
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        
+                                    </li>
+                                
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </header>
+            <header id="kratos-mobile-topnav" class="kratos-topnav">
+                <div class="container">
+                    <div class="color-logo"><a href="/">MamimiJa Nai</a></div>
+                    <div id="kratos-nav-toggle-wrapper" class="nav-toggle">
+                        <a id="kratos-nav-toggle" class="kratos-nav-toggle">
+                            <i></i>
+                        </a>
+                    </div>
+                </div>
+            </header>
+        </div>
+        <div class="kratos-start kratos-hero-2">
+            <!-- <div class="kratos-overlay"></div> -->
+            <div class="kratos-cover kratos-cover-2 text-center">
+                <div class="kr-hero-scrim" aria-hidden="true"></div>
+                <div class="desc desc2 animate-box">
+                    <a class="kr-hero-title-link" href="/">
+                        <h2 class="kr-hero-title">MamimiJa Nai</h2>
+                    </a>
+                    <div class="kr-hero-subtitle-pill">
+                        <span id="kr-hero-subtitle" data-subtitle="Never Knows Best">Never Knows Best</span>
+                    </div>
+                </div>
+                <a class="kr-hero-scroll-cue" href="#kratos-blog-post" aria-label="向下浏览">
+                    <i class="fa fa-angle-down"></i>
+                </a>
+            </div>
+        </div>
+
+        <div id="kratos-blog-post">
+            <div class="container">
+                <div id="main" class="row">
+
+
+        
+
+        
+
+            
+
+            <section class="kr-main-col col-md-12 kr-post-main">
+
+        
+
+            <article itemscope itemtype="https://schema.org/Article">
+    <link itemprop="mainEntityOfPage" href="https://leahana.github.io/2026/12/20/tech/ai/2026-12-21-elad-gil-ai-10x-in-2027/">
+    <div class="kratos-hentry kratos-page-inner clearfix">
+        <header class="kratos-page-header">
+            
+                <h1 class="kratos-page-title text-center" itemprop="name headline">Elad Gil 谈 2027 年的 AI「十倍加速」（中文编译）</h1>
+            
+            <ul class="kratos-page-meta text-center">
+                <li><time datetime="2026-12-20T16:07:00.000Z" itemprop="datePublished"><i class="fa fa-calendar"></i> 2026-12-21</time></li>
+                <li itemprop="author" itemscope itemtype="https://schema.org/Person">
+                    <i class="fa fa-user"></i> 作者 <span itemprop="name">Elad Gil（原作） / Mamimi（编译）</span>
+                </li>
+                
+                    
+                    
+                    <li>
+                        <i class="fa fa-edit"></i> 
+                        
+                            ~3.58K
+                        
+                        字
+                    </li>
+                    <li>
+                        <i class="fa fa-clock-o"></i> 约 9 分钟
+                    </li>
+                
+                
+                
+            </ul>
+        </header>
+        <div class="kratos-page-content kr-post">
+            
+            
+            
+                <div class="kratos-post-inner-toc toc-div-class" >
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BD%93-Agent-%E6%9C%89%E4%BA%86%E8%87%AA%E5%B7%B1%E7%9A%84%E5%81%8F%E5%A5%BD"><span class="toc-number">1.</span> <span class="toc-text">当 Agent 有了自己的偏好</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E5%AE%B6%E8%AF%B4%E7%9A%84%E3%80%8C%E7%8E%B0%E5%9C%A8%E3%80%8D%EF%BC%8C%E5%8F%AF%E8%83%BD%E7%9B%B8%E5%B7%AE%E4%B8%A4%E5%B9%B4"><span class="toc-number">2.</span> <span class="toc-text">大家说的「现在」，可能相差两年</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%87%E4%B8%AA-Agent-%E6%80%8E%E4%B9%88%E5%88%86%E5%B7%A5"><span class="toc-number">3.</span> <span class="toc-text">一万个 Agent 怎么分工</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8C%E5%8D%81%E5%80%8D%E3%80%8D%E7%A9%B6%E7%AB%9F%E6%8C%87%E4%BB%80%E4%B9%88"><span class="toc-number">4.</span> <span class="toc-text">「十倍」究竟指什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B0%81%E8%83%BD%E6%8A%8A%E5%8A%A0%E9%80%9F%E5%8F%98%E6%88%90%E4%BC%98%E5%8A%BF"><span class="toc-number">5.</span> <span class="toc-text">谁能把加速变成优势</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BC%96%E8%80%85%E5%90%8E%E8%AE%B0-%C2%B7-%E7%BB%99%E5%BC%80%E5%8F%91%E8%80%85%E7%9A%84%E4%BA%94%E6%9D%A1%E5%BB%BA%E8%AE%AE"><span class="toc-number">6.</span> <span class="toc-text">编者后记 · 给开发者的五条建议</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%85%88%E9%97%AE%E4%B8%80%E4%B8%AA%E4%BC%9A%E6%94%B9%E5%8F%98%E6%96%B9%E6%A1%88%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">6.1.</span> <span class="toc-text">1. 先问一个会改变方案的问题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%AE%A9-Agent-%E4%BA%A4%E4%B8%80%E4%BB%BD%E4%B8%8D%E5%BC%95%E5%85%A5%E6%96%B0%E6%9C%8D%E5%8A%A1%E7%9A%84%E6%96%B9%E6%A1%88"><span class="toc-number">6.2.</span> <span class="toc-text">2. 让 Agent 交一份不引入新服务的方案</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%B9%B6%E8%A1%8C%E5%89%8D%EF%BC%8C%E5%85%88%E5%88%92%E6%B8%85%E8%B0%81%E8%83%BD%E6%94%B9%E5%93%AA%E4%BA%9B%E6%96%87%E4%BB%B6"><span class="toc-number">6.3.</span> <span class="toc-text">3. 并行前，先划清谁能改哪些文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E7%95%99%E4%B8%80%E4%B8%AA%E8%83%BD%E5%BD%93%E5%9C%BA%E6%8F%AD%E7%A9%BF%E9%94%99%E8%AF%AF%E5%AE%9E%E7%8E%B0%E7%9A%84%E6%B5%8B%E8%AF%95"><span class="toc-number">6.4.</span> <span class="toc-text">4. 留一个能当场揭穿错误实现的测试</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E6%8A%8A%E8%AE%A1%E6%97%B6%E5%99%A8%E5%81%9C%E5%9C%A8%E9%AA%8C%E6%94%B6%E9%80%9A%E8%BF%87%E7%9A%84%E9%82%A3%E4%B8%80%E5%88%BB"><span class="toc-number">6.5.</span> <span class="toc-text">5. 把计时器停在验收通过的那一刻</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95"><span class="toc-number">7.</span> <span class="toc-text">更新记录</span></a></li></ol>
+                </div>
+            
+            <hr />
+            <div itemprop="articleBody"><p>你让编程助手给博客加个收藏按钮。几分钟后，按钮有了，表也建好了。翻到新增的配置文件，你有点纳闷。<strong>我什么时候说过要用 Supabase？</strong></p>
+<span id="more"></span>
+
+<blockquote>
+<p>原作出自 Elad Gil（@eladgil）2026 年 12 月 17 日发表的 X 长文<br><a target="_blank" rel="noopener" href="https://x.com/eladgil/status/2133665154470683001">《AI 10X acceleration in 2027》</a>，作者博客版题为 <a target="_blank" rel="noopener" href="https://blog.eladgil.com/p/ai-10x-in-2027">《AI 10X in 2027》</a>。</p>
+<p>本文选取与开发者相关的段落，按主题编译。收藏按钮的例子、数据补充和文末五条建议来自编者。</p>
+</blockquote>
+<p>Gil 在这篇年末随笔里预测，2027 年 AI 的发展会加速十倍。他也坦言，眼下变化太快，这些猜想里很可能有不少会落空。</p>
+<p>要理解他的乐观，可以从原文靠后的一个小节读起。Gil 给它取名叫 <em>AI Taste</em>，AI 的品味。</p>
+<h2 id="当-Agent-有了自己的偏好"><a href="#当-Agent-有了自己的偏好" class="headerlink" title="当 Agent 有了自己的偏好"></a>当 Agent 有了自己的偏好</h2><p>过去，做数据库产品的人会琢磨开发者喜欢什么。往后，他们还得弄明白，替开发者干活的 Agent 喜欢什么。</p>
+<p>Gil 设想了三种选择。Agent 可能挑人用着顺手的工具，也可能在满足人类需求的前提下，挑自己容易操作的工具。它也可能选其他 Agent 专为它写的工具。</p>
+<p>这样的偏好已经可以观察了。Gil 链接到 <a target="_blank" rel="noopener" href="https://www.agentschoose.com/compare/supabase-vs-neon">Agents Choose 的数据库测试</a>。研究人员让编程助手给示例项目加功能，记录它们选了什么。</p>
+<p>截至 2026 年 10 月 14 日的 732 次测试中，Neon 入选 334 次，Supabase 入选 269 次。换个助手，排名就可能翻转。</p>
+<table>
+<thead>
+<tr>
+<th align="left">编程助手</th>
+<th align="left">选了 Supabase</th>
+<th align="left">选了 Neon</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Claude Code</td>
+<td align="left">31.6%</td>
+<td align="left">48.4%</td>
+</tr>
+<tr>
+<td align="left">Codex</td>
+<td align="left">52.5%</td>
+<td align="left">37.6%</td>
+</tr>
+<tr>
+<td align="left">Cursor</td>
+<td align="left">31.6%</td>
+<td align="left">48.0%</td>
+</tr>
+</tbody></table>
+<p>按<a target="_blank" rel="noopener" href="https://www.agentschoose.com/methodology">测试说明</a>，题目允许其他方案，选中之后也可能配置失败。至于 Agent 为什么这么选、开发者最后有没有留下这项服务，测试没有回答。</p>
+<p>「品味」还有另一层意思。棋手看见 AI 落下意想不到的一子，才发现棋还可以这样下。Gil 期待在物理学和材料科学里看到类似的事。</p>
+<p>如果模型把研究者习惯分开处理的两类问题联系起来，它或许会改变人们下一步打算问什么。</p>
+<h2 id="大家说的「现在」，可能相差两年"><a href="#大家说的「现在」，可能相差两年" class="headerlink" title="大家说的「现在」，可能相差两年"></a>大家说的「现在」，可能相差两年</h2><p>为什么有的团队已经在研究 Agent 的选型偏好，有的人还觉得它连代码都写不对？Gil 把这段时差拆成了两截。</p>
+<p>第一截是<strong>认知差距</strong>。模型能力加速增长，消息仍然靠报道和口耳相传。照他的粗略估计，前沿实验室领先湾区其他 AI 公司半年，后者又领先其余科技公司半年。</p>
+<p>等消息传到更广泛的人群，可能还要一年多。这时才轮到第二截，<strong>部署差距</strong>。从看过一次成功的演示，到团队每天都敢把这件事交出去，还要花更长时间。</p>
+<p>Gil 用 99%、1% 和 0.0001% 形容三群人。大多数人把 AI 加进原有的工作，少数人围绕 AI 重新安排工作，极少数人能提前用上实验室内部的模型。</p>
+<p>这几个百分比是打比方。要看实际使用的差异，可以翻他引用的 <a target="_blank" rel="noopener" href="https://openai.com/index/the-state-of-enterprise-ai-2025-report/">OpenAI 2025 年企业 AI 报告</a>。</p>
+<p>在这批企业用户中，使用强度排在第 95 百分位的员工，消息量约为中位数的 6 倍。光看消息量，还看不出谁完成了多少工作。</p>
+<h2 id="一万个-Agent-怎么分工"><a href="#一万个-Agent-怎么分工" class="headerlink" title="一万个 Agent 怎么分工"></a>一万个 Agent 怎么分工</h2><p>Gil 预计，科技公司会逐渐习惯按需组建一支 Agent 团队，任务结束就解散。他对业界给这件事起的名字颇有意见。</p>
+<p>明明想让大家把 AI 当同事，偏偏叫它们 <em>swarm</em>（蜂群），听起来像有一窝马蜂正朝你飞来。</p>
+<p>他举的例子是 OpenAI 对纳维–斯托克斯方程问题的研究。读<a target="_blank" rel="noopener" href="https://openai.com/index/navier-stokes-solution/">研究团队的记录</a>，有个细节比并发数更值得看。</p>
+<p>研究人员把问题的不同表述交给不同小组，有的小组尝试证明，有的尝试找反例。各组独立探索一阵后，研究人员用 Codex 汇总中间结果，再把有价值的线索交给其他组。</p>
+<p>给出解答的小组有约一万个 Agent 同时工作。整个项目花了约 88 小时找到解答，又用了 17 小时将证明形式化，用 Lean 逐步验证。</p>
+<p>能同时试很多条路，靠的是各组可以独立往前走。能把成果合起来，还得有人决定哪些线索值得共享，最后拿什么检验答案。</p>
+<p>Gil 用工厂做了个类比。通了电，还要重新安排生产线。换成软件团队，任务拆小以后，谁来传递关键信息？团队能否围绕一组可执行的评测来安排工作？</p>
+<h2 id="「十倍」究竟指什么"><a href="#「十倍」究竟指什么" class="headerlink" title="「十倍」究竟指什么"></a>「十倍」究竟指什么</h2><p>Gil 是在谈各行各业先后跨过可用门槛时写下「十倍」的。这个判断没有统一的计量标准，不能直接换算成明年每个人写代码的速度。</p>
+<p>他把各领域的进展比作一条条错开的 S 曲线。某项能力改进了好几轮，做这行的人依然觉得用不上。忽然有一天，最后一个难点也能处理了，整套工作就变得可行。</p>
+<p>数学、建筑规划、机器人和药物研发各有各的门槛。模型一夜之间有了新能力，实验室里等结果的时间却未必跟着缩短。</p>
+<p>另一个加速因素来自 AI 研发本身。Gil 把当下的情形称作<strong>弱递归自我改进</strong>（RSI），即这一代模型已经能分担下一代模型的部分研发工作。</p>
+<p>按 Ali Ghodsi 提出的标准，要达到强递归自我改进，模型得能一轮接一轮地用更少的训练算力、更短的时间，做出能力更强的模型。</p>
+<h2 id="谁能把加速变成优势"><a href="#谁能把加速变成优势" class="headerlink" title="谁能把加速变成优势"></a>谁能把加速变成优势</h2><p>Gil 在<a target="_blank" rel="noopener" href="https://blog.eladgil.com/p/ai-is-making-capital-and-labor-interchangeable">另一篇随笔</a>里算了一笔账。过去，拿到一笔钱，往往得先招到人，才能让更多工作同时开工。现在，一部分预算可以直接买到 Agent 的工作时间。</p>
+<p>想想前面那一万个 Agent。假如明天突然多出十倍预算，研究团队可以同时试更多思路。可如果所有人都在等同一个实验结果，多买十倍算力又能帮上多少忙？</p>
+<p>Gil 看好资金充裕的公司，也提醒投资者留意一种老错误。哪怕整个行业都在加速，给一家仍按固定速度增长的公司开出指数增长的价钱，照样会吃亏。</p>
+<p>成本下降也有让他不安的一面。同样一批 Agent，既可以逐篇核查论文里的错误，也可以把一个人散落各处的私人信息拼在一起。</p>
+<p>随笔收尾时，Gil 借用了科幻小说《Lady of Mazes》里的一个设定。不同时代的社会叠在同一个地方，人们彼此相邻，却各自活在不同的年代。</p>
+<p>他觉得眼前的 AI 世界就有点像这样。他相信这段时差终会缩短，今天只有极少数人能用上的研究工具，有望让更多人受益。</p>
+<h2 id="编者后记-·-给开发者的五条建议"><a href="#编者后记-·-给开发者的五条建议" class="headerlink" title="编者后记 · 给开发者的五条建议"></a>编者后记 · 给开发者的五条建议</h2><p>读完 Gil 的随笔，我最想改的是给 Agent 派活的顺序。它写代码越快，越容易在我还没想清楚的时候，替我做完最难撤回的决定。</p>
+<p>拿开头那颗收藏星标来说，我会这样做。</p>
+<h3 id="1-先问一个会改变方案的问题"><a href="#1-先问一个会改变方案的问题" class="headerlink" title="1. 先问一个会改变方案的问题"></a>1. 先问一个会改变方案的问题</h3><p>我会先问，<strong>读者在电脑上点的星，到了手机上还要亮吗？</strong></p>
+<p>如果只要在原来的浏览器里找得到，我会在任务第一行写上「本版只做本机收藏，无需登录」。要是手机上也得亮，先讨论怎么认出同一位读者、怎么同步，再动手。</p>
+<h3 id="2-让-Agent-交一份不引入新服务的方案"><a href="#2-让-Agent-交一份不引入新服务的方案" class="headerlink" title="2. 让 Agent 交一份不引入新服务的方案"></a>2. 让 Agent 交一份不引入新服务的方案</h3><p>我会在它准备装依赖时追问一句。</p>
+<blockquote>
+<p>只用项目里已有的东西和浏览器自带的能力，能做到哪一步？哪条需求会迫使我们引入新服务？</p>
+</blockquote>
+<p>本机收藏可以用 <a target="_blank" rel="noopener" href="https://developer.mozilla.org/zh-CN/docs/Web/API/Window/localStorage"><code>localStorage</code></a> 存文章的永久链接。清除站点数据，收藏也会消失。先确认读者能否接受这一点，再选数据库也不迟。</p>
+<h3 id="3-并行前，先划清谁能改哪些文件"><a href="#3-并行前，先划清谁能改哪些文件" class="headerlink" title="3. 并行前，先划清谁能改哪些文件"></a>3. 并行前，先划清谁能改哪些文件</h3><p>我会让一个 Agent 改文章页的收藏按钮，另一个只读项目，独立写出验收用例。两边共用第一条里的需求，写用例的那一方不用等代码完成。</p>
+<p>如果两边都得改同一份存储逻辑，我会把这部分交给一个人或一个 Agent。多开一个窗口省下的时间，很容易花在合并两套实现上。</p>
+<h3 id="4-留一个能当场揭穿错误实现的测试"><a href="#4-留一个能当场揭穿错误实现的测试" class="headerlink" title="4. 留一个能当场揭穿错误实现的测试"></a>4. 留一个能当场揭穿错误实现的测试</h3><p>在这个 Hexo 博客里，文章可以改标题，永久链接要保留。我会把下面这条测试留在项目里，每次动收藏功能都跑一遍。</p>
+<blockquote>
+<p>收藏文章 → 只改标题 → 重新生成站点 → 再次访问原链接。<br>星标应该还亮着，收藏列表里应该只有一条记录，点开能读到改名后的文章。</p>
+</blockquote>
+<p>如果 Agent 用标题识别文章，普通的「收藏后刷新」照样能通过，这个测试却能把问题找出来。</p>
+<h3 id="5-把计时器停在验收通过的那一刻"><a href="#5-把计时器停在验收通过的那一刻" class="headerlink" title="5. 把计时器停在验收通过的那一刻"></a>5. 把计时器停在验收通过的那一刻</h3><p>用一组假设的数字，算算做完这个收藏按钮能省多少时间。</p>
+<table>
+<thead>
+<tr>
+<th align="left">开发方式</th>
+<th align="left">编码</th>
+<th align="left">审查和返工</th>
+<th align="left">验收通过时的总用时</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">自己写</td>
+<td align="left">50 分钟</td>
+<td align="left">20 分钟</td>
+<td align="left">70 分钟</td>
+</tr>
+<tr>
+<td align="left">交给 Agent 写</td>
+<td align="left">5 分钟</td>
+<td align="left">35 分钟</td>
+<td align="left">40 分钟</td>
+</tr>
+</tbody></table>
+<p>编码速度是原来的十倍，整个任务省了 30 分钟。按总用时算，交付速度是原来的 <strong>1.75 倍</strong>（70 ÷ 40）。</p>
+<p>下次做类似的功能，我会记下总用时、人工返工时间和模型费用。要是审查占了大头，我会先补一条「改标题不丢收藏」的测试，再决定要不要多开一个 Agent。</p>
+<hr>
+<h2 id="更新记录"><a href="#更新记录" class="headerlink" title="更新记录"></a>更新记录</h2><table>
+<thead>
+<tr>
+<th align="left">版本</th>
+<th align="left">日期</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">v1.0</td>
+<td align="left">2026-12-21</td>
+<td align="left">初始版本，编译 Elad Gil 的 AI 展望并附五条开发建议</td>
+</tr>
+<tr>
+<td align="left">v1.1</td>
+<td align="left">2026-12-21</td>
+<td align="left">统一三张表格左对齐，设置文章卡片封面</td>
+</tr>
+</tbody></table>
+</div>
+        </div>
+        
+        <footer class="kratos-entry-footer clearfix">
+            
+            
+            
+                <div class="post-actions text-center clearfix" id="post-actions">
+                
+                    <a class="donate" href="javascript:;" onclick="krOpenDonateModal()"><i class="fa fa-bitcoin"></i> 打赏</a>
+                
+                
+                </div>
+            
+            <div class="footer-tag clearfix">
+                <div class="pull-left">
+                <i class="fa fa-tags"></i>
+                    <a class="tag-none-link" href="/tags/AI/" rel="tag">AI</a>, <a class="tag-none-link" href="/tags/AI-Coding/" rel="tag">AI Coding</a>, <a class="tag-none-link" href="/tags/Agent/" rel="tag">Agent</a>, <a class="tag-none-link" href="/tags/Elad-Gil/" rel="tag">Elad Gil</a>, <a class="tag-none-link" href="/tags/multi-agent/" rel="tag">multi-agent</a>
+                </div>
+                <div class="pull-date">
+                    <time datetime="2026-12-24T01:03:03.733Z" itemprop="dateModified">最后编辑：2026-12-24</time>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    
+        <div class="kr-floating-toc-wrap">
+            <button type="button" id="kr-toc-toggle" class="kr-floating-toc-btn" title="文章目录" aria-label="展开或收起文章目录" aria-expanded="false" aria-controls="krw-toc">
+                <span class="fa fa-list-ul"></span>
+            </button>
+            <aside id="krw-toc" class="kr-floating-toc widget widget-kratos-toc clearfix toc-div-class" aria-hidden="true">
+                <h4 class="widget-title no-after">
+                    <i class="fa fa-compass"></i>
+                    文章目录
+                    <button type="button" class="kr-floating-toc-close" aria-label="关闭目录"><i class="fa fa-times"></i></button>
+                    <span class="toc-progress-bar" role="progressbar" aria-label="阅读进度："></span>
+                </h4>
+                <div class="textwidget">
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BD%93-Agent-%E6%9C%89%E4%BA%86%E8%87%AA%E5%B7%B1%E7%9A%84%E5%81%8F%E5%A5%BD"><span class="toc-number">1.</span> <span class="toc-text">当 Agent 有了自己的偏好</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E5%AE%B6%E8%AF%B4%E7%9A%84%E3%80%8C%E7%8E%B0%E5%9C%A8%E3%80%8D%EF%BC%8C%E5%8F%AF%E8%83%BD%E7%9B%B8%E5%B7%AE%E4%B8%A4%E5%B9%B4"><span class="toc-number">2.</span> <span class="toc-text">大家说的「现在」，可能相差两年</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%87%E4%B8%AA-Agent-%E6%80%8E%E4%B9%88%E5%88%86%E5%B7%A5"><span class="toc-number">3.</span> <span class="toc-text">一万个 Agent 怎么分工</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%80%8C%E5%8D%81%E5%80%8D%E3%80%8D%E7%A9%B6%E7%AB%9F%E6%8C%87%E4%BB%80%E4%B9%88"><span class="toc-number">4.</span> <span class="toc-text">「十倍」究竟指什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B0%81%E8%83%BD%E6%8A%8A%E5%8A%A0%E9%80%9F%E5%8F%98%E6%88%90%E4%BC%98%E5%8A%BF"><span class="toc-number">5.</span> <span class="toc-text">谁能把加速变成优势</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BC%96%E8%80%85%E5%90%8E%E8%AE%B0-%C2%B7-%E7%BB%99%E5%BC%80%E5%8F%91%E8%80%85%E7%9A%84%E4%BA%94%E6%9D%A1%E5%BB%BA%E8%AE%AE"><span class="toc-number">6.</span> <span class="toc-text">编者后记 · 给开发者的五条建议</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%85%88%E9%97%AE%E4%B8%80%E4%B8%AA%E4%BC%9A%E6%94%B9%E5%8F%98%E6%96%B9%E6%A1%88%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">6.1.</span> <span class="toc-text">1. 先问一个会改变方案的问题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%AE%A9-Agent-%E4%BA%A4%E4%B8%80%E4%BB%BD%E4%B8%8D%E5%BC%95%E5%85%A5%E6%96%B0%E6%9C%8D%E5%8A%A1%E7%9A%84%E6%96%B9%E6%A1%88"><span class="toc-number">6.2.</span> <span class="toc-text">2. 让 Agent 交一份不引入新服务的方案</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%B9%B6%E8%A1%8C%E5%89%8D%EF%BC%8C%E5%85%88%E5%88%92%E6%B8%85%E8%B0%81%E8%83%BD%E6%94%B9%E5%93%AA%E4%BA%9B%E6%96%87%E4%BB%B6"><span class="toc-number">6.3.</span> <span class="toc-text">3. 并行前，先划清谁能改哪些文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E7%95%99%E4%B8%80%E4%B8%AA%E8%83%BD%E5%BD%93%E5%9C%BA%E6%8F%AD%E7%A9%BF%E9%94%99%E8%AF%AF%E5%AE%9E%E7%8E%B0%E7%9A%84%E6%B5%8B%E8%AF%95"><span class="toc-number">6.4.</span> <span class="toc-text">4. 留一个能当场揭穿错误实现的测试</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E6%8A%8A%E8%AE%A1%E6%97%B6%E5%99%A8%E5%81%9C%E5%9C%A8%E9%AA%8C%E6%94%B6%E9%80%9A%E8%BF%87%E7%9A%84%E9%82%A3%E4%B8%80%E5%88%BB"><span class="toc-number">6.5.</span> <span class="toc-text">5. 把计时器停在验收通过的那一刻</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95"><span class="toc-number">7.</span> <span class="toc-text">更新记录</span></a></li></ol>
+                </div>
+            </aside>
+        </div>
+    
+    
+        <nav class="navigation post-navigation clearfix" role="navigation">
+            
+            <div class="nav-previous clearfix">
+                <a title="2026 下半年个人开发者最值得用的 AI 编程演进（2026.7–12）" href="/2026/12/16/tech/ai/2026-12-17-ai-coding-evolution-2026-h2/">
+                    <span class="nav-dir"><i class="fa fa-angle-left"></i> 上一篇</span>
+                    <span class="nav-title">2026 下半年个人开发者最值得用的 AI 编程演进（2026.7–12）</span>
+                </a>
+            </div>
+            
+            
+            <div class="nav-next clearfix">
+                <a title="桌面端切不到云端时，我怎样让 Codex 并行审查一个分支" href="/2026/12/21/tech/ai/2026-12-21-codex-cloud-parallel-branch-review/">
+                    <span class="nav-dir">下一篇 <i class="fa fa-angle-right"></i></span>
+                    <span class="nav-title">桌面端切不到云端时，我怎样让 Codex 并行审查一个分支</span>
+                </a>
+            </div>
+            
+        </nav>
+    
+    
+</article>
+
+        
+
+            </section>
+
+            
+
+        
+
+                </div>
+    </div>
+</div>
+
+<footer>
+    <div id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3 footer-list text-center">
+                    <ul class="kratos-social-icons">
+                        
+                    </ul>
+                    <ul class="kratos-copyright">
+                        <div>
+                            <li>&copy; 2026 MamimiJa Nai 版权所有.</li>
+                            <li>本站已运行<span id="kr-since">Loading...</span></li>
+                        </div>
+                        <div>
+                            <li>自豪地使用 <a href="https://github.com/Candinya/Kratos-Rebirth" target="_blank">Kratos:Rebirth</a> 主题</li>
+                            <li>站点由 Mamimi 用 <i class="fa fa-heart" style="color:#d43f57"></i> 搭建</li>
+                        </div>
+                        <!-- 额外的追加注入项 -->
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="kr-tool text-center">
+            <div class="tool">
+                <!-- 额外的追加注入项 -->
+                
+                
+                    <div class="box search-box" title="站内搜索">
+                        <a href="/search" aria-label="站内搜索">
+                            <span class="fa fa-search"></span>
+                        </a>
+                    </div>
+                
+                <div class="box theme-box" id="theme-toggle" title="切换亮/暗色主题" aria-label="切换亮/暗色主题" role="button" tabindex="0">
+                    <span class="fa fa-adjust"></span>
+                </div>
+            </div>
+            <div id="gotop-box" class="box gotop-box" title="返回顶部" aria-label="返回顶部" role="button" tabindex="0">
+                <svg class="gotop-progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+                    <circle class="gotop-progress-track" cx="22" cy="22" r="19" />
+                    <circle class="gotop-progress-bar" cx="22" cy="22" r="19" />
+                </svg>
+                <span class="fa fa-chevron-up"></span>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
+</div>
+
+
+    <div id="kr-donate-modal" class="kr-modal">
+    <div class="kr-modal-bg" onclick="krCloseDonateModal()"></div>
+    <div class="kr-modal-content">
+        <div class="kr-modal-header">
+            <div class="kr-modal-icon">
+                <i class="fa fa-bitcoin"></i>
+            </div>
+            <div class="kr-modal-title">打赏</div>
+            <button class="kr-modal-close" onclick="krCloseDonateModal()">
+                <i class="fa fa-times-circle"></i>
+            </button>
+        </div>
+        <div class="kr-modal-body">
+            <div class="kr-donate-message">求赞助一块小布丁！( ˘ ³˘)♥</div>
+            <div class="kr-donate-qr" id="kr-donate-qr">
+                
+            </div>
+            <div class="kr-donate-platforms">
+                
+                    
+                        <button class="kr-donate-platform-button" style="color: #00A0E9;" title="支付宝" onclick="krDonateModalShowPlatformQR('https://qr.alipay.com/fkx10074h80wdlc7rkhh73b', '#00A0E9', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g><path fill="none" d="M0 0h24v24H0z"/><path fill="currentColor" d="M21.422 15.358c-3.83-1.153-6.055-1.84-6.678-2.062a12.41 12.41 0 0 0 1.32-3.32H12.8V8.872h4v-.68h-4V6.344h-1.536c-.28 0-.312.248-.312.248v1.592H7.2v.68h3.752v1.104H7.88v.616h6.224a10.972 10.972 0 0 1-.888 2.176c-1.408-.464-2.192-.784-3.912-.944-3.256-.312-4.008 1.48-4.128 2.576C5 16.064 6.48 17.424 8.688 17.424s3.68-1.024 5.08-2.72c1.167.558 3.338 1.525 6.514 2.902A9.99 9.99 0 0 1 12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10a9.983 9.983 0 0 1-.578 3.358zm-12.99 1.01c-2.336 0-2.704-1.48-2.584-2.096.12-.616.8-1.416 2.104-1.416 1.496 0 2.832.384 4.44 1.16-1.136 1.48-2.52 2.352-3.96 2.352z"/></g></svg>
+                        </button>
+                    
+                
+                    
+                        <button class="kr-donate-platform-button" style="color: #07C160;" title="微信" onclick="krDonateModalShowPlatformQR('wxp://f2f0UZPu3nG1PA01tt-I5EDw0wx_G5jA-uDkAw8PuRT9VZtUj-T9s0_Cw7IRYUpTLq7Z', '#07C160', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g><path fill="none" d="M0 0h24v24H0z"/><path fill="currentColor" d="M9.27 14.669a.662.662 0 0 1-.88-.269l-.043-.095-1.818-3.998a.473.473 0 0 1 0-.145.327.327 0 0 1 .335-.328.305.305 0 0 1 .196.066l2.18 1.527a.989.989 0 0 0 .546.167.894.894 0 0 0 .342-.066l10.047-4.5a10.73 10.73 0 0 0-8.171-3.526C6.478 3.502 2 7.232 2 11.87a7.83 7.83 0 0 0 3.46 6.296.662.662 0 0 1 .24.727l-.45 1.701a.945.945 0 0 0-.051.24.327.327 0 0 0 .334.334.414.414 0 0 0 .19-.058l2.18-1.265c.16-.098.343-.151.531-.152.099 0 .197.014.29.043 1.063.3 2.161.452 3.265.45 5.525 0 10.01-3.729 10.01-8.33a7.226 7.226 0 0 0-1.097-3.883L9.35 14.625l-.08.044z"/></g></svg>
+                        </button>
+                    
+                
+            </div>
+        </div>
+    </div>
+</div>
+<script defer src="/js/kr-modal/donate.min.js"></script>
+
+
+
+
+
+<!-- 额外的追加注入项 -->
+
+
+        <script>
+    if (!window.kr) {
+        window.kr = {};
+    }
+    window.kr.notMobile = (!(navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i)));
+    window.kr.siteRoot = "/";
+</script>
+
+
+  <script defer src="/vendors/nprogress@0.2.0/nprogress.js"></script>
+
+
+
+  <script defer src="/vendors/viewerjs@1.11.6/dist/viewer.min.js"></script>
+
+
+<script defer src="/js/kr-core.min.js"></script>
+
+
+  <script defer src="/js/kr-pjax.min.js"></script>
+
+
+<!-- 额外的追加注入项 -->
+
+  <script defer src="/others/reading.js"></script>
+
+
+    </body>
+</html>

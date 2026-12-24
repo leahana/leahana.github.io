@@ -1,0 +1,1940 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>知识图谱 · MamimiJa Nai</title>
+  <link rel="icon" href="data:,">
+  <style>:root{--landscape:url("/images/theme/background.jpg");--portrait:url("/images/theme/Mamimi.JPG")}
+:root {
+  --edge:clamp(20px,2vw,34px);
+  --rail:clamp(200px,15.8vw,252px);
+  --gap:20px;
+  --frame:calc(var(--edge) + var(--rail) + var(--gap));
+  --drawer:370px;
+  --bar:62px;
+  --tint:color-mix(in srgb,var(--accent) 13%,transparent);
+  --wash:color-mix(in srgb,var(--ink) 6%,transparent);
+  --header-shadow:0 4px 20px #0f172a10;
+  font:16px/1.55 var(--bodyFont);
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p,dl,dd { margin:0 }
+body { overflow:hidden; background-color:var(--bg); background-image:var(--page); background-position:center; background-size:cover }
+h1,h2,h3,.blog,#fold { font-family:var(--titleFont); font-weight:700 }
+a { color:inherit; text-decoration:none }
+button,input { font:inherit; color:inherit; padding:0; border:0; background:none }
+button,.row,a,nav,.brand,form,#names,#controls,#controls .panel,#metrics,#metrics span,.switcher,#activeTag,.meta {
+  display:flex; align-items:center; gap:8px
+}
+button,a { cursor:pointer; transition:color .16s,background-color .16s,box-shadow .2s }
+button { justify-content:center }
+button:disabled { opacity:.35; cursor:default }
+button:not(:disabled):hover,a:hover { color:var(--accentInk); background-color:var(--tint) }
+button:focus-visible,a:focus-visible,input:focus-visible { outline:2px solid var(--accent); outline-offset:1px }
+[hidden] { display:none !important }
+.sprite { position:absolute; width:0; height:0 }
+.icon { display:block; width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+header {
+  position:relative; z-index:8; display:grid; grid-template-columns:1fr min(31vw,455px) 1fr;
+  align-items:center; gap:18px; height:var(--bar); padding:0 var(--edge);
+  background:var(--nav); border-bottom:1px solid var(--rim); box-shadow:var(--header-shadow);
+  backdrop-filter:var(--glass); -webkit-backdrop-filter:var(--glass)
+}
+.brand { gap:17px; white-space:nowrap }
+.blog { font-size:1.32rem; letter-spacing:.025em; line-height:1.2; gap:11px }
+.blog::before { content:""; width:34px; height:34px; margin:1px 0; background:var(--portrait) center/cover; border-radius:50%; border:2px solid #ffffffda; box-shadow:0 2px 8px #0c20312e }
+.blog:hover { background:transparent; color:var(--accentInk) }
+h1 { border-left:1px solid var(--line); padding-left:16px; line-height:1.15; font-size:1.1rem; letter-spacing:.065em }
+.finder,#themePicker { position:relative }
+form { background:var(--panel); border:1px solid var(--rim); border-radius:var(--pill); padding:0 12px 0 15px; gap:10px; height:38px; color:var(--muted); box-shadow:0 2px 9px #1c4d7110 }
+form:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px var(--tint) }
+#query { flex:1; width:0; outline:0; font-size:.9rem; color:var(--ink) }
+#query::placeholder { color:var(--muted); opacity:.85 }
+kbd { display:inline-grid; place-items:center; border:1px solid var(--line); background:var(--wash); border-radius:5px; min-width:20px; height:22px; padding:0 5px; font:.8rem/1 "JetBrains Mono",Consolas,monospace; color:var(--muted) }
+#clear { padding:4px; border-radius:var(--pill) }
+nav { justify-self:end; gap:12px }
+.switcher { padding:3px; gap:2px; background:var(--wash); border-radius:var(--pill) }
+.switcher button,#themeButton { height:32px; padding:0 14px; border-radius:var(--pill); font-size:.9rem; gap:7px; white-space:nowrap }
+.switcher button[aria-pressed=true] { background:var(--panel); color:var(--accentInk); font-weight:600; box-shadow:0 1px 5px #1b436c15 }
+.switcher .icon { width:16px }
+.square { width:34px; height:34px; flex:none; border-radius:var(--pill); color:var(--muted) }
+#helpButton .icon { width:21px; height:21px }
+#themeButton { padding:0 10px }
+#themeButton .icon:last-child { width:14px }
+#themeButton[aria-expanded=true] { color:var(--accentInk); background:var(--tint) }
+#themeButton[aria-expanded=true] .icon:last-child { transform:rotate(180deg) }
+#themeItems { position:absolute; right:0; top:calc(100% + 14px); padding:7px; background:var(--raised); width:184px; max-height:60dvh; overflow:auto }
+#themeItems button { width:100%; height:42px; justify-content:start; padding:0 11px; gap:12px; font-size:.88rem; border-radius:calc(.7 * var(--radius)) }
+#themeItems button[aria-pressed=true] { color:var(--accentInk); font-weight:600; background:var(--tint) }
+#themeItems .icon { margin-left:auto; visibility:hidden }
+#themeItems [aria-pressed=true] .icon { visibility:visible }
+#themeItems i { width:19px; height:19px; border-radius:50%; border:1px solid var(--rim); box-shadow:0 0 0 1px var(--line); background:linear-gradient(135deg,#e6f7ff 50%,#1a304b 50%) }
+main { position:relative; height:calc(100dvh - var(--bar)); isolation:isolate }
+.panel,main::before {
+  background:var(--panel); border:1px solid var(--rim); border-radius:var(--radius);
+  backdrop-filter:var(--glass); -webkit-backdrop-filter:var(--glass);
+  box-shadow:var(--shadow); color:var(--ink)
+}
+main:has(#filters[hidden]) { --frame:var(--edge) }
+main::before {
+  content:""; position:absolute; z-index:-1; inset:var(--edge) var(--edge) var(--edge) var(--frame);
+  background:var(--sheet); backdrop-filter:var(--blur); -webkit-backdrop-filter:var(--blur)
+}
+canvas {
+  display:block; width:100%; height:100%; touch-action:none; outline:none; cursor:grab;
+  background:radial-gradient(circle,var(--grid) .85px,transparent 1px) 0 0/25px 25px;
+  clip-path:inset(var(--edge) var(--edge) var(--edge) var(--frame) round var(--radius))
+}
+main:has(canvas:focus-visible)::before { outline:2px solid var(--accent) }
+#topics,#controls,#metrics,#random,#activeTag,#inspector,#tip,#results,#collection { position:absolute }
+#topics { left:var(--edge); top:var(--edge); width:var(--rail); padding:0 13px; z-index:3 }
+#fold { position:relative; width:100%; height:52px; justify-content:start; color:var(--ink); font-size:1rem; padding:0 6px; gap:8px; border-radius:10px }
+#fold .icon { color:var(--accent) }
+#fold .icon:last-child { margin-left:auto; color:var(--muted); transform:rotate(180deg); width:16px }
+#fold[aria-expanded=true] { border-bottom:1px solid var(--line); border-radius:0; margin-bottom:10px }
+#fold[aria-expanded=true]::after,#inspector h3::after { content:""; position:absolute; bottom:-1px; left:5px; width:48px; height:3px; background:linear-gradient(90deg,var(--accent),var(--secondary)); border-radius:3px }
+#fold[aria-expanded=false] .icon:last-child { transform:none }
+#fold:hover { background:none; color:var(--accentInk) }
+#topics:has([aria-expanded=false]) { width:auto; border-radius:var(--pill) }
+#fold[aria-expanded=false] { height:40px; padding:0 2px }
+#categories { display:grid; gap:3px; padding-bottom:10px }
+#categories button,#names {
+  justify-content:flex-start; gap:11px; height:38px; padding:0 9px; border-radius:calc(.65 * var(--radius));
+  font-size:.9rem; white-space:nowrap; color:var(--muted)
+}
+#categories button span { margin-left:auto; color:var(--muted); font-size:.76rem; font-weight:600; font-variant-numeric:tabular-nums; background:var(--wash); min-width:24px; padding:1px 6px; border-radius:var(--pill) }
+#categories button[aria-pressed=true] { background:var(--tint); color:var(--accentInk); font-weight:600 }
+#categories button[aria-pressed=true] span { color:inherit; background:var(--panel) }
+#categories .icon,#names .icon { width:16px; height:16px }
+.dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--color); flex:none }
+#categories .dot { margin:0 3px; box-shadow:0 0 0 3px color-mix(in srgb,var(--color) 12%,transparent) }
+#names { border-top:1px solid var(--line); border-radius:0; height:53px; cursor:pointer }
+#names input { appearance:none; margin:0 0 0 auto; width:31px; height:18px; border-radius:10px; background:var(--line); cursor:pointer; transition:background .2s }
+#names input:checked { background:var(--accent) }
+#names input:before { content:""; display:block; margin:3px; width:12px; height:12px; background:white; border-radius:50%; transition:transform .2s }
+#names input:checked:before { transform:translateX(13px) }
+#random,#activeTag { top:calc(var(--edge) + 16px); border-radius:var(--pill); font-size:.88rem; height:40px; padding:0 15px; gap:9px }
+#random { right:calc(var(--edge) + 16px); color:var(--accentInk) }
+#random:hover,#controls .panel:hover { background:var(--raised); color:var(--accentInk) }
+#activeTag { left:calc(50% + var(--frame)/2); transform:translateX(-50%); color:var(--accentInk); padding-right:6px; max-width:34%; background:var(--raised) }
+#activeTag span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#controls,#metrics { bottom:var(--edge); user-select:none }
+#controls { right:calc(var(--edge) + 16px); bottom:calc(var(--edge) + 16px); gap:10px }
+#controls .panel { gap:0; border-radius:var(--pill); height:42px }
+#controls button { width:40px; height:40px; border-radius:var(--pill) }
+#controls #full { width:42px }
+#controls #percent { width:51px; font-size:.88rem; font-variant-numeric:tabular-nums }
+#controls i { height:19px; width:1px; background:var(--line) }
+#metrics { left:var(--edge); gap:0; width:var(--rail); padding:14px 3px; font-size:.77rem; color:var(--muted); pointer-events:none }
+#metrics b { font-size:1.08rem; color:var(--ink); font-weight:600; line-height:1.3; font-variant-numeric:tabular-nums }
+#metrics span { flex:1; gap:4px; flex-direction:column-reverse; position:relative }
+#metrics span+span:before { content:""; height:23px; width:1px; position:absolute; left:0; top:calc(50% - 11px); background:var(--line) }
+#tip { pointer-events:none; max-width:min(290px,85vw); padding:10px 14px; font-size:.85rem; border-radius:10px; background:var(--raised); overflow-wrap:anywhere }
+#tip small { display:block; color:var(--muted); margin-top:2px }
+.row { justify-content:space-between }
+#results,#inspector,#entries,dialog,#filters,#themeItems { scrollbar-width:thin; scrollbar-color:var(--line) transparent; overflow:auto; overscroll-behavior:contain }
+#filters { max-height:calc(100dvh - var(--bar) - 2 * var(--edge) - 158px) }
+#results { width:max(100%,390px); max-width:92vw; left:50%; transform:translateX(-50%); top:calc(100% + 9px); max-height:60dvh; padding:8px; background:var(--raised) }
+#results button,.similar {
+  width:100%; padding:10px; justify-content:start; align-items:baseline; border-radius:8px;
+  text-align:left; gap:10px; font-size:.89rem; line-height:1.55; overflow-wrap:anywhere
+}
+#results small { margin-left:auto; color:var(--muted); white-space:nowrap }
+#results .current { background:var(--tint); color:var(--accentInk) }
+#results p { color:var(--muted); font-size:.9rem; padding:16px }
+#inspector {
+  z-index:5; top:calc(var(--edge) + 12px); right:calc(var(--edge) + 12px);
+  max-height:calc(100% - var(--edge) * 2 - 88px); width:var(--drawer); padding:0 22px 22px; background:var(--raised)
+}
+#inspector .row { position:sticky; top:0; z-index:1; margin:0 -22px 6px; padding:13px 16px 8px 22px; background:var(--raised) }
+#inspector h2,dialog h2 { font-size:1.25rem; line-height:1.58; overflow-wrap:anywhere }
+.meta { color:var(--muted); font-size:.83rem }
+.meta time { margin-left:4px }
+.excerpt { font-size:.91rem; margin:13px 0 15px; line-height:1.9; overflow-wrap:anywhere; color:var(--muted) }
+.tags { display:flex; flex-wrap:wrap; gap:7px }
+.tags button { font-size:.79rem; border-radius:var(--pill); background:var(--wash); color:var(--muted); padding:4px 10px; overflow-wrap:anywhere }
+.original { color:var(--accentInk); margin-top:18px; width:max-content; font-size:.9rem; gap:5px; border-radius:5px }
+.original .icon { width:16px }
+p.original { color:var(--muted); font-size:.83rem }
+#inspector h3 { position:relative; margin:22px 0 8px; padding-bottom:10px; border-bottom:1px solid var(--line); font-size:1rem }
+#inspector h3::after { left:0 }
+.similar { display:block; padding:9px 5px; font-size:.88rem }
+.similar .dot { margin-right:9px }
+.similar small { display:block; margin-top:4px; color:var(--muted) }
+#collection {
+  inset:var(--edge) var(--edge) var(--edge) var(--frame); border-radius:var(--radius); overflow:hidden;
+  display:flex; flex-direction:column
+}
+#collection h2 { flex:none; padding:0 3%; font-size:1.22rem; line-height:72px }
+#entries { padding:0 3% 24px }
+.entry { display:grid; grid-template-columns:10px minmax(0,1fr) auto; width:100%; gap:5px 16px; padding:17px 12px; text-align:left; border-top:1px solid var(--line); font-size:1rem; overflow-wrap:anywhere }
+.entry time,.entry small { color:var(--muted); font-size:.82rem; grid-column:2 }
+.entry time { grid-area:1/3; white-space:nowrap }
+.show-list #controls,.show-list #names,.show-list #metrics,body:has(#inspector:not([hidden])) #random { display:none }
+.show-list:has(#inspector:not([hidden])) #activeTag { display:none }
+@media(min-width:901px) and (min-height:581px) {
+  body:not(.show-list) #random { top:auto; left:calc(var(--frame) + 16px); right:auto; bottom:calc(var(--edge) + 16px) }
+  main:has(#filters[hidden]) #topics { left:calc(var(--edge) + 16px); top:calc(var(--edge) + 16px) }
+  main:has(#filters[hidden]) #metrics {
+    left:50%; transform:translateX(-50%); bottom:calc(var(--edge) + 16px);
+    border-radius:var(--pill); height:42px; width:auto; gap:14px; padding:0 18px
+  }
+  main:has(#filters[hidden]) #metrics span { flex:auto; flex-direction:row }
+  main:has(#filters[hidden]) #metrics span::before { display:none }
+  .show-list main:has(#filters[hidden]) #collection h2 { padding-left:200px }
+  .show-list #activeTag { max-width:min(30%,calc(100% - var(--frame) - 360px)) }
+}
+dialog.panel { margin:auto; width:min(460px,90vw); padding:22px 25px 26px; background:var(--raised); max-height:85dvh }
+dialog::backdrop { background:var(--scrim); backdrop-filter:blur(5px) }
+dl { display:grid; grid-template-columns:auto 1fr; gap:13px 18px; padding:20px 0; border-block:1px solid var(--line); margin:16px 0; font-size:.92rem }
+dt { color:var(--accentInk) }
+dd,dialog p { color:var(--muted); line-height:1.8 }
+dialog p { font-size:.87rem }
+@media(min-width:621px) {
+  .show-list:has(#inspector:not([hidden])) #collection { padding-right:calc(var(--drawer) + 35px) }
+}
+@media(min-width:621px) and (max-width:1170px) {
+  .show-list:has(#inspector:not([hidden])) .entry time { grid-area:3/2 }
+}
+@media(max-width:1050px) {
+  :root { --edge:18px; --rail:185px; --drawer:340px }
+  .blog span { display:none }
+  header { grid-template-columns:1fr min(35vw,370px) auto; gap:10px }
+}
+@media(max-width:900px), (max-height:580px) {
+  :root { --edge:12px; --frame:var(--edge) }
+  #topics,#metrics { left:calc(var(--edge) + 10px) }
+  #topics,#random,#activeTag { top:calc(var(--edge) + 10px) }
+  #random,#controls { right:calc(var(--edge) + 10px) }
+  #controls,#metrics { bottom:calc(var(--edge) + 10px) }
+  #collection { top:calc(var(--edge) + 62px); border-radius:0 0 var(--radius) var(--radius) }
+  #collection h2 { line-height:54px }
+  #topics:has([aria-expanded=true]) { background:var(--raised); box-shadow:0 0 0 100vmax var(--scrim) }
+  main:has(#fold[aria-expanded=true]) #collection { pointer-events:none }
+  #filters { max-height:calc(100dvh - var(--bar) - 105px) }
+  #fold { font-size:.89rem }
+  #metrics { width:auto; padding:0 12px; height:42px; border-radius:var(--pill); gap:12px }
+  #metrics span { flex:auto; flex-direction:row; gap:4px }
+  #metrics b { font-size:.88rem }
+  #metrics span+span:before { display:none }
+}
+@media(max-width:800px) {
+  .switcher span,#themeButton span,#themeButton .icon:last-child { display:none }
+  .switcher button,#themeButton { width:36px; padding:0 }
+  nav { gap:6px }
+}
+@media(max-width:620px) {
+  :root { --bar:110px; --edge:8px; --drawer:calc(100% - 2 * var(--edge)) }
+  header { grid-template-columns:1fr auto; grid-template-rows:55px 44px; row-gap:0; padding:0 12px }
+  .brand { gap:10px }
+  .blog::before { width:30px; height:30px }
+  h1 { font-size:1.03rem; padding-left:10px }
+  .finder { grid-area:2/1/3/-1 }
+  #results { width:100% }
+  #query { font-size:1rem }
+  #random span,form kbd,#controls #full { display:none }
+  #random { width:40px; height:41px; padding:0 }
+  #activeTag { left:auto; right:64px; font-size:.82rem; transform:none; max-width:calc(100% - 225px); padding:0 1px 0 8px; gap:0 }
+  #activeTag>.icon { display:none }
+  #metrics { font-size:.75rem; gap:6px; padding:0 9px }
+  #metrics b { font-size:.8rem }
+  #metrics span { gap:3px }
+  #controls button { width:33px }
+  #controls #percent { width:42px; font-size:.78rem }
+  #inspector { bottom:var(--edge); right:var(--edge); top:auto; max-height:55% }
+  #inspector .row { padding-block:8px }
+  #inspector h2 { font-size:1.06rem }
+  .entry { padding:14px 2px; gap:5px 11px; font-size:.95rem }
+  .entry time { grid-area:3/2 }
+  #collection h2 { line-height:48px }
+}
+@media(max-width:460px) {
+  #metrics span:last-child { display:none }
+}
+@media(max-width:350px) {
+  #metrics span:nth-child(2) { display:none }
+  .brand,nav { gap:3px }
+  h1 { padding-left:6px; border:0; font-size:.95rem }
+}
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes show { from { opacity:0; translate:0 6px } }
+  #inspector,#results,#themeItems,dialog[open],#collection { animation:show .18s ease-out }
+  canvas { animation:show .4s ease-out }
+}
+/* Layout choices stay independent from the color theme and the list view. */
+#layoutTools {
+  position:absolute; left:calc(var(--frame) + 16px); right:calc(var(--edge) + 16px);
+  top:calc(var(--edge) + 14px); display:flex; justify-content:space-between; gap:8px; pointer-events:none
+}
+#layouts,#layoutActions,#spacingControl,#layoutAction { display:flex; align-items:center; pointer-events:auto; white-space:nowrap }
+#layouts { padding:4px; gap:3px; border-radius:var(--pill); height:42px }
+#layouts button { height:32px; font-size:.86rem; border-radius:var(--pill); padding:0 clamp(9px,1vw,17px); gap:6px; color:var(--muted) }
+#layouts .icon { width:17px; height:17px }
+#layouts button[aria-pressed=true] { color:var(--accentInk); background:var(--tint); font-weight:650; box-shadow:inset 0 0 0 1px var(--tint) }
+#layoutActions { gap:9px }
+#layoutAction,#spacingControl { height:38px; border-radius:var(--pill); padding:0 14px; font-size:.83rem; gap:9px; color:var(--accentInk) }
+#layoutAction[aria-pressed=true] { background:var(--raised) }
+#spacingControl { color:var(--muted) }
+#spacing { appearance:auto; accent-color:var(--accent); width:clamp(78px,8vw,120px); cursor:pointer; margin:0 }
+.show-list #layoutTools,body[data-layout=tree] #names { display:none }
+@media(min-width:901px) and (min-height:581px) {
+  main:has(#filters[hidden]) #layoutTools { left:calc(var(--edge) + 195px) }
+  body:not(.show-list) #activeTag { top:auto; bottom:calc(var(--edge) + 16px); left:calc(50% + var(--frame)/2 - 52px); max-width:calc(100% - var(--frame) - 466px) }
+  main:has(#filters[hidden]):has(#activeTag:not([hidden])) #metrics { display:none }
+  #inspector { top:calc(var(--edge) + 69px); max-height:calc(100% - var(--edge) * 2 - 140px) }
+  .show-list #inspector { top:calc(var(--edge) + 12px); max-height:calc(100% - var(--edge) * 2 - 24px) }
+}
+@media(max-width:1030px) {
+  #layouts button { padding:0 9px }
+  #layoutAction,#spacingControl { padding:0 10px }
+}
+@media(max-width:900px), (max-height:580px) {
+  body:not(.show-list) #layoutTools { display:contents }
+  #layouts,#layoutActions { position:absolute }
+  #layouts { top:calc(var(--edge) + 61px); left:50%; transform:translateX(-50%) }
+  #layoutActions { top:calc(var(--edge) + 11px); left:calc(50% + 15px); transform:translateX(-50%) }
+  main:has(#activeTag:not([hidden])) #metrics { display:none }
+  body:not(.show-list) #activeTag {
+    top:auto; bottom:calc(var(--edge) + 10px); left:calc(var(--edge) + 10px); right:auto;
+    transform:none; max-width:calc(100% - 300px)
+  }
+  #inspector { top:calc(var(--edge) + 112px); max-height:calc(100% - var(--edge)*2 - 181px) }
+  .show-list #inspector { top:calc(var(--edge) + 64px); max-height:calc(100% - var(--edge)*2 - 72px) }
+}
+@media(max-width:620px) {
+  #layouts { gap:0; width:max-content; max-width:calc(100vw - 34px) }
+  #layouts button { font-size:.8rem; padding:0 8px; gap:4px }
+  #layouts .icon { width:15px; height:15px }
+  #layoutActions { left:auto; transform:none; right:calc(var(--edge) + 62px) }
+  #spacingControl { font-size:.76rem; gap:6px }
+  #spacing { width:clamp(56px,18vw,92px) }
+  body:not(.show-list) #activeTag { max-width:calc(100% - 198px) }
+  #inspector,.show-list #inspector { top:auto; max-height:50% }
+}
+@media(max-width:365px) {
+  #layouts .icon,#spacingControl span { display:none }
+  #layouts button { padding:0 10px }
+  #layoutAction { font-size:.76rem; gap:4px; padding:0 7px }
+}
+@media(min-width:621px) and (max-height:520px) {
+  :root { --edge:7px; --bar:52px }
+  #layouts { top:calc(var(--edge) + 9px); left:calc(var(--edge) + 79px); transform:none; gap:1px }
+  #layouts button { padding:0 8px; gap:4px; font-size:.8rem }
+  #topics:has([aria-expanded=false]) { padding:0 9px }
+  #fold[aria-expanded=false] span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  #fold[aria-expanded=false] { gap:2px }
+  #layoutActions { left:auto; transform:none; right:calc(var(--edge) + 62px) }
+  #random { width:40px; padding:0 }
+  #random span { display:none }
+  #inspector { top:calc(var(--edge) + 58px); max-height:calc(100% - var(--edge)*2 - 120px) }
+}
+</style>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cluster" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><circle cx="17" cy="13" r="4"/><circle cx="8" cy="18" r="3"/></symbol>
+    <symbol id="forces" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="4" cy="6" r="2"/><path d="m6 7 3.5 3M14 9.5l3-4M15 14l3 2M10 14l-4 4M6 6l10-2"/></symbol>
+    <symbol id="branches" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M12 7v9m-8 0v-5h16v5"/><rect x="1.5" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="17.5" y="16" width="5" height="5" rx="1"/></symbol>
+    <symbol id="orbits" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="11.5" ry="5.9" transform="rotate(-35 12 12)"/><circle cx="15" cy="4" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="spin" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+    <symbol id="palette" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20h1a2 2 0 0 0 1.5-3.3 2.4 2.4 0 0 1 1.9-3.9h2A3.7 3.7 0 0 0 22 11C22 6 17.6 2 12 2Z"/><g stroke-width="2.8"><path d="M6 12h.1M8.5 7.5h.1M13.5 6.5h.1M17.5 10h.1"/></g></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 6a2 2 0 0 1 2-2h6l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="network" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="10" r="3"/><circle cx="8" cy="19" r="3"/><path d="m9 7 6 2M6.5 9l1 7M10.5 17l5.2-5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5.2 0c0 2.2-2.7 2.3-2.7 4.3M12 16.6v.1"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M8 5H19V16M5 19 19 5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8.5 12 13 12h3M3 18h2c1.7 0 3.2-1.4 4.7-3.2M14.3 9.2C15.8 7.4 17 6 18 6h3M18 3l3 3-3 3M18 15l3 3-3 3"/></symbol>
+    <symbol id="fit" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v4m11-5h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m6 0h4a1 1 0 0 0 1-1v-4"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2ZM13.5 3v5H19M8 12h7M8 16h5"/></symbol>
+    <symbol id="tag" viewBox="0 0 24 24"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7L21 12.5a1.6 1.6 0 0 1 0 2.2L14.7 21a1.6 1.6 0 0 1-2.2 0L3 11.5Z"/><circle cx="7.7" cy="7.7" r="1"/></symbol>
+    <symbol id="filter" viewBox="0 0 24 24"><path d="M4 7h3m4 0h9M4 17h9m4 0h3"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M9 21v-6H3m18 0h-6v6"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <a class="blog" href="/" aria-label="返回博客首页" title="返回博客首页"><span>MamimiJa Nai</span></a>
+      <h1>知识图谱</h1>
+    </div>
+    <div class="finder">
+      <form role="search">
+        <svg class="icon"><use href="#search"/></svg>
+        <input id="query" aria-label="搜索文章或标签" placeholder="搜索文章或标签…" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="120">
+        <kbd>/</kbd>
+        <button type="button" id="clear" aria-label="清空搜索" hidden><svg class="icon"><use href="#close"/></svg></button>
+      </form>
+      <section id="results" class="panel" aria-label="搜索结果" hidden></section>
+    </div>
+    <nav aria-label="浏览方式">
+      <div class="switcher">
+        <button id="graphView" aria-pressed="true" aria-label="图谱视图"><svg class="icon"><use href="#network"/></svg><span>图谱</span></button>
+        <button id="listView" aria-pressed="false" aria-label="列表视图"><svg class="icon"><use href="#list"/></svg><span>列表</span></button>
+      </div>
+      <div id="themePicker">
+        <button id="themeButton" aria-controls="themeItems" aria-expanded="false" aria-label="切换主题"><svg class="icon"><use href="#palette"/></svg><span>主题</span><svg class="icon"><use href="#down"/></svg></button>
+        <div id="themeItems" class="panel" role="group" aria-label="图谱主题" hidden></div>
+      </div>
+      <button id="helpButton" class="square" title="使用帮助" aria-label="使用帮助"><svg class="icon"><use href="#question"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <canvas id="map" tabindex="0" aria-label="文章关系图，方向键移动，按加减号缩放。也可使用列表或搜索逐篇浏览。"></canvas>
+    <div id="layoutTools">
+      <div id="layouts" class="panel" role="group" aria-label="图谱布局"></div>
+      <div id="layoutActions">
+        <label id="spacingControl" class="panel" hidden>
+          <span>疏密</span><input id="spacing" type="range" aria-label="节点间距" min="65" max="160" step="5" value="100">
+        </label>
+        <button id="layoutAction" class="panel" hidden></button>
+      </div>
+    </div>
+    <section id="collection" aria-label="文章列表" hidden>
+      <h2></h2>
+      <div id="entries"></div>
+    </section>
+    <aside id="topics" class="panel">
+      <button id="fold" aria-controls="filters" aria-expanded="true"><svg class="icon"><use href="#folder"/></svg><span>主题分类</span><svg class="icon"><use href="#down"/></svg></button>
+      <div id="filters">
+        <div id="categories"></div>
+        <label id="names"><svg class="icon"><use href="#tag"/></svg>显示标签<input id="labels" type="checkbox" role="switch" checked></label>
+      </div>
+    </aside>
+    <button id="random" class="panel" aria-label="随机探索"><svg class="icon"><use href="#shuffle"/></svg><span>随机探索</span></button>
+    <div id="activeTag" class="panel" hidden></div>
+    <div id="metrics" class="panel" aria-live="polite"></div>
+    <div id="controls">
+      <div class="panel">
+        <button id="zoomOut" title="缩小" aria-label="缩小"><svg class="icon"><use href="#minus"/></svg></button>
+        <button id="percent" title="重置缩放">100%</button>
+        <button id="zoomIn" title="放大" aria-label="放大"><svg class="icon"><use href="#plus"/></svg></button>
+        <i></i>
+        <button id="home" title="恢复布局" aria-label="恢复布局"><svg class="icon"><use href="#fit"/></svg></button>
+      </div>
+      <button class="panel" id="full" title="全屏" aria-label="全屏"><svg class="icon"><use href="#expand"/></svg></button>
+    </div>
+    <aside id="inspector" class="panel" aria-label="文章详情" hidden></aside>
+    <div id="tip" class="panel" hidden></div>
+  </main>
+  <dialog aria-labelledby="helpTitle" class="panel">
+    <div class="row"><h2 id="helpTitle">探索知识图谱</h2><button id="dismiss" aria-label="关闭帮助" class="square"><svg class="icon"><use href="#close"/></svg></button></div>
+    <dl>
+      <dt>布局</dt><dd>聚类图按分类排列。力导向图可以拖动节点牵引相邻文章，用疏密滑块调整间距。</dd>
+      <dt>树状图</dt><dd>点击分类展开或折叠分支，左右箭头切换该分类的文章。中心圆可收起或展开整棵树。</dd>
+      <dt>星图</dt><dd>拖动星点旋转轨道，点击中心圆可自动旋转或暂停。悬停时会临时停下。</dd>
+      <dt>文章</dt><dd>亮色实心圆代表文章。点击查看摘要、原文链接和共享标签的相关文章。</dd>
+      <dt>标签</dt><dd>小圆点连接带有这个标签的文章。点击标签名或圆点，查看所有匹配文章。</dd>
+      <dt>关联</dt><dd>两篇文章只要有共同标签，就算一对关联。选择文章可高亮这些关联。</dd>
+      <dt>外观</dt><dd>用右上角的调色板切换图谱主题。选择「跟随主站」可同步博客的明暗设置。</dd>
+    </dl>
+    <p>拖动空白处平移，滚轮或双指缩放。按 <kbd>/</kbd> 搜索，按 <kbd>Esc</kbd> 逐层返回。</p>
+  </dialog>
+  <script type="application/json" id="data">{"posts":[{"id":0,"title":"桌面端切不到云端时，我怎样让 Codex 并行审查一个分支","url":"/2026/12/21/tech/ai/2026-12-21-codex-cloud-parallel-branch-review/","date":"2026-12-21","group":"ai","tags":["code-review","Codex","OpenAI","Multi-Agent","PowerShell","Git"],"excerpt":"我让 Codex Cloud 审一个改了 25 个文件的分支。云端打开仓库，停在 work 上，提交号跟 main 一模一样。"},{"id":1,"title":"Elad Gil 谈 2027 年的 AI「十倍加速」（中文编译）","url":"/2026/12/20/tech/ai/2026-12-21-elad-gil-ai-10x-in-2027/","date":"2026-12-20","group":"ai","tags":["Agent","Multi-Agent","AI Coding","AI","Elad Gil"],"excerpt":"你让编程助手给博客加个收藏按钮。几分钟后，按钮有了，表也建好了。翻到新增的配置文件，你有点纳闷。我什么时候说过要用 Supabase？ 原作出自 Elad Gil（@eladgil）2026 年 12 月 17 日发表…"},{"id":2,"title":"2026 下半年个人开发者最值得用的 AI 编程演进（2026.7–12）","url":"/2026/12/16/tech/ai/2026-12-17-ai-coding-evolution-2026-h2/","date":"2026-12-16","group":"ai","tags":["Claude Code","Agent","OpenCode","Codex","AI Coding","Gemini CLI","2026"],"excerpt":"本文基于四大主力工具截至 2026-12-17 的官方 Release Notes、Changelog 与官方文档整理，聚焦个人开发者真正能提升日常研发杠杆率的演进与避坑边界，不做流水账式版本搬运。"},{"id":3,"title":"Hermes Agent 深度评测：自带学习循环的开源 AI Agent，能替代 Claude Code CLI 吗？","url":"/2026/04/23/tech/ai/2026-04-24-hermes-agent-review/","date":"2026-04-23","group":"ai","tags":["Claude Code","Codex","Hermes Agent","Nous Research","AI Agent","工具对比","开源"],"excerpt":"Hermes Agent 是目前唯一内置”学习循环”的开源 AI Agent——它不只会执行任务，还会从经验中自动创建技能、持续自我改进，让 Agent 越用越强。"},{"id":4,"title":"多主 Agent 架构：避免巨型项目的上下文灾难","url":"/2026/04/20/tech/ai/2026-04-21-multi-main-agent-architecture/","date":"2026-04-20","group":"ai","tags":["Agent","Context Engineering","Multi-Agent","架构设计","并行协作"],"excerpt":"当单个 Tech Lead Agent 已经无法稳定吞下全栈复杂度时，多主 Agent 是把大项目重新切回可控系统的一种架构升级。"},{"id":5,"title":"Hub and Spoke（主控与辐射）架构实战","url":"/2026/04/20/tech/ai/2026-04-21-hub-and-spoke-agent-architecture/","date":"2026-04-20","group":"ai","tags":["Agent","架构设计","Multi-Agent","Hub-and-Spoke","Orchestration"],"excerpt":"如果你已经从单 Agent 走到多 Agent，但开始被上下文膨胀、职责漂移和工具选择失控困扰，Hub and Spoke 往往是第一种值得认真落地的编排架构。"},{"id":6,"title":"Google Gemini CLI 更新追踪","url":"/2026/04/14/tech/tools/tracking/2026-04-15-gemini-cli-update-tracking/","date":"2026-04-14","group":"tools","tags":["CLI","更新追踪","Gemini CLI","Google"],"excerpt":"持续追加型文档，每次工具更新后由 AI 代理追加新批次。主文章参见：Gemini CLI Sandbox vs. Ghostty"},{"id":7,"title":"Codex 更新追踪","url":"/2026/04/12/tech/tools/tracking/2026-04-13-codex-update-tracking/","date":"2026-04-12","group":"tools","tags":["CLI","Codex","OpenAI","更新追踪"],"excerpt":"持续追加型文档，每次工具更新后由 AI 代理追加新批次。"},{"id":8,"title":"OpenCode & oh-my-openagent 更新追踪","url":"/2026/04/12/tech/tools/tracking/2026-04-13-opencode-update-tracking/","date":"2026-04-12","group":"tools","tags":["CLI","更新追踪","OpenCode","oh-my-openagent"],"excerpt":"持续追加型文档，每次工具更新后由 AI 代理追加新批次。oh-my-openagent 是 OpenCode 的插件平台，两者关联性强，合并追踪。"},{"id":9,"title":"Claude Code 更新追踪","url":"/2026/04/12/tech/tools/tracking/2026-04-13-claude-code-update-tracking/","date":"2026-04-12","group":"tools","tags":["Claude Code","CLI","更新追踪","anthropic"],"excerpt":"持续追加型文档，每次工具更新后由 AI 代理追加新批次。主文章参见：Claude Code Vibecoding 指南"},{"id":10,"title":"OpenSpec 实战落地手册：把规格驱动开发塞进 Claude Code 工具链","url":"/2026/04/07/tech/ai/2026-04-07-openspec-toolchain-integration-practice/","date":"2026-04-07","group":"ai","tags":["Claude Code","OpenSpec","OpenCode","SDD","规格驱动开发","工具链"],"excerpt":"一篇把 OpenSpec 从”概念工具”变成”可落地工程实践”的操作手册。"},{"id":11,"title":"Codex Plugin 实战工作流：在 Claude Code 里调用 Codex 做审查与任务委派","url":"/2026/04/06/tech/ai/2026-04-07-codex-plugin-claude-code-commands/","date":"2026-04-06","group":"ai","tags":["Claude Code","Codex","Claude","OpenAI","插件","代码审查"],"excerpt":"基于当前版本插件能力，整理一套Claude Code + Codex 的审查、委派与后台协作实践。"},{"id":12,"title":"GitHub Actions CI 最小落地方案：从计划到可实施门禁","url":"/2026/04/03/tech/tools/2026-04-04-github-actions-ci-minimal-implementation-guide/","date":"2026-04-03","group":"tools","tags":["DevOps","GitHub Actions","CI","Skill","m2c-pipeline"],"excerpt":"这是一篇把 GitHub Actions 从“仓库里有几份 YAML”收敛成“PR、Release、治理审计都可实施”的最小教程。"},{"id":13,"title":"Kaggle x Google Agent 5 Days 精读：Day 2 Agent 工具体系","url":"/2026/04/02/tech/ai/2026-04-03-kaggle-google-agent-5days-day2-whitepaper-reading/","date":"2026-04-02","group":"ai","tags":["MCP","Agent","Google","Kaggle","白皮书精读","ADK","Tools","RAG"],"excerpt":"Day 1 定义了 Agent 是什么，Day 2 回答”Agent 怎么连接外部世界”——从自定义函数到 MCP 开放协议，从即时调用到人机协作的长时运行，拆解工具体系的设计哲学与工程模式。"},{"id":14,"title":"Vertex AI 本地鉴权与预算治理实践","url":"/2026/04/02/tech/ai/2026-04-03-vertex-ai-adc-service-account-budget-practice/","date":"2026-04-02","group":"ai","tags":["Vertex AI","ADC","Google Cloud","服务账号","gcloud","billing-budget"],"excerpt":"把一次真实的 Vertex AI 本地接入与预算配置过程，整理成一套可长期复用的知识框架。"},{"id":15,"title":"Claude Code Power-Ups 全解：10 个能力点的认知沉淀与实践路径","url":"/2026/04/01/tech/tools/2026-04-02-claude-code-powerups-practice-guide/","date":"2026-04-01","group":"tools","tags":["Claude Code","CLI","AI","效率工具","Power-Ups"],"excerpt":"这是一篇围绕 Claude Code /powerup 命令中 10 个交互演示的经验总结，帮你从”知道有这功能”到”在真实项目中用起来”。"},{"id":16,"title":"Claude Code Code Review 插件对比：官方插件 vs codex-review","url":"/2026/04/01/tech/ai/2026-04-02-claude-code-review-plugins-comparison/","date":"2026-04-01","group":"ai","tags":["Claude Code","code-review","Codex","插件对比"],"excerpt":"两款插件解决的是同一问题的不同阶段——一个守 PR 的门，一个管开发的过程。"},{"id":17,"title":"AI 时代的安全边界：Gemini CLI Sandbox vs. Ghostty Sandbox 深度解析","url":"/2026/04/01/tech/tools/2026-04-02-gemini-cli-sandbox-and-ghostty-isolation/","date":"2026-04-01","group":"tools","tags":["Gemini CLI","Ghostty","Sandbox","AI Security","Terminal"],"excerpt":"当 AI 从“对话框”走向“生产环境”时，本地文件系统操作权限成了安全重灾区。本文探讨为何AI Sandbox 是开发者必备的“隔离服”，并详解 Gemini CLI与 Ghostty 两种不同维度的沙盒实践。"},{"id":18,"title":"从 iTerm2 迁移到 Ghostty：配置、取舍与实践","url":"/2026/03/31/tech/tools/2026-04-01-iterm2-to-ghostty-migration-guide/","date":"2026-03-31","group":"tools","tags":["Terminal","效率工具","Ghostty","iTerm2","Zsh"],"excerpt":"这是一篇围绕一次真实 Ghostty 配置整理与迁移实践展开的终端迁移笔记，帮你判断是否值得从 iTerm2 切到 Ghostty。"},{"id":19,"title":"gcloud CLI 入门与多配置管理：像切换 Spring Profile 一样管理 GCP 环境","url":"/2026/03/31/tech/tools/2026-04-01-gcloud-cli-basics-and-multi-config/","date":"2026-03-31","group":"tools","tags":["CLI","gcloud","DevOps","GCP","cloud","config"],"excerpt":"这是一篇帮助 Java 工程师快速上手 gcloud CLI并掌握多环境配置管理的实战笔记。"},{"id":20,"title":"Python 环境认知的破与立：一个 Java 工程师的心智重构笔记","url":"/2026/03/30/tech/tools/2026-03-31-python-env-setup-from-java-perspective/","date":"2026-03-30","group":"tools","tags":["Java","Python","pyenv","poetry","venv","conda","uv"],"excerpt":"这是一篇帮助 Java 工程师跨越语言鸿沟的笔记，从”我曾以为”出发，经过心智重构，最终确定工程方案。"},{"id":21,"title":"Kaggle x Google Agent 5 Days 白皮书精读：Day 1 Agent 基础架构","url":"/2026/03/30/tech/ai/2026-03-31-kaggle-google-agent-5days-day1-whitepaper-reading/","date":"2026-03-30","group":"ai","tags":["Agent","Google","Kaggle","LLM","AI-Agents","白皮书精读"],"excerpt":"这不是一篇”Agent 很火”的概念文，而是把 Day 1 白皮书拆成开发者真正能拿来理解架构的认知地图，并补上白皮书没讲的工程权衡。"},{"id":22,"title":"GitHub Actions 与 Harness 怎么选：CI/CD 与交付治理判断框架","url":"/2026/03/30/tech/tools/2026-03-31-github-actions-vs-harness-selection-note/","date":"2026-03-30","group":"tools","tags":["DevOps","GitHub Actions","Harness","CI/CD","平台选型"],"excerpt":"这不是一篇“谁的功能更多”的对比，而是一套判断“应该选仓库原生自动化，还是企业级交付平台”的思路。"},{"id":23,"title":"Harness Engineering：为什么 AI Coding 正在从 Prompt 走向 Context 与 Harness","url":"/2026/03/29/tech/ai/2026-03-30-prompt-context-harness-engineering/","date":"2026-03-29","group":"ai","tags":["Prompt Engineering","harness-engineering","Context Engineering","AI Coding","agents"],"excerpt":"这不是三个孤立概念，而是 AI 系统工程关注点的升级。"},{"id":24,"title":"Agent 节点调用数据中台接口返回空列表的处理方案","url":"/2026/03/26/tech/ai/2026-03-27-agent-node-http-response-handling-with-data-platform/","date":"2026-03-26","group":"ai","tags":["Python","Agent","数据中台","HTTP","返回值处理"],"excerpt":"当中台接口对未匹配的 ID 返回空列表 [] 时，不应要求对方修改接口语义，而是在 Agent 工作流中通过 Python 节点自行补全缺失数据，保证下游节点拿到完整的 ID 映射。"},{"id":25,"title":"RESTful API 设计规范：返回值、状态码与响应结构","url":"/2026/03/26/tech/backend/2026-03-27-restful-api-design-conventions/","date":"2026-03-26","group":"backend","tags":["HTTP","RESTful","API","接口设计","状态码"],"excerpt":"HTTP 状态码表达协议层语义，不是业务层语义。理解”单资源 vs 集合”的区分，是正确设计 API 返回值的关键。"},{"id":26,"title":"电梯底层代码如何判断该停哪一层：从请求表到方向切换的思考","url":"/2026/03/25/tech/backend/2026-03-26-elevator-scan-algorithm-python-simulation/","date":"2026-03-25","group":"backend","tags":["Python","电梯系统","调度算法","状态机","SCAN","群控"],"excerpt":"这篇笔记只关心一件事，电梯代码到底怎么判断该停哪一层。"},{"id":27,"title":"从 OpenSpec 到项目管理经验：一套能落地的需求复杂度评估模型","url":"/2026/03/25/tech/ai/2026-03-25-from-openspec-to-demand-complexity-model/","date":"2026-03-25","group":"ai","tags":["Claude Code","AI 编程","OpenSpec","OpenCode","项目管理","需求复杂度"],"excerpt":"这是一篇把 OpenSpec、规则分层、项目管理经验和交付风险治理串成一套实战方法的文章。"},{"id":28,"title":"博得之门 3 骰子机制解析：用 Python 模拟 DnD 攻击命中与豁免概率","url":"/2026/03/23/gaming/2026-03-24-bg3-dnd-dice-probability-simulation/","date":"2026-03-23","group":"gaming","tags":["博得之门 3","DnD","骰子机制","概率论","Python","pandas"],"excerpt":"把 BG3 里”感觉运气不好”的直觉，变成有数据支撑的概率认知——用 Python 算清楚每一次骰子背后的真实胜率。"},{"id":29,"title":"CI/CD 从零到实战：基于 GitHub Actions 的 Hexo 博客自动化部署","url":"/2026/03/23/tech/tools/2026-03-24-github-actions-hexo-auto-deploy/","date":"2026-03-23","group":"tools","tags":["CI/CD","GitHub Actions","Hexo","自动化部署","DevOps","pnpm"],"excerpt":"一个 54 行的 YAML 文件，藏着 CI/CD 工程化思维的五层骨架。"},{"id":30,"title":"MySQL 线上表结构优化实战：从字段长度分析到批量 DDL 变更","url":"/2026/03/22/tech/backend/2026-03-23-mysql-online-table-structure-optimization/","date":"2026-03-22","group":"backend","tags":["MySQL","数据库优化","DDL","存储过程","表结构优化"],"excerpt":"用两段 SQL，把「凭经验猜字段长度」变成「用数据说话」的线上表结构优化工作流。"},{"id":31,"title":"手动实现 SFTP/FTP 连接池，引发的深思","url":"/2026/03/22/tech/backend/2026-03-23-sftp-ftp-connection-pool-deep-dive/","date":"2026-03-22","group":"backend","tags":["设计模式","Java","SFTP","FTP","连接池","Commons Pool"],"excerpt":"从手写 SFTP/FTP 连接池到使用 Commons Pool2，一步步看清”对象池”模式的本质——创建昂贵的资源，池化复用才是正解。"},{"id":32,"title":"MyBatis sql 标签实战：构建可复用 SQL 片段的最佳实践","url":"/2026/03/22/tech/backend/2026-03-23-mybatis-sql-fragment-reuse/","date":"2026-03-22","group":"backend","tags":["MyBatis Plus","Java","MyBatis","SQL","xml","代码复用"],"excerpt":"用 \u003csql> + \u003cinclude> 实现 Mapper XML 中的 DRY 原则，告别复制粘贴式的 SQL 维护。"},{"id":33,"title":"MyBatis Plus 手动注册 LocalDateTime TypeHandler：@PostConstruct 实战","url":"/2026/03/22/tech/backend/2026-03-23-mybatis-localdatetime-typehandler-register/","date":"2026-03-22","group":"backend","tags":["MySQL","MyBatis Plus","Java","localdatetime","typehandler","Spring Boot"],"excerpt":"当 MyBatis Plus 默认的 LocalDateTime 映射失效时，用 @PostConstruct 手动注册 TypeHandler 是最可靠的解法。"},{"id":34,"title":"Redis ZSet 实现延时告警重推：从需求出发的架构选型思考","url":"/2026/03/22/tech/backend/2026-03-23-redis-zset-alert-queue-architecture-design/","date":"2026-03-22","group":"backend","tags":["架构设计","Redis","zset","队列","告警系统","rabbitmq","延时队列"],"excerpt":"一个告警重推需求，三种方案对比，一次关于「只有最适合的架构，没有最好的架构」的实战思考。"},{"id":35,"title":"终端长任务不断线：从 Ctrl+Z、bg 到 tmux 的选择指南","url":"/2026/03/22/tech/tools/2026-03-23-console-job-control-and-tmux/","date":"2026-03-22","group":"tools","tags":["shell","Terminal","job-control","nohup","tmux"],"excerpt":"这是一篇帮你弄清“前台、后台、挂起、脱离会话”区别的终端任务管理笔记。"},{"id":36,"title":"数据库迁移实战：Oracle → MySQL → 国产化数据库完整方案","url":"/2026/03/22/tech/backend/2026-03-23-database-migration-oracle-mysql-domestic/","date":"2026-03-22","group":"backend","tags":["database","MySQL","Oracle","国产化","数据库迁移","tidb","达梦","gaussdb"],"excerpt":"一篇覆盖 Oracle → MySQL → 国产化数据库的全链路迁移指南，从语法差异到灰度切流，帮你少踩 80% 的坑。"},{"id":37,"title":"自定义 RedisTemplate 使用 StringRedisSerializer 避免双重引号问题","url":"/2026/03/15/tech/backend/2026-03-16-custom-redis-template-string-serializer/","date":"2026-03-15","group":"backend","tags":["Redis","Spring Boot","RedisTemplate","序列化","StringRedisSerializer","踩坑记录"],"excerpt":"解决 Redis 存储值被 \"\"\"\" 双重双引号包裹的序列化陷阱。"},{"id":38,"title":"float[][] 矩阵序列化：用 Base64 二进制编码替代 JSON 文本，避免 OOM","url":"/2026/03/15/tech/backend/2026-03-16-float-matrix-base64-encoding-avoid-oom/","date":"2026-03-15","group":"backend","tags":["Java","性能优化","内存优化","序列化","Base64","Jackson"],"excerpt":"大矩阵序列化时，JSON 文本格式是内存杀手，Base64 二进制编码才是正解。"},{"id":39,"title":"Vibecoding 实践指南：用 Claude Code CLI 重新定义编程工作流","url":"/2026/03/12/tech/ai/2026-03-13-claude-code-cli-vibecoding-guide/","date":"2026-03-12","group":"ai","tags":["Claude Code","vibecoding","AI 编程","CLI","开发效率","工作流"],"excerpt":"Vibecoding 不是”让 AI 写代码”，而是用自然语言驱动的方式，与 AI 协作完成从构思到交付的完整编程工作流。"},{"id":40,"title":"博客安全检查方案优化——从 Git Hooks 到 AI 审查的多层防护","url":"/2026/03/12/tech/tools/2026-03-13-blog-security-check-optimization/","date":"2026-03-12","group":"tools","tags":["Claude Code","安全","Git Hooks","CI/CD","博客优化"],"excerpt":"个人博客用 Git Hooks + Bash 正则做密钥泄露检测已经跑了一段时间，基本够用。但遇到几个痛点： .git/hooks/ 不受版本控制，换环境要手动装 检测模式不够全，缺少 Google、Slack、JWT…"},{"id":41,"title":"用 Map\u003cClass\u003c?>, Field[]> 缓存优化 Java 反射：从慢 10 倍到接近原生性能","url":"/2026/03/11/tech/backend/2026-03-12-java-reflection-field-cache/","date":"2026-03-11","group":"backend","tags":["Java","性能调优","反射","缓存优化","Field"],"excerpt":"每次 getDeclaredFields() 都在做数组拷贝和安全检查——用一个 ConcurrentHashMap\u003cClass\u003c?>, Field[]> 缓存它，高频反射场景性能立刻提升 5-10 倍。"},{"id":42,"title":"用 UNLINK 清理 Redis Key：从一次线上操作引发的缓存清理思考","url":"/2026/03/05/tech/backend/2026-03-06-redis-unlink-cache-cleanup/","date":"2026-03-05","group":"backend","tags":["Redis","UNLINK","缓存清理","内存优化","后端优化"],"excerpt":"生产环境清理 Redis Key，用 UNLINK 代替 DEL，异步释放内存不阻塞主线程——这个替换背后，藏着 Redis 内存管理的核心逻辑。"},{"id":43,"title":"Claude Code Skill 设计与优化实践：用多模型协作迭代 optimize-doc","url":"/2026/03/05/tech/ai/2026-03-05-skill-optimization-practice/","date":"2026-03-05","group":"ai","tags":["Claude Code","Skill","multi-model","Prompt Engineering"],"excerpt":"Skill 是 Claude Code 的”领域专家模块”——把隐性的工作流知识固化成可复用的显性指令。"},{"id":44,"title":"AI 工具 API Key 统一管理：从 .env 到企业级密钥治理","url":"/2026/03/03/tech/ai/2026-03-04-ai-api-key-management/","date":"2026-03-03","group":"ai","tags":["api-key","secret-management","Claude Code","MCP","docker","security"],"excerpt":"用一套 .env + source ~/.zshrc 的模式，统一管理 Claude Code、OpenCode、Docker、MCP Server 等所有 AI 工具的 API Key，告别明文硬编码。"},{"id":45,"title":"Redis SCAN 生产环境排障与旧缓存清理实战","url":"/2026/01/29/tech/backend/2026-01-29-redis-scan-production-practices/","date":"2026-01-29","group":"backend","tags":["Redis","Prometheus","Micrometer","故障排查","性能调优"],"excerpt":"假设凌晨 3 点，订单缓存清理任务启动，支付接口耗时从 50 ms 升到 3 s。慢日志里恰好有一条 SCAN，耗时字段写着 2856。这条命令能解释那 3 秒吗？先暂停任务，保留现场。"},{"id":46,"title":"Redis SCAN 命令详解与 Java 安全清理示例","url":"/2026/01/28/tech/backend/2026-01-28-redis-scan-cleanup-guide/","date":"2026-01-28","group":"backend","tags":["Redis","缓存","Java","Jedis","Spring Data Redis"],"excerpt":"SCAN 0 MATCH user:* COUNT 100 返回一个空数组，能断定库里没有用户键吗？先看返回的游标。游标非零就得继续，游标归零也要先处理最后一批。至于扫出来的键能不能删，还要看谁在写它。"},{"id":47,"title":"Spring AOP 注解使用案例与场景设计","url":"/2026/01/08/tech/backend/2026-01-09-spring-aop-annotation-cases/","date":"2026-01-08","group":"backend","tags":["Java","Spring","AOP","后端开发"],"excerpt":"五大核心注解对比 注解 执行时机 使用场景 @Before 方法执行前 参数校验、权限检查、日志记录 @AfterReturning 方法正常返回后 处理返回值、缓存更新 @AfterThrowing 方法抛出异常后…"},{"id":48,"title":"MySQL 时间字段最佳实践","url":"/2026/01/05/tech/backend/2026-01-06-mysql-datetime-best-practices/","date":"2026-01-05","group":"backend","tags":["MySQL","数据库","MyBatis","时区"],"excerpt":"一、添加时间字段的 ALTER 语句在 MySQL 5.7.38 中，可以使用以下 ALTER 语句来添加创建时间和更新时间字段： 说明： create_time_dt：创建时自动记录当前时间，之后不会自动变化 upd…"},{"id":49,"title":"不同关系型数据库实现ROW_NUM函数的区别","url":"/2025/06/05/tech/backend/2025-06-04-db-row-num-comparison/","date":"2025-06-05","group":"backend","tags":["SQL","数据库","性能优化","分页"],"excerpt":"分页查询场景算法给的一张表存放了以告警信息为每行数据,以字段defect_id缺陷id区分所属缺陷,展示的时候需要以缺陷为纬度进行展示,从oracle数据库到mysql再到高斯数据库进行了几次版本更替. 1.2 数据排…"},{"id":50,"title":"避免MySQL重复插入的几种方式","url":"/2025/06/05/tech/backend/2025-06-04-mysql-avoid-duplicate-insert/","date":"2025-06-05","group":"backend","tags":["MySQL","数据库","性能优化"],"excerpt":"数据去重场景在实际业务开发中，经常会遇到需要避免重复插入数据的场景，比如： 用户注册：防止同一用户重复注册 订单处理：防止重复订单生成 日志记录：避免重复记录相同操作日志 批量导入：数据导入时避免重复数据 1.2 幂等…"},{"id":51,"title":"利用 Redis 管道命令提高批量更新缓存效率","url":"/2025/05/21/tech/backend/2025-05-22-redis-pipeline-batch-update/","date":"2025-05-21","group":"backend","tags":["Redis","缓存","性能优化","Pipeline","批量处理"],"excerpt":"Redis Pipeline 把”一次发一条”变成”一次发一批”，用更少的网络往返换来更高的吞吐量。"},{"id":52,"title":"MCP 模型上下文协议：AI 应用互操作的 Type-C 时代","url":"/2025/04/24/tech/ai/2025-04-24-mcp-model-context-protocol/","date":"2025-04-24","group":"ai","tags":["MCP","Spring AI","AI架构","互操作协议"],"excerpt":"让 AI 应用像 USB 设备一样即插即用的通用协议标准"},{"id":53,"title":"5W1H思维框架：系统化问题分析与解决方案","url":"/2025/04/23/mindset/2025-04-24-5w1h-ai-knowledge-base-methodology/","date":"2025-04-23","group":"mindset","tags":["5W1H","思维框架","方法论","认知工程","问题分析"],"excerpt":"将混沌想法转化为清晰方案的通用思维操作系统"},{"id":54,"title":"Java分批处理实战：基于subList实现数据分片入库","url":"/2025/04/23/tech/backend/2025-04-24-batch-insert-with-sublist/","date":"2025-04-23","group":"backend","tags":["Java","集合操作","分批处理"],"excerpt":"Java 大数据量分批处理的完整指南，从 subList 原理到生产级实践"},{"id":55,"title":"Obsidian 笔记工具入门指南","url":"/2025/04/23/tech/tools/2025-04-24-obsidian-note-taking-guide/","date":"2025-04-23","group":"tools","tags":["入门","工具","Obsidian","笔记"],"excerpt":"需求：需要一个笔记存放提示词学习过程中的提示词 思考：问 ChatGPT 有哪些笔记工具，挑选一个工具，再次询问，使用 5W1H 分析是否适合自己。"},{"id":56,"title":"AI Prompt 设计方法论","url":"/2024/05/31/tech/ai/2025-04-24-prompt-engineering-guide/","date":"2024-05-31","group":"ai","tags":["入门","AI探索"],"excerpt":"一、提示词设计四大黄金原则1. 明确性法则❌ 错误示范： “写一个登录验证的代码” ✅ 正确示范： “用 Python 编写 FastAPI 接口，实现 JWT 令牌校验，要求： 使用 HS256 算法 携带用户角色信…"},{"id":57,"title":"开始使用：游戏研究","url":"/2024/05/31/gaming/2024-06-01-game-research/","date":"2024-05-31","group":"gaming","tags":["游戏研究","入门"],"excerpt":"这里是游戏研究区域，记录游戏体验与相关思考。"},{"id":58,"title":"Lombok @Data 与 MyBatis PropertyNamer 命名冲突踩坑记录","url":"/2023/06/18/tech/backend/2023-06-19-lombok-data-naming-pitfall/","date":"2023-06-18","group":"backend","tags":["MyBatis","Java","命名规范","Lombok","生产事故"],"excerpt":"Lombok @Data 与 MyBatis PropertyNamer 对特殊命名字段生成不同的 getter/setter，导致字段映射失败的排查与解决方案"},{"id":59,"title":"微服务中权限参数如何传递：JWT 与 OAuth2 方案详解","url":"/2023/06/11/tech/backend/2023-06-12-microservice-auth-passing/","date":"2023-06-11","group":"backend","tags":["微服务","JWT","OAuth2","权限认证","Spring Security"],"excerpt":"从原理到实战，全面掌握微服务架构中权限参数传递的核心方案与最佳实践"},{"id":60,"title":"MySQL 百万数据处理：分页查询、流式查询、游标查询与 EasyExcel 导入导出","url":"/2023/03/06/tech/backend/2023-03-06-mysql-big-data-operations/","date":"2023-03-06","group":"backend","tags":["MySQL","MyBatis","EasyExcel","大数据处理","性能优化"],"excerpt":"掌握 MySQL 百万级数据的查询与导出方案，避免 OOM、慢查询等生产事故"},{"id":61,"title":"Java 常用变量命名方式：11 类命名模式全解析","url":"/2023/03/02/tech/backend/2023-03-03-java-naming-conventions/","date":"2023-03-02","group":"backend","tags":["Java","命名规范","编码规范","最佳实践"],"excerpt":"Java 类/变量命名的速查词典，覆盖 11 大类 50+ 常用命名模式"},{"id":62,"title":"运维速查：Linux SFTP 配置 / Java FTP 操作 / Mac Gradle 安装","url":"/2023/03/02/tech/backend/2023-03-03-ops-quick-reference/","date":"2023-03-02","group":"backend","tags":["Linux","SFTP","FTP","Gradle","运维","Mac"],"excerpt":"三合一运维速查手册，覆盖文件传输配置与构建工具安装的常见场景"},{"id":63,"title":"JVM 参数调优实战：8 步法搞定高并发场景下的 GC 选型与配置","url":"/2023/03/02/tech/backend/2023-03-03-jvm-tuning-high-concurrency/","date":"2023-03-02","group":"backend","tags":["性能优化","JVM","GC调优","ParNew","CMS","G1"],"excerpt":"以每天 100w 次登录请求、8G 内存服务器为例，手把手推演 JVM 参数从零到生产级的 8 步调优过程"},{"id":64,"title":"数据库备份恢复全攻略：Oracle expdp/impdp 与 MySQL mysqldump 实战","url":"/2023/03/01/tech/backend/2023-03-02-database-backup-recovery/","date":"2023-03-01","group":"backend","tags":["Oracle","MySQL","数据库备份","数据恢复","DBA"],"excerpt":"一站式掌握 Oracle 与 MySQL 的备份恢复方法，从概念到命令，拿来即用"},{"id":65,"title":"SQL 实用函数与技巧：Oracle/MySQL 常用操作速查","url":"/2023/02/16/tech/backend/2023-02-17-sql-practical-tips/","date":"2023-02-16","group":"backend","tags":["SQL","Oracle","MySQL","数据库","MyBatis"],"excerpt":"一篇覆盖 Oracle/MySQL 日常开发高频操作的实战速查手册，解决 80% 的常见 SQL 问题"},{"id":66,"title":"Redis 安装配置与 10 大业务场景实战","url":"/2023/02/16/tech/backend/2023-02-17-redis-install-and-scenarios/","date":"2023-02-16","group":"backend","tags":["Redis","缓存","分布式锁","Spring Boot","中间件"],"excerpt":"从零搭建 Redis 环境到落地 10 大业务场景的一站式实战手册"},{"id":67,"title":"Facade 模式","url":"/2023/01/11/design_patterns/2023-01-12-facade/","date":"2023-01-11","group":"patterns","tags":["设计模式","结构型模式"],"excerpt":"Facade（外观）模式是一种结构型设计模式，它为子系统中的一组接口提供一个一致的界面，定义一个高层接口，这个接口使得这一子系统更加容易使用。"},{"id":68,"title":"Visitor 模式","url":"/2023/01/10/design_patterns/2023-01-11-visitor/","date":"2023-01-10","group":"patterns","tags":["设计模式","行为型模式"],"excerpt":"Visitor（访问者）模式是一种行为型设计模式，它允许你在不修改现有对象结构的前提下，定义作用于这些对象的新操作。 Visitor 模式的核心思想是：将数据结构与作用于结构上的操作分离，使操作集合可以相对自由地演化。"},{"id":69,"title":"Chain of Responsibility 模式","url":"/2023/01/09/design_patterns/2023-01-10-chain-of-responsibility/","date":"2023-01-09","group":"patterns","tags":["设计模式","行为型模式"],"excerpt":"Chain of Responsibility（责任链）模式是一种行为型设计模式，它允许你将请求沿着处理链传递，直到有一个处理者能够处理它为止。"},{"id":70,"title":"Decorator 模式","url":"/2023/01/08/design_patterns/2023-01-09-decorator/","date":"2023-01-08","group":"patterns","tags":["设计模式","结构型模式"],"excerpt":"Decorator（装饰）模式是一种结构型设计模式，它允许在不改变对象结构的情况下，动态地为对象添加新的行为。 Decorator 模式的核心思想是：通过包装对象来扩展其功能，而不是通过继承。"},{"id":71,"title":"Composite 模式","url":"/2023/01/07/design_patterns/2023-01-08-composite/","date":"2023-01-07","group":"patterns","tags":["设计模式","结构型模式"],"excerpt":"Composite（组合）模式是一种结构型设计模式，它将对象组合成树形结构来表示”部分-整体”的层次结构，使用户对单个对象和组合对象的使用具有一致性。"},{"id":72,"title":"Strategy 模式","url":"/2023/01/06/design_patterns/2023-01-07-strategy/","date":"2023-01-06","group":"patterns","tags":["设计模式","行为型模式"],"excerpt":"Strategy（策略）模式是一种行为型设计模式，它定义了一系列算法，将每个算法封装到具有共同接口的独立的类中，从而使得它们可以相互替换。"},{"id":73,"title":"Bridge 模式","url":"/2023/01/05/design_patterns/2023-01-06-bridge/","date":"2023-01-05","group":"patterns","tags":["设计模式","结构型模式"],"excerpt":"Bridge（桥接）模式是一种结构型设计模式，它将抽象部分与实现部分分离，使它们可以独立地变化。 Bridge 模式的核心思想是：使用组合代替继承，将抽象层次（功能）与实现层次（平台）分离，通过桥接连接两者。"},{"id":74,"title":"Abstract Factory 模式","url":"/2023/01/04/design_patterns/2023-01-05-abstract-factory/","date":"2023-01-04","group":"patterns","tags":["设计模式","创建型模式"],"excerpt":"Abstract Factory（抽象工厂）模式是一种创建型设计模式，它提供一个接口，用于创建相关或依赖对象家族，而不需要明确指定具体类。"},{"id":75,"title":"Builder 模式","url":"/2023/01/03/design_patterns/2023-01-04-builder/","date":"2023-01-03","group":"patterns","tags":["设计模式","创建型模式"],"excerpt":"Builder（建造者）模式是一种创建型设计模式，它将复杂对象的构建与表示分离，使得同样的构建过程可以创建不同的表示。"},{"id":76,"title":"Prototype 模式","url":"/2023/01/02/design_patterns/2023-01-03-prototype/","date":"2023-01-02","group":"patterns","tags":["设计模式","创建型模式"],"excerpt":"Prototype（原型）模式是一种创建型设计模式，它通过复制现有实例来创建新对象，而不是通过 new 关键字创建。这个模式的核心思想是：通过克隆（clone）原型对象来创建新的对象。"},{"id":77,"title":"Singleton 模式","url":"/2023/01/01/design_patterns/2023-01-02-singleton/","date":"2023-01-01","group":"patterns","tags":["设计模式","创建型模式"],"excerpt":"Singleton（单例）模式是一种创建型设计模式，它确保一个类只有一个实例，并提供一个全局访问点来访问该实例。这种模式在需要一个全局唯一对象来协调操作时非常有用。"},{"id":78,"title":"设计模式","url":"/2022/12/31/design_patterns/2023-01-01-design-patterns-index/","date":"2022-12-31","group":"patterns","tags":[],"excerpt":"设计模式是解决软件设计中常见问题的可复用方案。这些模式通常分为三大类：创建型模式、结构型模式和行为型模式。每种模式都有其特定的应用场景和解决的问题。"},{"id":79,"title":"Factory Method 模式","url":"/2022/12/31/design_patterns/2023-01-01-factory-method/","date":"2022-12-31","group":"patterns","tags":["设计模式","创建型模式"],"excerpt":"Factory Method（工厂方法）模式是一种创建型设计模式，它定义了一个用于创建对象的接口，但由子类决定要实例化的类是哪一个。Factory Method使一个类的实例化延迟到其子类。"}],"links":[{"source":0,"target":1,"shared":["Multi-Agent"]},{"source":1,"target":2,"shared":["Agent","AI Coding"]},{"source":0,"target":2,"shared":["Codex"]},{"source":2,"target":3,"shared":["Claude Code","Codex"]},{"source":0,"target":3,"shared":["Codex"]},{"source":1,"target":4,"shared":["Agent","Multi-Agent"]},{"source":2,"target":4,"shared":["Agent"]},{"source":0,"target":4,"shared":["Multi-Agent"]},{"source":1,"target":5,"shared":["Agent","Multi-Agent"]},{"source":2,"target":5,"shared":["Agent"]},{"source":4,"target":5,"shared":["Agent","架构设计","Multi-Agent"]},{"source":0,"target":5,"shared":["Multi-Agent"]},{"source":2,"target":6,"shared":["Gemini CLI"]},{"source":6,"target":7,"shared":["CLI","更新追踪"]},{"source":0,"target":7,"shared":["Codex","OpenAI"]},{"source":2,"target":7,"shared":["Codex"]},{"source":3,"target":7,"shared":["Codex"]},{"source":6,"target":8,"shared":["CLI","更新追踪"]},{"source":7,"target":8,"shared":["CLI","更新追踪"]},{"source":2,"target":8,"shared":["OpenCode"]},{"source":2,"target":9,"shared":["Claude Code"]},{"source":3,"target":9,"shared":["Claude Code"]},{"source":6,"target":9,"shared":["CLI","更新追踪"]},{"source":7,"target":9,"shared":["CLI","更新追踪"]},{"source":8,"target":9,"shared":["CLI","更新追踪"]},{"source":2,"target":10,"shared":["Claude Code","OpenCode"]},{"source":3,"target":10,"shared":["Claude Code"]},{"source":9,"target":10,"shared":["Claude Code"]},{"source":8,"target":10,"shared":["OpenCode"]},{"source":2,"target":11,"shared":["Claude Code","Codex"]},{"source":3,"target":11,"shared":["Claude Code","Codex"]},{"source":9,"target":11,"shared":["Claude Code"]},{"source":10,"target":11,"shared":["Claude Code"]},{"source":0,"target":11,"shared":["Codex","OpenAI"]},{"source":7,"target":11,"shared":["Codex","OpenAI"]},{"source":1,"target":13,"shared":["Agent"]},{"source":2,"target":13,"shared":["Agent"]},{"source":4,"target":13,"shared":["Agent"]},{"source":5,"target":13,"shared":["Agent"]},{"source":6,"target":13,"shared":["Google"]},{"source":2,"target":15,"shared":["Claude Code"]},{"source":3,"target":15,"shared":["Claude Code"]},{"source":9,"target":15,"shared":["Claude Code","CLI"]},{"source":10,"target":15,"shared":["Claude Code"]},{"source":11,"target":15,"shared":["Claude Code"]},{"source":6,"target":15,"shared":["CLI"]},{"source":7,"target":15,"shared":["CLI"]},{"source":8,"target":15,"shared":["CLI"]},{"source":1,"target":15,"shared":["AI"]},{"source":2,"target":16,"shared":["Claude Code","Codex"]},{"source":3,"target":16,"shared":["Claude Code","Codex"]},{"source":9,"target":16,"shared":["Claude Code"]},{"source":10,"target":16,"shared":["Claude Code"]},{"source":11,"target":16,"shared":["Claude Code","Codex"]},{"source":15,"target":16,"shared":["Claude Code"]},{"source":0,"target":16,"shared":["code-review","Codex"]},{"source":7,"target":16,"shared":["Codex"]},{"source":2,"target":17,"shared":["Gemini CLI"]},{"source":6,"target":17,"shared":["Gemini CLI"]},{"source":17,"target":18,"shared":["Terminal","Ghostty"]},{"source":15,"target":18,"shared":["效率工具"]},{"source":6,"target":19,"shared":["CLI"]},{"source":7,"target":19,"shared":["CLI"]},{"source":8,"target":19,"shared":["CLI"]},{"source":9,"target":19,"shared":["CLI"]},{"source":15,"target":19,"shared":["CLI"]},{"source":14,"target":19,"shared":["gcloud"]},{"source":12,"target":19,"shared":["DevOps"]},{"source":1,"target":21,"shared":["Agent"]},{"source":2,"target":21,"shared":["Agent"]},{"source":4,"target":21,"shared":["Agent"]},{"source":5,"target":21,"shared":["Agent"]},{"source":13,"target":21,"shared":["Agent","Google","Kaggle","白皮书精读"]},{"source":6,"target":21,"shared":["Google"]},{"source":12,"target":22,"shared":["DevOps","GitHub Actions"]},{"source":19,"target":22,"shared":["DevOps"]},{"source":4,"target":23,"shared":["Context Engineering"]},{"source":1,"target":23,"shared":["AI Coding"]},{"source":2,"target":23,"shared":["AI Coding"]},{"source":20,"target":24,"shared":["Python"]},{"source":1,"target":24,"shared":["Agent"]},{"source":2,"target":24,"shared":["Agent"]},{"source":4,"target":24,"shared":["Agent"]},{"source":5,"target":24,"shared":["Agent"]},{"source":13,"target":24,"shared":["Agent"]},{"source":21,"target":24,"shared":["Agent"]},{"source":24,"target":25,"shared":["HTTP"]},{"source":20,"target":26,"shared":["Python"]},{"source":24,"target":26,"shared":["Python"]},{"source":2,"target":27,"shared":["Claude Code","OpenCode"]},{"source":3,"target":27,"shared":["Claude Code"]},{"source":9,"target":27,"shared":["Claude Code"]},{"source":10,"target":27,"shared":["Claude Code","OpenSpec","OpenCode"]},{"source":11,"target":27,"shared":["Claude Code"]},{"source":15,"target":27,"shared":["Claude Code"]},{"source":16,"target":27,"shared":["Claude Code"]},{"source":8,"target":27,"shared":["OpenCode"]},{"source":20,"target":28,"shared":["Python"]},{"source":24,"target":28,"shared":["Python"]},{"source":26,"target":28,"shared":["Python"]},{"source":22,"target":29,"shared":["CI/CD","GitHub Actions","DevOps"]},{"source":12,"target":29,"shared":["GitHub Actions","DevOps"]},{"source":19,"target":29,"shared":["DevOps"]},{"source":20,"target":31,"shared":["Java"]},{"source":20,"target":32,"shared":["Java"]},{"source":31,"target":32,"shared":["Java"]},{"source":30,"target":33,"shared":["MySQL"]},{"source":32,"target":33,"shared":["MyBatis Plus","Java"]},{"source":20,"target":33,"shared":["Java"]},{"source":31,"target":33,"shared":["Java"]},{"source":4,"target":34,"shared":["架构设计"]},{"source":5,"target":34,"shared":["架构设计"]},{"source":17,"target":35,"shared":["Terminal"]},{"source":18,"target":35,"shared":["Terminal"]},{"source":30,"target":36,"shared":["MySQL"]},{"source":33,"target":36,"shared":["MySQL"]},{"source":34,"target":37,"shared":["Redis"]},{"source":33,"target":37,"shared":["Spring Boot"]},{"source":20,"target":38,"shared":["Java"]},{"source":31,"target":38,"shared":["Java"]},{"source":32,"target":38,"shared":["Java"]},{"source":33,"target":38,"shared":["Java"]},{"source":37,"target":38,"shared":["序列化"]},{"source":2,"target":39,"shared":["Claude Code"]},{"source":3,"target":39,"shared":["Claude Code"]},{"source":9,"target":39,"shared":["Claude Code","CLI"]},{"source":10,"target":39,"shared":["Claude Code"]},{"source":11,"target":39,"shared":["Claude Code"]},{"source":15,"target":39,"shared":["Claude Code","CLI"]},{"source":16,"target":39,"shared":["Claude Code"]},{"source":27,"target":39,"shared":["Claude Code","AI 编程"]},{"source":6,"target":39,"shared":["CLI"]},{"source":7,"target":39,"shared":["CLI"]},{"source":8,"target":39,"shared":["CLI"]},{"source":19,"target":39,"shared":["CLI"]},{"source":2,"target":40,"shared":["Claude Code"]},{"source":3,"target":40,"shared":["Claude Code"]},{"source":9,"target":40,"shared":["Claude Code"]},{"source":10,"target":40,"shared":["Claude Code"]},{"source":11,"target":40,"shared":["Claude Code"]},{"source":15,"target":40,"shared":["Claude Code"]},{"source":16,"target":40,"shared":["Claude Code"]},{"source":27,"target":40,"shared":["Claude Code"]},{"source":39,"target":40,"shared":["Claude Code"]},{"source":22,"target":40,"shared":["CI/CD"]},{"source":29,"target":40,"shared":["CI/CD"]},{"source":20,"target":41,"shared":["Java"]},{"source":31,"target":41,"shared":["Java"]},{"source":32,"target":41,"shared":["Java"]},{"source":33,"target":41,"shared":["Java"]},{"source":38,"target":41,"shared":["Java"]},{"source":34,"target":42,"shared":["Redis"]},{"source":37,"target":42,"shared":["Redis"]},{"source":38,"target":42,"shared":["内存优化"]},{"source":2,"target":43,"shared":["Claude Code"]},{"source":3,"target":43,"shared":["Claude Code"]},{"source":9,"target":43,"shared":["Claude Code"]},{"source":10,"target":43,"shared":["Claude Code"]},{"source":11,"target":43,"shared":["Claude Code"]},{"source":15,"target":43,"shared":["Claude Code"]},{"source":16,"target":43,"shared":["Claude Code"]},{"source":27,"target":43,"shared":["Claude Code"]},{"source":39,"target":43,"shared":["Claude Code"]},{"source":40,"target":43,"shared":["Claude Code"]},{"source":12,"target":43,"shared":["Skill"]},{"source":23,"target":43,"shared":["Prompt Engineering"]},{"source":2,"target":44,"shared":["Claude Code"]},{"source":3,"target":44,"shared":["Claude Code"]},{"source":9,"target":44,"shared":["Claude Code"]},{"source":10,"target":44,"shared":["Claude Code"]},{"source":11,"target":44,"shared":["Claude Code"]},{"source":15,"target":44,"shared":["Claude Code"]},{"source":16,"target":44,"shared":["Claude Code"]},{"source":27,"target":44,"shared":["Claude Code"]},{"source":39,"target":44,"shared":["Claude Code"]},{"source":40,"target":44,"shared":["Claude Code"]},{"source":43,"target":44,"shared":["Claude Code"]},{"source":13,"target":44,"shared":["MCP"]},{"source":34,"target":45,"shared":["Redis"]},{"source":37,"target":45,"shared":["Redis"]},{"source":42,"target":45,"shared":["Redis"]},{"source":41,"target":45,"shared":["性能调优"]},{"source":34,"target":46,"shared":["Redis"]},{"source":37,"target":46,"shared":["Redis"]},{"source":42,"target":46,"shared":["Redis"]},{"source":45,"target":46,"shared":["Redis"]},{"source":20,"target":46,"shared":["Java"]},{"source":31,"target":46,"shared":["Java"]},{"source":32,"target":46,"shared":["Java"]},{"source":33,"target":46,"shared":["Java"]},{"source":38,"target":46,"shared":["Java"]},{"source":41,"target":46,"shared":["Java"]},{"source":20,"target":47,"shared":["Java"]},{"source":31,"target":47,"shared":["Java"]},{"source":32,"target":47,"shared":["Java"]},{"source":33,"target":47,"shared":["Java"]},{"source":38,"target":47,"shared":["Java"]},{"source":41,"target":47,"shared":["Java"]},{"source":46,"target":47,"shared":["Java"]},{"source":30,"target":48,"shared":["MySQL"]},{"source":33,"target":48,"shared":["MySQL"]},{"source":36,"target":48,"shared":["MySQL"]},{"source":32,"target":48,"shared":["MyBatis"]},{"source":32,"target":49,"shared":["SQL"]},{"source":48,"target":49,"shared":["数据库"]},{"source":38,"target":49,"shared":["性能优化"]},{"source":30,"target":50,"shared":["MySQL"]},{"source":33,"target":50,"shared":["MySQL"]},{"source":36,"target":50,"shared":["MySQL"]},{"source":48,"target":50,"shared":["MySQL","数据库"]},{"source":49,"target":50,"shared":["数据库","性能优化"]},{"source":38,"target":50,"shared":["性能优化"]},{"source":34,"target":51,"shared":["Redis"]},{"source":37,"target":51,"shared":["Redis"]},{"source":42,"target":51,"shared":["Redis"]},{"source":45,"target":51,"shared":["Redis"]},{"source":46,"target":51,"shared":["Redis","缓存"]},{"source":38,"target":51,"shared":["性能优化"]},{"source":49,"target":51,"shared":["性能优化"]},{"source":50,"target":51,"shared":["性能优化"]},{"source":13,"target":52,"shared":["MCP"]},{"source":44,"target":52,"shared":["MCP"]},{"source":20,"target":54,"shared":["Java"]},{"source":31,"target":54,"shared":["Java"]},{"source":32,"target":54,"shared":["Java"]},{"source":33,"target":54,"shared":["Java"]},{"source":38,"target":54,"shared":["Java"]},{"source":41,"target":54,"shared":["Java"]},{"source":46,"target":54,"shared":["Java"]},{"source":47,"target":54,"shared":["Java"]},{"source":55,"target":56,"shared":["入门"]},{"source":55,"target":57,"shared":["入门"]},{"source":56,"target":57,"shared":["入门"]},{"source":32,"target":58,"shared":["MyBatis","Java"]},{"source":48,"target":58,"shared":["MyBatis"]},{"source":20,"target":58,"shared":["Java"]},{"source":31,"target":58,"shared":["Java"]},{"source":33,"target":58,"shared":["Java"]},{"source":38,"target":58,"shared":["Java"]},{"source":41,"target":58,"shared":["Java"]},{"source":46,"target":58,"shared":["Java"]},{"source":47,"target":58,"shared":["Java"]},{"source":54,"target":58,"shared":["Java"]},{"source":30,"target":60,"shared":["MySQL"]},{"source":33,"target":60,"shared":["MySQL"]},{"source":36,"target":60,"shared":["MySQL"]},{"source":48,"target":60,"shared":["MySQL","MyBatis"]},{"source":50,"target":60,"shared":["MySQL","性能优化"]},{"source":32,"target":60,"shared":["MyBatis"]},{"source":58,"target":60,"shared":["MyBatis"]},{"source":38,"target":60,"shared":["性能优化"]},{"source":49,"target":60,"shared":["性能优化"]},{"source":51,"target":60,"shared":["性能优化"]},{"source":20,"target":61,"shared":["Java"]},{"source":31,"target":61,"shared":["Java"]},{"source":32,"target":61,"shared":["Java"]},{"source":33,"target":61,"shared":["Java"]},{"source":38,"target":61,"shared":["Java"]},{"source":41,"target":61,"shared":["Java"]},{"source":46,"target":61,"shared":["Java"]},{"source":47,"target":61,"shared":["Java"]},{"source":54,"target":61,"shared":["Java"]},{"source":58,"target":61,"shared":["Java","命名规范"]},{"source":31,"target":62,"shared":["SFTP","FTP"]},{"source":38,"target":63,"shared":["性能优化"]},{"source":49,"target":63,"shared":["性能优化"]},{"source":50,"target":63,"shared":["性能优化"]},{"source":51,"target":63,"shared":["性能优化"]},{"source":60,"target":63,"shared":["性能优化"]},{"source":36,"target":64,"shared":["Oracle","MySQL"]},{"source":30,"target":64,"shared":["MySQL"]},{"source":33,"target":64,"shared":["MySQL"]},{"source":48,"target":64,"shared":["MySQL"]},{"source":50,"target":64,"shared":["MySQL"]},{"source":60,"target":64,"shared":["MySQL"]},{"source":32,"target":65,"shared":["SQL","MyBatis"]},{"source":49,"target":65,"shared":["SQL","数据库"]},{"source":36,"target":65,"shared":["Oracle","MySQL"]},{"source":64,"target":65,"shared":["Oracle","MySQL"]},{"source":30,"target":65,"shared":["MySQL"]},{"source":33,"target":65,"shared":["MySQL"]},{"source":48,"target":65,"shared":["MySQL","数据库","MyBatis"]},{"source":50,"target":65,"shared":["MySQL","数据库"]},{"source":60,"target":65,"shared":["MySQL","MyBatis"]},{"source":58,"target":65,"shared":["MyBatis"]},{"source":34,"target":66,"shared":["Redis"]},{"source":37,"target":66,"shared":["Redis","Spring Boot"]},{"source":42,"target":66,"shared":["Redis"]},{"source":45,"target":66,"shared":["Redis"]},{"source":46,"target":66,"shared":["Redis","缓存"]},{"source":51,"target":66,"shared":["Redis","缓存"]},{"source":33,"target":66,"shared":["Spring Boot"]},{"source":31,"target":67,"shared":["设计模式"]},{"source":31,"target":68,"shared":["设计模式"]},{"source":67,"target":68,"shared":["设计模式"]},{"source":31,"target":69,"shared":["设计模式"]},{"source":67,"target":69,"shared":["设计模式"]},{"source":68,"target":69,"shared":["设计模式","行为型模式"]},{"source":31,"target":70,"shared":["设计模式"]},{"source":67,"target":70,"shared":["设计模式","结构型模式"]},{"source":68,"target":70,"shared":["设计模式"]},{"source":69,"target":70,"shared":["设计模式"]},{"source":31,"target":71,"shared":["设计模式"]},{"source":67,"target":71,"shared":["设计模式","结构型模式"]},{"source":68,"target":71,"shared":["设计模式"]},{"source":69,"target":71,"shared":["设计模式"]},{"source":70,"target":71,"shared":["设计模式","结构型模式"]},{"source":31,"target":72,"shared":["设计模式"]},{"source":67,"target":72,"shared":["设计模式"]},{"source":68,"target":72,"shared":["设计模式","行为型模式"]},{"source":69,"target":72,"shared":["设计模式","行为型模式"]},{"source":70,"target":72,"shared":["设计模式"]},{"source":71,"target":72,"shared":["设计模式"]},{"source":31,"target":73,"shared":["设计模式"]},{"source":67,"target":73,"shared":["设计模式","结构型模式"]},{"source":68,"target":73,"shared":["设计模式"]},{"source":69,"target":73,"shared":["设计模式"]},{"source":70,"target":73,"shared":["设计模式","结构型模式"]},{"source":71,"target":73,"shared":["设计模式","结构型模式"]},{"source":72,"target":73,"shared":["设计模式"]},{"source":31,"target":74,"shared":["设计模式"]},{"source":67,"target":74,"shared":["设计模式"]},{"source":68,"target":74,"shared":["设计模式"]},{"source":69,"target":74,"shared":["设计模式"]},{"source":70,"target":74,"shared":["设计模式"]},{"source":71,"target":74,"shared":["设计模式"]},{"source":72,"target":74,"shared":["设计模式"]},{"source":73,"target":74,"shared":["设计模式"]},{"source":31,"target":75,"shared":["设计模式"]},{"source":67,"target":75,"shared":["设计模式"]},{"source":68,"target":75,"shared":["设计模式"]},{"source":69,"target":75,"shared":["设计模式"]},{"source":70,"target":75,"shared":["设计模式"]},{"source":71,"target":75,"shared":["设计模式"]},{"source":72,"target":75,"shared":["设计模式"]},{"source":73,"target":75,"shared":["设计模式"]},{"source":74,"target":75,"shared":["设计模式","创建型模式"]},{"source":31,"target":76,"shared":["设计模式"]},{"source":67,"target":76,"shared":["设计模式"]},{"source":68,"target":76,"shared":["设计模式"]},{"source":69,"target":76,"shared":["设计模式"]},{"source":70,"target":76,"shared":["设计模式"]},{"source":71,"target":76,"shared":["设计模式"]},{"source":72,"target":76,"shared":["设计模式"]},{"source":73,"target":76,"shared":["设计模式"]},{"source":74,"target":76,"shared":["设计模式","创建型模式"]},{"source":75,"target":76,"shared":["设计模式","创建型模式"]},{"source":31,"target":77,"shared":["设计模式"]},{"source":67,"target":77,"shared":["设计模式"]},{"source":68,"target":77,"shared":["设计模式"]},{"source":69,"target":77,"shared":["设计模式"]},{"source":70,"target":77,"shared":["设计模式"]},{"source":71,"target":77,"shared":["设计模式"]},{"source":72,"target":77,"shared":["设计模式"]},{"source":73,"target":77,"shared":["设计模式"]},{"source":74,"target":77,"shared":["设计模式","创建型模式"]},{"source":75,"target":77,"shared":["设计模式","创建型模式"]},{"source":76,"target":77,"shared":["设计模式","创建型模式"]},{"source":31,"target":79,"shared":["设计模式"]},{"source":67,"target":79,"shared":["设计模式"]},{"source":68,"target":79,"shared":["设计模式"]},{"source":69,"target":79,"shared":["设计模式"]},{"source":70,"target":79,"shared":["设计模式"]},{"source":71,"target":79,"shared":["设计模式"]},{"source":72,"target":79,"shared":["设计模式"]},{"source":73,"target":79,"shared":["设计模式"]},{"source":74,"target":79,"shared":["设计模式","创建型模式"]},{"source":75,"target":79,"shared":["设计模式","创建型模式"]},{"source":76,"target":79,"shared":["设计模式","创建型模式"]},{"source":77,"target":79,"shared":["设计模式","创建型模式"]}]}</script>
+  <script>'use strict';
+  // 默认选项可填 auto 或 presets 中的任一键。auto 只读取 Kratos 的明暗偏好。
+const defaultPreset = 'auto'
+const blogPresets = { light:'day', dark:'dusk' }
+const blogFonts = {
+  bodyFont: '"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif',
+  titleFont: '"Cormorant Garamond","Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif',
+}
+
+// The same tokens drive CSS and canvas. Topic colors are six-digit hex.
+const daylight = {
+  ...blogFonts,
+  bg:'#eef4fa', ink:'#1e293b', muted:'#526071', accent:'#2589d0', accentInk:'#1268a6', secondary:'#e07a5f',
+  page:'linear-gradient(#f0f8ff19,#e4f3ff12), var(--landscape)',
+  nav:'#ffffffb3', panel:'#ffffffc4', raised:'#fffffff2', rim:'#ffffffbd', line:'#64748b30',
+  shadow:'0 8px 32px #1f38581a, 0 2px 6px #1f38580d, inset 0 1px #ffffffe0',
+  glass:'blur(16px) saturate(148%)', radius:'16px', pill:'999px',
+  sheet:'linear-gradient(150deg,#ffffffd6,#f6fcffbd 52%,#edf6ffdb)',
+  grid:'#487caa21', blur:'blur(12px)', scrim:'#1b344d47',
+  label:'#2c4358', labelSoft:'#405973', halo:'#f6fcffed', hub:'#ffffff',
+  nodeEdge:'#ffffffed', nodeShine:'#ffffff32', hubFade:'c9', aura:'16', glow:'35',
+  edgeAlpha:.55, twigAlpha:.48, inactive:.19,
+  ai:'#8459d7', backend:'#207fca', tools:'#0c9983', patterns:'#dd792a',
+  gaming:'#d55289', mindset:'#bb8a12', other:'#64748b', tag:'#377cba'
+}
+const twilight = {
+  ...daylight,
+  bg:'#0d1322', ink:'#e6edf6', muted:'#b2bfd1', accent:'#64b5f6', accentInk:'#91cbff', secondary:'#f4976c',
+  page:'linear-gradient(#0a101e94,#0a101e85), var(--landscape)',
+  nav:'#0f1522c7', panel:'#141b2ac9', raised:'#182338f7', rim:'#ffffff26', line:'#b6c6d930',
+  shadow:'0 12px 36px #0003, 0 2px 8px #0002, inset 0 1px #ffffff18',
+  sheet:'linear-gradient(145deg,#0d1b2cda,#122037da 55%,#0e172ad9)',
+  grid:'#95b4dc23', scrim:'#04091599',
+  label:'#ecf4ff', labelSoft:'#c4d2e5', halo:'#111f34e8', hub:'#121e34',
+  nodeEdge:'#ffffffe0', nodeShine:'#ffffff22', hubFade:'59', aura:'23', glow:'55',
+  edgeAlpha:.53, twigAlpha:.42, inactive:.22,
+  ai:'#b399ff', backend:'#64b5f6', tools:'#4edcbf', patterns:'#ffb46c',
+  gaming:'#fa87bc', mindset:'#f8d975', other:'#a7c2d6', tag:'#9dcfff'
+}
+const starFont='"Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif'
+const presets = {
+  day: { name:'晴空玻璃', scheme:'light', tokens:daylight },
+  dusk: { name:'暮色玻璃', scheme:'dark', tokens:twilight },
+  stars: {
+    name:'原版星图', scheme:'dark',
+    tokens:{
+      ...twilight, bodyFont:starFont, titleFont:starFont,
+      bg:'#080b13', ink:'#eef2ff', muted:'#a4afc7', accent:'#929aff', accentInk:'#c3c8ff', secondary:'#b995ff',
+      page:'none', nav:'#0d111c', panel:'#101522f5', raised:'#151b2afe', rim:'#ffffff1c', line:'#ffffff1c',
+      shadow:'0 10px 34px #0003, inset 0 1px #ffffff03', glass:'none', radius:'14px', pill:'10px',
+      sheet:'transparent', grid:'#8aa1ce22', blur:'none', scrim:'#01030abd',
+      label:'#e3e9fc', labelSoft:'#b1bdd3', halo:'#080c16ed', hub:'#101523',
+      nodeEdge:'#ffffff88', nodeShine:'#ffffff19', hubFade:'48', aura:'1d', glow:'58',
+      edgeAlpha:.47, twigAlpha:.38, inactive:.23,
+      ai:'#a280ff', backend:'#519cff', tools:'#36d6ae', patterns:'#ffad5b',
+      gaming:'#f276b5', mindset:'#f3d463', other:'#a7c2d6', tag:'#9eaaff'
+    }
+  }
+}
+
+const { posts, links } = JSON.parse(document.querySelector('#data').textContent)
+const groups = {
+  ai:       { title:'AI 技术', wide:[.23,.28], tall:[.29,.17], icon:'M11 3 Q12 11 20 12 Q12 13 11 21 Q10 13 2 12 Q10 11 11 3Z M19 2v6 M16 5h6 M5 17v4 M3 19h4' },
+  backend:  { title:'后端开发', wide:[.63,.56], tall:[.34,.59], icon:'M4 6 A8 3.5 0 1 0 20 6 A8 3.5 0 1 0 4 6 M4 6v12 a8 3.5 0 0 0 16 0V6 M4 12a8 3.5 0 0 0 16 0' },
+  tools:    { title:'开发工具', wide:[.21,.756], tall:[.75,.37], icon:'M20.7 6.6a6.2 6.2 0 0 1-7.8 7.9L6.5 21a2.5 2.5 0 0 1-3.6-3.5l6.6-6.4a6.2 6.2 0 0 1 7.9-7.8l-4.1 4.1 3.3 3.3Z' },
+  patterns: { title:'设计模式', wide:[.85,.24], tall:[.71,.84], icon:'M2 7l10-5 10 5-10 5Z M2 12l10 5 10-5 M2 17l10 5 10-5' },
+  gaming:   { title:'游戏研究', wide:[.898,.79], tall:[.16,.874], icon:'M8 6h8q4 0 5 6l1 5q0 5-6-1H8q-6 6-6 1l1-5q1-6 5-6Z M6 11.5h5 M8.5 9v5 M15 12.8h.1 M18 10.2h.1' },
+  mindset:  { title:'思考随笔', wide:[.51,.119], tall:[.81,.086], icon:'M9 17q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4Z M9.5 20h5 M11 22h2 M10 7q.5-1 2-1.5' },
+  other:    { title:'其他', wide:[.42,.88], tall:[.87,.6], icon:'M3 5h7l3 3h8v11H3Z' }
+}
+const allTags = new Map()
+const adjacent = posts.map(() => new Map())
+for (const p of posts) {
+  for (const tag of p.tags) {
+    if (!allTags.has(tag)) allTags.set(tag, [])
+    allTags.get(tag).push(p.id)
+  }
+}
+for (const {source, target, shared} of links) {
+  adjacent[source].set(target, shared)
+  adjacent[target].set(source, shared)
+}
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x))
+
+// Keep the six subjects in stable locations, even across reloads and window sizes.
+// Distribute articles in each region, then relax collisions with their tag satellites.
+function layout(visible, area, tagFilter) {
+  const {x, y, w, h} = area
+  const single = !!tagFilter || visible.length < posts.length
+  const portrait = w/h < 1.03
+  const scale = clamp(Math.sqrt(w*h / 660000), .58, 1.4)
+  const hubs = [], articles = [], tags = [], edges = []
+  const perTag = new Map()
+  const buckets = tagFilter ? [['tag',visible]] : Object.keys(groups).map(key =>
+    [key, visible.filter(post => post.group === key)]).filter(([,list]) => list.length)
+  const center = (x0,y0) => ({x:x+x0*w, y:y+y0*h})
+  const tau = 2 * Math.PI
+  const pad = Math.min(26, 20*scale)
+  const step = single ? Math.min(155, Math.sqrt(w*h/(visible.length+1))*.58) : 66*scale
+  for (const [key, members] of buckets) {
+    const meta = groups[key]
+    const origin = single ? center(.5,.49) : center(...(portrait ? meta.tall : meta.wide))
+    const r = (single ? 29 : 17 + Math.sqrt(members.length)*1.9) * clamp(scale,.78,1.18)
+    const hub = {
+      ...origin, kind:'hub', key, r, fixed:true, ids:members.map(p=>p.id), title:tagFilter || meta.title,
+      group:key, path:new Path2D(meta?.icon || 'M3 3h9l10 10-9 9L3 12Z M8 7.8h.3')
+    }
+    hubs.push(hub)
+    // Keep immediately related articles in neighboring sectors.
+    const mainTag = p => p.tags.reduce((best,t) => !best ||
+      allTags.get(t).length > allTags.get(best).length ? t : best, '')
+    const sorted = members.slice().sort((a,b) => mainTag(a).localeCompare(mainTag(b)) || a.id-b.id)
+    sorted.forEach((p, index) => {
+      const frac = (index+.35)/members.length
+      const ring = (index*0.61803399) % 1
+      const angle = key === 'mindset' && !single ? (portrait ? 3.4 : -.28) : frac*tau + .43
+      let radius = step * (.66 + .55*Math.sqrt(members.length)*Math.sqrt(ring+.08))
+      if (!single && key==='mindset') radius=step*1.26
+      if (single) radius = (members.length < 8 ? .30 : .13 + .29*Math.sqrt(ring)) * Math.min(w,h*1.42)
+      const node = {
+        x:origin.x + Math.cos(angle)*radius*(single ? Math.max(.75,w/Math.min(w,h*1.42)) : 1.12),
+        y:origin.y + Math.sin(angle)*radius*(single ? h/Math.min(w,h*1.42) : .88),
+        kind:'post', post:p, title:p.title, group:p.group,
+        r:(4.6 + Math.sqrt(adjacent[p.id].size)*.91) * clamp(scale,.8,1.22) * (single ? 1.15 : 1)
+      }
+      articles.push(node)
+      edges.push([hub,node])
+      for (const tag of p.tags) {
+        if (tag === tagFilter) continue
+        if (!perTag.has(tag)) perTag.set(tag, [])
+        perTag.get(tag).push(node)
+      }
+    })
+  }
+
+  // A short-range repulsion pass keeps thin links legible without a running physics loop.
+  function repel(nodes, iterations, spacing) {
+    for (const a of nodes) { a.ox = a.x; a.oy = a.y }
+    for (let i=0; i<iterations; i++) {
+      for (let j=0; j<nodes.length; j++) {
+        const a = nodes[j]
+        if (a.fixed) continue
+        a.x += (a.ox-a.x)*.05
+        a.y += (a.oy-a.y)*.05
+        for (let k=0; k<j; k++) {
+          const b = nodes[k]
+          const min = a.r + b.r + (b.kind === 'hub' ? Math.max(33,spacing*.86) : spacing)
+          const dx = a.x-b.x || .01
+          if (Math.abs(dx) >= min) continue
+          const dy = a.y-b.y || .01
+          if (Math.abs(dy) >= min) continue
+          const d = Math.hypot(dx,dy)
+          if (d >= min) continue
+          const push = (min/d-1) * (b.fixed ? .95 : .49)
+          a.x += dx*push
+          a.y += dy*push
+          if (!b.fixed) { b.x -= dx*push; b.y -= dy*push }
+        }
+        const rim = pad * (a.kind==='post' ? 1.6 : .7)
+        a.x = clamp(a.x,x+rim,x+w-rim)
+        a.y = clamp(a.y,y+rim,y+h-rim)
+      }
+    }
+  }
+  repel([...hubs,...articles], 48, Math.max(step*.65,18))
+  for (const n of articles) n.fixed = true
+  for (const [label, owners] of perTag) {
+    const n = owners.length
+    const counts = new Map()
+    for (const a of owners) counts.set(a.group, (counts.get(a.group)||0)+1)
+    const group = [...counts].sort((a,b)=>b[1]-a[1])[0][0]
+    const idx = tags.length
+    const angle = idx * 2.399963
+    const radius = n===1 ? (28 + 25*((idx*.37)%1))*scale*(single ? 1.48 : 1) : 19*scale
+    const tag = {
+      kind:'tag', title:label, group, ids:owners.map(a=>a.post.id),
+      r:(n===1 ? 2.35 : 3.2+Math.sqrt(n)*1.15) * clamp(scale,.79,1.22),
+      x:owners.reduce((sum,o)=>sum+o.x,0)/n + radius*Math.cos(angle),
+      y:owners.reduce((sum,o)=>sum+o.y,0)/n + radius*Math.sin(angle)
+    }
+    tags.push(tag)
+    for (const owner of owners) edges.push([owner,tag])
+  }
+  repel([...hubs, ...articles, ...tags], 14, Math.max(9,Math.min(20*scale,step*.36)))
+  tags.sort((a,b)=>b.ids.length-a.ids.length)
+  return {hubs, articles, tags, edges, nodes:[...hubs,...articles,...tags], scale}
+}
+
+// The caller owns the animation clock. All positions, including the dragged one,
+// are in graph coordinates, independent of the viewport's pan and zoom.
+function forceLayout(visible, area, tagFilter) {
+  const graph = layout(visible, area, tagFilter)
+  const { hubs, articles, scale } = graph
+  // Single-use tags are useful in a close-up but obscure the shared paths at scale.
+  const keep = n => n.kind !== 'tag' || n.ids.length > 1 || visible.length <= 12
+  const tags = graph.tags.filter(keep)
+  const edges = graph.edges.filter(([,b]) => keep(b))
+  const nodes = [...hubs, ...articles, ...tags]
+  const { x, y, w, h } = area
+  const cx = x + w/2, cy = y + h/2
+  const unit = Math.sqrt(w*h / Math.max(1, nodes.length))
+  const aspect = clamp(w/h, .34, 3)
+  // Leave breathing room when a filter narrows the graph to just a few posts.
+  const base = unit * Math.min(1, .55 + .04*Math.sqrt(nodes.length))
+  let spacing = 1, heat = 1
+
+  // Use the clustered layout as a deterministic seed, then release every hub.
+  for (const n of nodes) {
+    const u = (n.x-cx)/w, v = (n.y-cy)/h
+    n.x = cx + w*(.4*u - .63*v)
+    n.y = cy + h*(.63*u + .4*v)
+    n.fixed = false
+    n.vx = n.vy = 0
+    n.mass = n.kind === 'post' ? 1 : 1 + Math.sqrt(n.ids.length)*.7
+    n.r *= Math.min(1,unit/27)
+    // Reserve extra room for the topic icon and its caption.
+    n.pad = n.r + (n.kind === 'hub' ? Math.min(28,unit*.52) : Math.min(6,unit*.09))
+  }
+  // Tag springs have a shorter rest length than category spokes, so shared
+  // terms can pull their articles together even across subject boundaries.
+  const springs = edges.map(([a,b]) => {
+    const topic = a.kind === 'hub'
+    const degree = Math.sqrt((topic ? a : b).ids.length)
+    const length = topic ? .86 + degree*.18 : .47 + degree*.10
+    return { a, b, length, strength: topic ? .074 : .15 }
+  })
+
+  function reheat() { heat = Math.max(heat, .8) }
+  function setSpacing(value) {
+    if (!Number.isFinite(Number(value))) return
+    spacing = clamp(value,.65,1.6)
+    reheat()
+  }
+  function tick(pinnedNode = null) {
+    if (pinnedNode) heat = Math.max(heat,.45)
+    if (!heat || !nodes.length) return false
+    const step = base*Math.sqrt(spacing)
+    const range2 = (4.5*step)**2
+    const charge = .026*step*step
+    for (const n of nodes) {
+      // Gravity and soft borders prevent the outermost nodes lining up on a wall.
+      const mx = Math.min(w*.5, n.pad+w*.08), my = Math.min(h*.5, n.pad+h*.08)
+      n.vx += ((cx-n.x)*.012 + (clamp(n.x,x+mx,x+w-mx)-n.x)*.28)*heat
+      n.vy += ((cy-n.y)*.012 + (clamp(n.y,y+my,y+h-my)-n.y)*.28)*heat
+    }
+    for (const {a,b,length,strength} of springs) {
+      const dx = b.x-a.x, dy = b.y-a.y
+      const dist = Math.sqrt(dx*dx/aspect + dy*dy*aspect) || .01
+      const f = (1 - length*step/dist)*strength*heat
+      a.vx += dx*f/a.mass
+      a.vy += dy*f/a.mass
+      b.vx -= dx*f/b.mass
+      b.vy -= dy*f/b.mass
+    }
+    // Use the viewport's aspect for the force field. Keep actual circles round
+    // in the collision pass, including when the user rotates a narrow screen.
+    for (let i=0; i<nodes.length; i++) {
+      const a = nodes[i]
+      for (let j=0; j<i; j++) {
+        const b = nodes[j]
+        const dx = a.x-b.x, dy = a.y-b.y
+        const d2 = dx*dx/aspect + dy*dy*aspect
+        if (d2 >= range2) continue
+        const f = charge*heat*(1-d2/range2)/(d2+.04*step*step)
+        a.vx += dx*f
+        a.vy += dy*f
+        b.vx -= dx*f
+        b.vy -= dy*f
+      }
+    }
+    for (const n of nodes) {
+      if (n === pinnedNode) { n.vx = n.vy = 0; continue }
+      const speed = Math.sqrt(n.vx*n.vx+n.vy*n.vy)
+      const drag = Math.min(.69, .25*unit/(speed || 1))
+      n.vx *= drag
+      n.vy *= drag
+      n.x += n.vx
+      n.y += n.vy
+    }
+    // Resolve remaining overlaps directly, even after the springs cool down.
+    for (let i=0; i<nodes.length; i++) {
+      const a = nodes[i]
+      for (let j=0; j<i; j++) {
+        const b = nodes[j], min = a.pad + b.pad
+        const dx = a.x-b.x || .001, dy = a.y-b.y
+        if (Math.abs(dx) >= min || Math.abs(dy) >= min) continue
+        const d = Math.sqrt(dx*dx + dy*dy)
+        if (d >= min) continue
+        const shift = min/d-1
+        const share = a===pinnedNode ? 0 : b===pinnedNode ? 1 : b.mass/(a.mass+b.mass)
+        a.x += dx*shift*share
+        a.y += dy*shift*share
+        b.x -= dx*shift*(1-share)
+        b.y -= dy*shift*(1-share)
+      }
+    }
+    for (const n of nodes) {
+      if (n === pinnedNode) continue
+      n.x = clamp(n.x,x+n.pad,x+w-n.pad)
+      n.y = clamp(n.y,y+n.pad,y+h-n.pad)
+    }
+    heat *= .955
+    if (heat < .015) heat = 0
+    return heat > 0
+  }
+  for (let i=0; i<18; i++) tick()
+  return { nodes, hubs, articles, tags, edges, scale, tick, reheat, setSpacing }
+}
+
+// Work on a unit circle, then project onto the viewport's ellipse. The minor
+// radius bounds the separation between any two points throughout a rotation.
+function orbitLayout(visible, area, tagFilter) {
+  const {x,y,w,h} = area
+  const scale = clamp(Math.sqrt(w*h/660000), .58, 1.4)
+  const cx = x+w/2, cy = y+h/2
+  const rx = w/2-clamp(w*.045,16,56), ry = h/2-clamp(h*.055,14,38)
+  const minor = Math.min(rx,ry)
+  const rings = [.38,.65,.765,.88,1]
+  const tau = Math.PI*2
+  const hubs = [], articles = [], tags = [], edges = []
+  const positions = new Map()
+  const owners = new Map()
+  const place = (node,ring,angle) => {
+    positions.set(node,{u:ring*Math.cos(angle),v:ring*Math.sin(angle)})
+  }
+
+  // Alternate the smaller subjects with larger ones. Reserve part of the
+  // circle equally for their icons, then share the rest by article count.
+  const order = ['ai','mindset','patterns','backend','gaming','tools','other']
+  const buckets = tagFilter ? [['tag',visible]] : order.map(key=>
+    [key,visible.filter(p=>p.group===key)]).filter(([,members])=>members.length)
+  let start = -Math.PI
+  for (const [key,members] of buckets) {
+    if (!members.length) continue
+    const span = tau*(.46/buckets.length+.54*members.length/visible.length)
+    const meta = groups[key]
+    const hubSpace = minor*rings[0]*Math.sin(Math.min(span,Math.PI)/2)
+    const hub = {
+      kind:'hub', fixed:true, key, group:key, title:tagFilter || meta.title,
+      path:new Path2D(meta?.icon || 'M3 3h9l10 10-9 9L3 12Z M8 7.8h.3'),
+      ids:members.map(p=>p.id),
+      r:Math.min(hubSpace*.92,minor*.105,(16+Math.sqrt(members.length))*scale)
+    }
+    hubs.push(hub)
+    place(hub,rings[0],buckets.length===1 ? -Math.PI/2 : start+span/2)
+
+    // Stagger neighboring tracks, leaving a little space at sector boundaries.
+    const count = members.length
+    const tracks = count<6 ? [rings[2]] : count<12 ? [rings[1],rings[3]] : rings.slice(1,4)
+    const inset = buckets.length===1 ? 0 : Math.min(.07,span*.1)
+    members.forEach((post,i)=>{
+      const track = i%tracks.length
+      const slots = Math.ceil((count-track)/tracks.length)
+      const offset = (track-(tracks.length-1)/2)*.21
+      const pitch = (span-2*inset)/slots
+      const angle = start+inset+pitch*(Math.floor(i/tracks.length)+.5+offset)
+      // If a topic grows, cap each star by half the local chord length.
+      const room = minor*tracks[track]*Math.sin(Math.min(pitch,Math.PI)/2)
+      const node = {
+        kind:'post', post, group:post.group, title:post.title,
+        r:Math.min(room*.84,minor*.041,(4.5+Math.sqrt(adjacent[post.id].size)*.75)*scale)
+      }
+      articles.push(node)
+      edges.push([hub,node])
+      place(node,tracks[track],angle)
+      for (const label of post.tags) {
+        if (label===tagFilter) continue
+        if (!owners.has(label)) owners.set(label,[])
+        owners.get(label).push(node)
+      }
+    })
+    start += span
+  }
+
+  // Only the most frequent shared tags get a star. Snap each to a free
+  // outer slot near its owners' average direction to limit crossing lines.
+  const limit = clamp(Math.floor(minor/16),4,14)
+  const shared = [...owners].filter(([,nodes])=>nodes.length>1)
+    .sort((a,b)=>b[1].length-a[1].length).slice(0,limit)
+  const divisions = limit*3
+  const slots = new Set(Array.from({length:divisions},(_,i)=>i))
+  for (const [title,nodes] of shared) {
+    const counts = new Map()
+    let u=0, v=0
+    for (const n of nodes) {
+      counts.set(n.group,(counts.get(n.group)||0)+1)
+      u += positions.get(n).u
+      v += positions.get(n).v
+    }
+    const group = [...counts].sort((a,b)=>b[1]-a[1])[0][0]
+    const tag = {
+      kind:'tag', group, title, ids:nodes.map(n=>n.post.id),
+      r:Math.min(minor*.045,(4.6+Math.sqrt(nodes.length)*.9)*scale)
+    }
+    let slot, best=-Infinity
+    for (const i of slots) {
+      const angle = tau*i/divisions
+      const score = u*Math.cos(angle)+v*Math.sin(angle)
+      if (score>best) { slot=i; best=score }
+    }
+    // Three slots per tag guarantee room even when every tag has the same owners.
+    for (let d=-1; d<=1; d++) slots.delete((slot+d+divisions)%divisions)
+    tags.push(tag)
+    place(tag,rings[4],tau*slot/divisions)
+    for (const n of nodes) edges.push([n,tag])
+  }
+
+  // Always rotate the initial coordinates so repeated turns cannot drift.
+  function rotate(angle) {
+    const cos = Math.cos(angle), sin = Math.sin(angle)
+    for (const [node,{u,v}] of positions) {
+      node.x = cx+rx*(u*cos-v*sin)
+      node.y = cy+ry*(u*sin+v*cos)
+    }
+  }
+  rotate(0)
+  return {hubs,articles,tags,edges,nodes:[...hubs,...articles,...tags],
+    scale,orbit:{cx,cy,rx,ry,rings},rotate}
+}
+
+// Give each branch its own page so long post titles remain readable at 100%.
+// Wide viewports use both sides of the spine. Phones use a single column.
+function treeLayout(visible, area, tagFilter, state, selected) {
+  const {x,y,w,h} = area
+  const twoSides=w>=770 || (h<390 && w>=570)
+  const tiny=twoSides?w<910:w<490
+  const cx=twoSides?x+w/2:x+(tiny?15:36), cy=y+h/2
+  const groupsWithPosts=Object.keys(groups).map(key=>({
+    key, members:visible.filter(p=>p.group===key)
+  })).filter(b=>b.members.length)
+  const hubs=[], articles=[], edges=[]
+  const root={kind:'root',title:tagFilter||'全部文章',ids:visible.map(p=>p.id),group:'tag',x:cx,y:cy,r:tiny?13:23}
+  const halves=twoSides?[groupsWithPosts.filter((_,i)=>i%2===0),groupsWithPosts.filter((_,i)=>i%2===1)]:[groupsWithPosts]
+  for (const [side,branches] of halves.entries()) {
+    if (!branches.length) continue
+    const direction=twoSides&&!side?-1:1
+    const length=twoSides?w/2:area.x+w-cx
+    const span=tiny?clamp(length*.245,74,92):clamp(length*.27,115,211)
+    const hubWidth=tiny?93:119
+    const articleX=cx+direction*(span+hubWidth/2+clamp(length*(tiny?.078:.11),23,82))
+    const labelWidth=Math.max(56,(direction===1?x+w-articleX:articleX-x)-19)
+    const row=tiny?29:clamp(h/21,25,36)
+    const gap=h<220?3:tiny?6:10
+    const minimum=tiny?32:38
+    const budget=Math.max(0,h-(minimum+gap)*branches.length)
+    const pool=branches.filter(b=>!state.folded.has(b.key)).sort((a,b)=>a.members.length-b.members.length)
+    let available=budget
+    // Short branches yield unused rows to busier categories.
+    for (const [index,b] of pool.entries()) {
+      const space=minimum+available/(pool.length-index)
+      b.count=Math.min(b.members.length,Math.max(1,Math.floor(space/row)))
+      b.size=Math.max(minimum,b.count*row,b.members.length>b.count?57:0)
+      available-=b.size-minimum
+    }
+    const total=branches.reduce((a,b)=>a+(b.size||minimum)+gap,0)
+    // Fit the minimum heights of the pagers on short, landscape screens.
+    const density=Math.min(1,h/total)
+    let top=cy-(total-gap)*density/2
+    for (const branch of branches) {
+      const {key,members,count=0,size=minimum}=branch
+      const pages=count?Math.ceil(members.length/count):1
+      const index=members.findIndex(p=>p.id===selected)
+      const page=index>=0&&count?Math.floor(index/count):clamp(state.pages.get(key)||0,0,pages-1)
+      const hub={
+        kind:'hub',key,group:key,title:groups[key].title,ids:members.map(p=>p.id),
+        x:cx+direction*span,y:top+(size/2-(pages>1?11:0))*density,
+        r:14*density,width:hubWidth,direction,density,
+        collapsed:!count,page,pages
+      }
+      hubs.push(hub)
+      edges.push([root,hub])
+      members.slice(page*count,(page+1)*count).forEach((p,i,rows)=>{
+        const node={kind:'post',post:p,group:key,title:p.title,r:4.8,
+          x:articleX,y:top+(size/2+(i-(rows.length-1)/2)*row)*density,direction,labelWidth,density}
+        articles.push(node)
+        edges.push([hub,node])
+      })
+      top+=(size+gap)*density
+    }
+  }
+  return {root,hubs,articles,tags:[],edges,nodes:[root,...hubs,...articles],tiny,scale:1}
+}
+
+function drawTree() {
+  const {root,hubs,articles,edges,tiny}=scene
+  const scale=clamp(zoom,.55,1.8)
+  const active=hover||articles.find(n=>n.post.id===selected)
+  for (const [a,b] of edges) {
+    const match=active && (a===active || b===active || b.group===active.group && (active.kind==='hub'||b.kind==='hub'))
+    ctx.globalAlpha=match?.95:active?.22:.59
+    ctx.lineWidth=(b.kind==='hub'?2.4:1.4)*scale
+    ctx.strokeStyle=b.color
+    ctx.beginPath()
+    const from=a.kind==='hub'?a.sx+a.direction*a.width*scale/2:a.sx
+    const to=b.kind==='hub'?b.sx-b.direction*b.width*scale/2:b.sx
+    const mid=(from+to)/2
+    ctx.moveTo(from,a.sy)
+    ctx.bezierCurveTo(mid,a.sy,mid,b.sy,to,b.sy)
+    ctx.stroke()
+  }
+  ctx.globalAlpha=1
+  drawCenter(root.sx,root.sy,root.r*scale,root.ids.length,tiny)
+  // Draw labels beside their branches. Include the entire title in the click target.
+  for (const n of articles) {
+    const {sx:x,sy:y,direction:d,color:c}=n
+    const focused=n===active||n.post.id===selected
+    ctx.globalAlpha=active && !n.lit && !focused?.52:1
+    arc(x,y,(focused?7:4.7)*scale,c,palette.nodeEdge,1.3)
+    const size=(tiny?12:13.5)*scale*Math.max(.85,n.density)
+    ctx.font=textFont(size,focused)
+    const label=shortTitle(n.title,n.labelWidth*zoom)
+    const half=ctx.measureText(label).width/2
+    const center=x+d*(half+10*scale)
+    caption(label,center,y,focused?c:palette.ink,size,focused)
+    hits.push({n,left:center-half-6,right:center+half+6,top:y-size*.9,bottom:y+size*.9})
+  }
+  ctx.globalAlpha=1
+  for (const n of hubs) {
+    const {sx:x,sy:y,color:c}=n
+    const unit=scale*n.density
+    const half=n.width*scale/2, height=(tiny?28:32)*unit
+    const top=y-height/2, cy=y
+    const strong=hover===n||n.ids.includes(selected)
+    ctx.beginPath()
+    ctx.roundRect(x-half,top,half*2,height,11*scale)
+    ctx.fillStyle=palette.hub
+    ctx.fill()
+    ctx.fillStyle=c+(strong?'36':'18')
+    ctx.fill()
+    ctx.lineWidth=strong?2:1.2
+    ctx.strokeStyle=c+(strong?'ff':'a6')
+    ctx.stroke()
+    ctx.textAlign='center'
+    ctx.textBaseline='middle'
+    ctx.fillStyle=palette.ink
+    ctx.font=textFont((tiny?11.5:13.5)*scale*Math.max(.85,n.density),true)
+    ctx.fillText(n.title,x-3*scale,cy)
+    ctx.fillStyle=c
+    ctx.font=textFont((tiny?12:14)*scale,true)
+    ctx.fillText(n.collapsed?'+':'−',x-half+12*scale,cy)
+    ctx.font=textFont((tiny?10:12)*scale,true)
+    ctx.fillText(n.ids.length,x+half-14*scale,cy)
+    hits.push({n,left:x-half,right:x+half,top,bottom:top+height})
+    if (n.pages>1) {
+      const py=top+height+12*unit
+      caption((n.page+1)+' / '+n.pages,x,py,palette.muted,11*unit)
+      for (const step of [-1,1]) {
+        const px=x+step*(tiny?31:36)*scale
+        const arrow={kind:'page',key:n.key,title:step<0?'上一页':'下一页',page:(n.page+step+n.pages)%n.pages,ids:n.ids}
+        arc(px,py,10*unit,palette.hub,c+'66')
+        ctx.fillStyle=c
+        ctx.font=textFont(17*unit,true)
+        ctx.fillText(step<0?'‹':'›',px,py-scale)
+        hits.push({n:arrow,left:px-13*scale,right:px+13*scale,top:py-11*unit,bottom:py+12*unit})
+      }
+    }
+  }
+}
+
+const $ = s => document.querySelector(s)
+const canvas = $('#map')
+const ctx = canvas.getContext('2d')
+const tip = $('#tip')
+const compact = matchMedia('(max-width:900px), (max-height:580px)')
+let width, height, area, bounds, scene, returnView
+let zoom = 1, dx = 0, dy = 0, hover = null, frame = 0
+let hits = []
+function measure() {
+  width = canvas.clientWidth
+  height = canvas.clientHeight
+  const pixel = Math.min(2, window.devicePixelRatio || 1)
+  canvas.width = Math.round(width * pixel)
+  canvas.height = Math.round(height * pixel)
+  ctx.setTransform(pixel,0,0,pixel,0,0)
+  // The canvas fills the viewport, but only the part inside the glass panel is visible.
+  const panel = getComputedStyle(canvas.parentElement,'::before')
+  bounds = {
+    left:parseFloat(panel.left)+8, right:width-parseFloat(panel.right)-8,
+    top:parseFloat(panel.top)+8, bottom:height-parseFloat(panel.bottom)-8
+  }
+  const top = $('#layouts').getBoundingClientRect().bottom-canvas.parentElement.getBoundingClientRect().top+9
+  area = {x:bounds.left, y:top, w:Math.max(140,bounds.right-bounds.left),
+    h:Math.max(125,bounds.bottom-top-50)}
+}
+function redraw() {
+  if (!frame) frame = requestAnimationFrame(paint)
+}
+function fit() {
+  zoom = 1; dx = dy = 0
+  returnView = null
+  hover = null
+  tip.hidden = true
+  if (selected !== null) revealPost()
+  redraw()
+}
+function resetLayout(animate=false) {
+  if (listMode) return
+  measure()
+  buildScene(animate===true)
+}
+function openArea() {
+  const side = selected!==null && width>620
+  const sheet = selected!==null && width<=620
+  return {
+    x:area.x, y:area.y,
+    w:side ? $('#inspector').offsetLeft-area.x : area.w,
+    h:sheet ? $('#inspector').offsetTop-area.y : area.h
+  }
+}
+function revealPost() {
+  const n = scene.articles.find(n=>n.post.id === selected)
+  if (!n) return
+  if (!returnView) returnView={x:dx,y:dy}
+  // Pan toward the related articles without changing the reader's zoom or node positions.
+  const box = openArea()
+  const neighbors = scene.articles.filter(a=>adjacent[selected].has(a.post.id))
+  function offset(axis, size) {
+    const mean = neighbors.reduce((sum,a)=>sum+a[axis],n[axis])/(neighbors.length+1)
+    const center = box[axis]+size/2
+    return center-n[axis]*zoom + clamp((n[axis]-mean)*zoom,-size*.22,size*.22)
+  }
+  dx = offset('x',box.w)
+  dy = offset('y',box.h)
+  redraw()
+}
+function restoreView() {
+  if (returnView) {dx=returnView.x; dy=returnView.y; returnView=null}
+  redraw()
+}
+function scaleBy(factor, x, y) {
+  const box = openArea()
+  x ??= box.x+box.w/2
+  y ??= box.y+box.h/2
+  returnView=null
+  const next = clamp(zoom*factor,.4,4)
+  dx = x-(x-dx)*next/zoom
+  dy = y-(y-dy)*next/zoom
+  zoom = next
+  clearHover()
+  redraw()
+}
+function arc(x,y,r,fill,stroke,line=1) {
+  ctx.beginPath()
+  ctx.arc(x,y,r,0,Math.PI*2)
+  if (fill) { ctx.fillStyle=fill; ctx.fill() }
+  if (stroke) { ctx.lineWidth=line; ctx.strokeStyle=stroke; ctx.stroke() }
+}
+function glow(x,y,r,c,alpha) {
+  const g = ctx.createRadialGradient(x,y,0,x,y,r)
+  g.addColorStop(0,c+alpha)
+  g.addColorStop(1,c+'00')
+  ctx.fillStyle = g
+  ctx.fillRect(x-r,y-r,2*r,2*r)
+}
+const textFont = (size,bold) => (bold?"650 ":"500 ")+size+"px "+palette.bodyFont
+function caption(text,x,y,color,size,bold=false) {
+  ctx.font = textFont(size,bold)
+  ctx.textAlign='center'; ctx.textBaseline='middle'
+  ctx.strokeStyle=palette.halo; ctx.lineJoin='round'; ctx.lineWidth=4
+  ctx.strokeText(text,x,y)
+  ctx.fillStyle=color
+  ctx.fillText(text,x,y)
+}
+function renderHub(n) {
+  const {sx:x,sy:y,sr:r,color:c} = n
+  glow(x,y,r*2.45,c,palette.glow)
+  arc(x,y,r+5,c+'18',c+'65')
+  const bg = ctx.createLinearGradient(x-r,y-r,x+r,y+r)
+  bg.addColorStop(0,c+'ee')
+  bg.addColorStop(1,c+palette.hubFade)
+  arc(x,y,r,palette.hub)
+  arc(x,y,r,bg,c,1.8)
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.scale(r/23,r/23)
+  ctx.translate(-12,-12)
+  ctx.strokeStyle='white'; ctx.lineWidth=1.8; ctx.lineCap='round'; ctx.lineJoin='round'
+  ctx.stroke(n.path)
+  ctx.restore()
+  const size = clamp(r*.7, width<620?13:15, 21)
+  const title = n.title.length > 20 ? n.title.slice(0,18)+'…' : n.title
+  ctx.font=textFont(size,true)
+  const half=ctx.measureText(title).width/2
+  // Keep a caption on the same side while it rotates unless another hub blocks it.
+  const up=scene.orbit && y<scene.root.sy-4 ? -1 : 1
+  const choices=[[0,up],[0,-up],[-1,0],[1,0],[-.6,up],[.6,up],[-.6,-up],[.6,-up]]
+  if (n.captionSide) choices.unshift(n.captionSide)
+  for (const side of choices) {
+    const lx=x+side[0]*(r+half+8), ly=y+side[1]*(r+size*.5+9)
+    const box={left:lx-half-3,right:lx+half+3,top:ly-size*.65,bottom:ly+size*.65,n}
+    if (box.left<bounds.left || box.right>bounds.right || box.top<area.y-4 || box.bottom>area.y+area.h+5) continue
+    if (hits.some(b=>b.left<box.right && b.right>box.left && b.top<box.bottom && b.bottom>box.top)) continue
+    const blocks=m=>m!==n && Math.hypot(m.sx-clamp(m.sx,box.left,box.right),
+      m.sy-clamp(m.sy,box.top,box.bottom))<m.sr+5
+    if (scene.hubs.some(blocks) || (scene.root && blocks(scene.root))) continue
+    n.captionSide=side
+    caption(title,lx,ly,palette.ink,size,true)
+    hits.push(box)
+    break
+  }
+}
+function renderDot(n, active) {
+  const {sx:x,sy:y,sr:r,color:c} = n
+  const article = n.kind === 'post'
+  if (active) {
+    glow(x,y,r*3.8,c,'90')
+    arc(x,y,r+5,c+'39',palette.ink,1.7)
+  }
+  if (article) {
+    glow(x,y,r*2.4,c,'44')
+    arc(x,y,r,c,palette.nodeEdge,1.15)
+    arc(x-r*.18,y-r*.26,r*.61,palette.nodeShine)
+  } else if (n.ids.length>1) {
+    arc(x,y,r,palette.hub,c,1.55)
+    arc(x,y,r*.57,c)
+  } else arc(x,y,r,c+'c9')
+}
+// Prefer the full topic or an informative first phrase over arbitrary truncation.
+function shortTitle(title, limit) {
+  const first = title.split(/：|——|[（(]/)[0].trim()
+  const text = first.length >= 6 ? first : title
+  if (ctx.measureText(text).width <= limit) return text
+  let brief = ''
+  for (const char of text) {
+    if (ctx.measureText(brief+char+'…').width > limit) break
+    brief += char
+  }
+  return brief.trimEnd()+'…'
+}
+function renderNames() {
+  const size = clamp(14*Math.sqrt(zoom), width<620?11:12,18)
+  const detail = visible.length<posts.length || zoom>=1.55
+  const labels = $('#labels').checked
+  const leadTags = new Set(scene.hubs.filter(h=>h.ids.length<=2).map(h=>posts[h.ids[0]].tags[0]))
+  const names = labels ? scene.tags.filter(n => n.ids.length>=2 ||
+    (selected!==null && n.ids.includes(selected)) || detail || leadTags.has(n.title)) : []
+  if (!detail) names.sort((a,b)=>Number(leadTags.has(b.title))-Number(leadTags.has(a.title)))
+  if (detail) names.unshift(...scene.articles)
+  if (selected!==null) {
+    const article=scene.articles.find(n=>n.post.id===selected)
+    if (article && !detail) names.unshift(article)
+    names.sort((a,b)=>Number(b.post?.id===selected)-Number(a.post?.id===selected) || Number(b.lit)-Number(a.lit))
+  }
+  const occupied = [...hits]
+  for (const elem of [$('#topics'),$('#inspector'),$('#activeTag'),$('#random'),$('#metrics'),$('#controls'),$('#layouts'),$('#layoutActions')]) {
+    if (!elem.offsetWidth) continue
+    const rect = elem.getBoundingClientRect()
+    const y0 = canvas.getBoundingClientRect().top
+    occupied.push({left:rect.left-6,right:rect.right+6,top:rect.top-y0-4,bottom:rect.bottom-y0+4})
+  }
+  for (const n of scene.nodes) {
+    if (n.kind==='tag' && n.ids.length===1) continue
+    if (selected!==null && !n.lit && n.kind!=='hub') continue
+    const r = n.sr + (n.kind==='hub'?6:1)
+    occupied.push({left:n.sx-r,right:n.sx+r,top:n.sy-r,bottom:n.sy+r})
+  }
+  const overlap = a => occupied.some(b=>a.left<b.right+3 && a.right>b.left-3 && a.top<b.bottom+2 && a.bottom>b.top-2)
+  let printed = 0
+  const maxNames = clamp(Math.floor(area.w*area.h/(detail?14300:20500)*zoom**1.5),detail?10:7,95)
+  for (const n of names) {
+    if (printed >= maxNames) break
+    if (n.title==='设计模式' && visible.some(p=>p.group==='patterns')) continue
+    const post=n.kind==='post'
+    const s = n.ids?.length>=4 ? size+1 : size
+    ctx.font=textFont(s,post)
+    const label = post ? shortTitle(n.title,clamp(area.w*.21,91,186)) : n.title
+    const half = ctx.measureText(label).width/2
+    const h = s*.64
+    const options = [[1,0],[-1,0],[0,-1],[0,1],[1,-1],[-1,1],[1,1],[-1,-1],
+      [.5,-1],[-.5,-1],[.5,1],[-.5,1]]
+    for (const [dirX,dirY] of options) {
+      const x = n.sx + dirX*(half+n.sr+6), y = n.sy + dirY*(h+n.sr+4)
+      const box = {left:x-half,right:x+half,top:y-h,bottom:y+h,n}
+      if (box.left<bounds.left || box.right>bounds.right ||
+          box.top<bounds.top || box.bottom>bounds.bottom || overlap(box)) continue
+      ctx.globalAlpha=n.lit ? 1 : .24
+      caption(label,x,y,post?palette.ink:n.ids.length>2?palette.label:palette.labelSoft,s,post)
+      occupied.push(box)
+      hits.push(box)
+      printed++
+      break
+    }
+  }
+  ctx.globalAlpha=1
+}
+function paint(now) {
+  frame = 0
+  if (!scene || listMode) return
+  const progress=advance(now)
+  const percent=Math.round(zoom*100)+'%'
+  if ($('#percent').textContent!==percent) $('#percent').textContent=percent
+  $('#zoomIn').disabled=zoom>=4
+  $('#zoomOut').disabled=zoom<=.4
+  ctx.clearRect(0,0,width,height)
+  hits = []
+  const {hubs,articles,tags,edges,nodes} = scene
+  const active = hover || articles.find(n=>n.post.id===selected)
+  const focus = !active ? null : new Set(active.kind==='post' ?
+    [active.post.id,...adjacent[active.post.id].keys()] : active.ids)
+  for (const n of nodes) {
+    n.color = palette[n.group]
+    n.sx = n.x*zoom+dx
+    n.sy = n.y*zoom+dy
+    if (progress<1 && n.startX!==undefined) {
+      n.sx=n.startX+(n.sx-n.startX)*progress
+      n.sy=n.startY+(n.sy-n.startY)*progress
+    }
+    n.sr = n.r * clamp(zoom**.53,.63,1.72)
+    n.lit = !focus || n===active || (n.kind==='post'?focus.has(n.post.id)
+      : active.kind==='post'? n.ids.includes(active.post.id) : n.ids.some(i=>focus.has(i)))
+  }
+  if (view==='tree') return drawTree()
+  if (scene.orbit) drawOrbits()
+  for (const n of hubs) glow(n.sx,n.sy,Math.min(410,n.sr*10),n.color,palette.aura)
+  for (const [a,b] of edges) {
+    const strong = focus && a.lit && b.lit
+    const twig = b.kind==='tag' && b.ids.length===1
+    ctx.globalAlpha=strong ? .84 : focus ? .07 : twig ? palette.twigAlpha : a.kind==='hub' ? palette.edgeAlpha*.85 : palette.edgeAlpha
+    if (scene.orbit && !strong) ctx.globalAlpha*=a.kind==='hub'?.84:.38
+    ctx.lineWidth=strong ? 1.7 : twig ? .85 : 1
+    let stroke=a.color
+    if (a.color!==b.color) {
+      stroke=ctx.createLinearGradient(a.sx,a.sy,b.sx,b.sy)
+      stroke.addColorStop(0,a.color)
+      stroke.addColorStop(1,b.color)
+    }
+    ctx.strokeStyle=stroke
+    ctx.beginPath()
+    ctx.moveTo(a.sx,a.sy)
+    const bend = a.kind==='hub' ? .042 : .075
+    ctx.quadraticCurveTo((a.sx+b.sx)/2 + (a.sy-b.sy)*bend,(a.sy+b.sy)/2 + (b.sx-a.sx)*bend,b.sx,b.sy)
+    ctx.stroke()
+  }
+  for (const arr of [tags,articles,hubs]) for (const n of arr) {
+    ctx.globalAlpha=n.lit ? 1 : palette.inactive
+    if (n.kind==='hub') renderHub(n)
+    else renderDot(n,n===active || n.post?.id===selected)
+  }
+  ctx.globalAlpha=1
+  if (scene.orbit) {
+    const {sx,sy,sr,ids}=scene.root
+    drawCenter(sx,sy,sr,ids.length)
+  }
+  renderNames()
+}
+function hit(x,y) {
+  for (const b of hits) if (x>b.left && x<b.right && y>b.top && y<b.bottom) return b.n
+  let best=null, dist=9
+  for (const n of scene.nodes) {
+    const d=Math.hypot(n.sx-x,n.sy-y)-n.sr
+    if (d < dist) {best=n; dist=d}
+  }
+  return best
+}
+function point(e) {
+  const rect=canvas.getBoundingClientRect()
+  return {x:e.clientX-rect.left,y:e.clientY-rect.top}
+}
+function clearHover() {
+  if (hover) { hover=null; redraw() }
+  tip.hidden=true
+  canvas.style.cursor='grab'
+}
+function hint(n,x,y) {
+  if (!n) return clearHover()
+  if (hover!==n) {
+    hover=n
+    redraw()
+    canvas.style.cursor='pointer'
+    const desc=n.kind==='root'?(scene.orbit?'点击切换自动旋转':'点击展开或收起所有分类')
+      : n.kind==='page'?groups[n.key].title+' · 第 '+(n.page+1)+' 页'
+      : view==='tree' && n.kind==='hub'?(n.collapsed?'点击展开':'点击折叠')+' · '+n.ids.length+' 篇文章'
+      : n.kind==='post'?groups[n.post.group].title+' · '+n.post.date+' · '+adjacent[n.post.id].size+' 篇关联文章'
+      : (n.kind==='tag'?'标签':'主题')+' · '+n.ids.length+' 篇文章'
+    tip.textContent=n.title
+    tip.append(el('small',desc))
+    tip.hidden=false
+  }
+  tip.style.left=clamp(x+17,10,width-tip.offsetWidth-10)+'px'
+  tip.style.top=(y+tip.offsetHeight+23>height?y-tip.offsetHeight-16:y+16)+'px'
+}
+let drag=null, pinch=0
+const points = new Map()
+function distance() {
+  const [a,b]=points.values()
+  return Math.hypot(a.x-b.x,a.y-b.y)
+}
+canvas.addEventListener('pointerdown',e=>{
+  if (e.button!==0) return
+  clearHover()
+  transition=null
+  const p=point(e)
+  canvas.setPointerCapture(e.pointerId)
+  points.set(e.pointerId,p)
+  if (points.size>1) { pinch=distance(); drag=null; return }
+  drag={start:p, x:dx, y:dy, node:hit(p.x,p.y), moved:false}
+  if (scene.orbit) drag.startAngle=angle-polarAngle(p)
+  canvas.style.cursor='grabbing'
+})
+canvas.addEventListener('pointermove',e=>{
+  const p=point(e)
+  if (!points.has(e.pointerId)) {
+    if (e.pointerType!=='touch') hint(hit(p.x,p.y),p.x,p.y)
+    return
+  }
+  points.set(e.pointerId,p)
+  if (points.size===2 && pinch) {
+    const [a,b]=points.values()
+    const d=distance()
+    scaleBy(d/pinch,(a.x+b.x)/2,(a.y+b.y)/2)
+    pinch=d
+  } else if (drag) {
+    const mx=p.x-drag.start.x, my=p.y-drag.start.y
+    if (!drag.moved && Math.hypot(mx,my)<5) return
+    drag.moved=true
+    if (drag.node && scene.orbit) {
+      angle=drag.startAngle+polarAngle(p)
+      scene.rotate(angle)
+    } else if (drag.node && view!=='tree') {
+      drag.node.x=(p.x-dx)/zoom; drag.node.y=(p.y-dy)/zoom
+      scene.reheat?.()
+    } else { returnView=null; dx=drag.x+mx; dy=drag.y+my }
+    redraw()
+  }
+})
+function endPointer(e) {
+  points.delete(e.pointerId)
+  const tap=drag && !drag.moved && e.type==='pointerup'
+  const node=drag?.node
+  drag=null
+  clearHover()
+  redraw()
+  if (!tap) return
+  if (!node) { if (selected!==null) closePost(); else if (tagFilter || category) filterBy(); return }
+  if (view==='tree' && node.kind!=='post') toggleTree(node)
+  else if (node.kind==='root') toggleSpin()
+  else if (node.kind==='post') openPost(node.post.id)
+  else if (node.kind==='tag') filterBy(null,node.title)
+  else filterBy(category || tagFilter ? null : node.key)
+}
+canvas.addEventListener('pointerup',endPointer)
+canvas.addEventListener('pointercancel',endPointer)
+canvas.addEventListener('pointerleave',clearHover)
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault()
+  const {x,y}=point(e)
+  scaleBy(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:1),-180,180)*.0017),x,y)
+},{passive:false})
+canvas.addEventListener('keydown',e=>{
+  const arrows = {ArrowUp:[0,45],ArrowDown:[0,-45],ArrowLeft:[45,0],ArrowRight:[-45,0]}
+  if (arrows[e.key]) {
+    e.preventDefault()
+    returnView=null
+    dx+=arrows[e.key][0]; dy+=arrows[e.key][1]
+    redraw()
+  }
+})
+
+const themeKey='mamimi:graph-theme'
+const systemDark=matchMedia('(prefers-color-scheme: dark)')
+const themePicker=$('#themePicker')
+const themeItems=$('#themeItems')
+const themeButton=$('#themeButton')
+const readPreference=key=>{ try { return localStorage.getItem(key) } catch { return null } }
+const isPreset=id=>id==='auto' || Object.hasOwn(presets,id)
+const fallbackPreset=isPreset(defaultPreset)?defaultPreset:'auto'
+let choice=readPreference(themeKey)
+let palette
+
+function blogPreset() {
+  const preference=readPreference('user-color-scheme')
+  const dark=preference==='dark' || (preference!=='light' && systemDark.matches)
+  const id=dark?blogPresets.dark:blogPresets.light
+  return Object.hasOwn(presets,id)?id:(dark?'dusk':'day')
+}
+function setTheme(id) {
+  choice=isPreset(id)?id:fallbackPreset
+  const current=choice==='auto'?blogPreset():choice
+  const {tokens,scheme,name}=presets[current]
+  const root=document.documentElement
+  root.dataset.theme=current
+  root.style.colorScheme=scheme
+  // Presets inherit daylight so new themes can override individual values.
+  palette={...daylight,...tokens}
+  for (const key of Object.keys(daylight)) root.style.setProperty('--'+key,palette[key])
+  themeButton.title='切换主题 · '+(choice==='auto'?'跟随主站 · ':'')+name
+  for (const b of themeItems.children) b.setAttribute('aria-pressed',b.dataset.id===choice)
+  if (scene) redraw()
+}
+function toggleThemes(open, restore=false) {
+  themeItems.hidden=!open
+  themeButton.setAttribute('aria-expanded',open)
+  if (restore) themeButton.focus({preventScroll:true})
+}
+function initThemes() {
+  const items=[['auto',{name:'跟随主站'}],...Object.entries(presets)]
+  for (const [id,spec] of items) {
+    const b=button(spec.name,()=>{
+      try { localStorage.setItem(themeKey,id) } catch { /* Local files may disallow storage. */ }
+      setTheme(id)
+      toggleThemes(false,true)
+    })
+    b.dataset.id=id
+    const swatch=el('i')
+    if (spec.tokens) {
+      const t={...daylight,...spec.tokens}
+      swatch.style.background='linear-gradient(135deg,'+t.bg+' 50%,'+t.accent+' 50%)'
+    }
+    b.prepend(swatch)
+    b.append(icon('check'))
+    themeItems.append(b)
+  }
+  setTheme(choice)
+  themeButton.onclick=()=>toggleThemes(themeItems.hidden)
+  document.addEventListener('pointerdown',e=>{
+    if (!themePicker.contains(e.target)) toggleThemes(false)
+  })
+  themePicker.addEventListener('focusout',e=>{
+    if (!themePicker.contains(e.relatedTarget)) toggleThemes(false)
+  })
+  document.addEventListener('keydown',e=>{
+    if (e.key==='Escape' && !themeItems.hidden) {
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      toggleThemes(false,true)
+    }
+  },true)
+  systemDark.addEventListener('change',()=>{ if (choice==='auto') setTheme(choice) })
+  window.addEventListener('storage',e=>{
+    if (e.key===themeKey || e.key===null) setTheme(e.newValue)
+    if (choice==='auto' && e.key==='user-color-scheme') setTheme(choice)
+  })
+  window.addEventListener('pageshow',e=>{ if (e.persisted) setTheme(readPreference(themeKey)) })
+}
+
+// A layout changes node geometry, never the index or the reader's theme.
+const defaultLayout='force'
+const layouts={
+  cluster:{name:'聚类图',icon:'cluster',build:layout,tip:'按分类分组，拖动节点微调位置'},
+  force:{name:'力导向图',icon:'forces',build:forceLayout,tip:'拖动节点牵引邻居，调整节点间距'},
+  tree:{name:'树状图',icon:'branches',build:treeLayout,tip:'展开分类，逐页浏览文章标题'},
+  orbit:{name:'星图',icon:'orbits',build:orbitLayout,tip:'拖动星点旋转轨道，点击中心自动旋转'}
+}
+const layoutKey='mamimi:graph-layout'
+const savedLayout=readPreference(layoutKey)
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const treeState={folded:new Set(), pages:new Map()}
+let view=Object.hasOwn(layouts,savedLayout)?savedLayout:defaultLayout
+let spinning=false, angle=0, lastTime=0, transition=null
+function initLayouts() {
+  for (const [id,entry] of Object.entries(layouts)) {
+    const b=button(entry.name,()=>{
+      if (view===id) return
+      view=id
+      spinning=false
+      try { localStorage.setItem(layoutKey,id) } catch { /* Offline storage may be blocked. */ }
+      resetLayout(true)
+    })
+    b.prepend(icon(entry.icon))
+    b.dataset.view=id
+    b.title=entry.tip
+    $('#layouts').append(b)
+  }
+  $('#spacing').oninput=e=>{
+    scene.setSpacing(Number(e.target.value)/100)
+    redraw()
+  }
+  $('#layoutAction').onclick=()=>{
+    if (view==='orbit') toggleSpin()
+    else if (view==='tree') toggleTree()
+  }
+}
+function updateTools() {
+  document.body.dataset.layout=view
+  for (const b of $('#layouts').children) b.setAttribute('aria-pressed',b.dataset.view===view)
+  $('#spacingControl').hidden=view!=='force'
+  const action=$('#layoutAction')
+  action.hidden=view!=='tree' && view!=='orbit'
+  action.removeAttribute('aria-pressed')
+  if (view==='tree') {
+    const expanded=scene.hubs.every(n=>!n.collapsed)
+    action.replaceChildren(icon(expanded?'minus':'plus'),expanded?'全部收起':'全部展开')
+  } else if (view==='orbit') {
+    action.setAttribute('aria-pressed',spinning)
+    action.replaceChildren(icon(spinning?'pause':'spin'),spinning?'暂停旋转':'自动旋转')
+  }
+}
+function toggleSpin() {
+  if (selected!==null) closePost()
+  spinning=!spinning
+  lastTime=0
+  clearHover()
+  updateTools()
+  redraw()
+}
+function toggleTree(n) {
+  if (selected!==null) closePost()
+  if (!n || n.kind==='root') {
+    const expanded=scene.hubs.every(h=>!h.collapsed)
+    treeState.folded.clear()
+    if (expanded) for (const h of scene.hubs) treeState.folded.add(h.key)
+  } else if (n.kind==='page') treeState.pages.set(n.key,n.page)
+  else if (!treeState.folded.delete(n.key)) treeState.folded.add(n.key)
+  buildScene(true,true)
+}
+function resetViewOptions() {
+  treeState.folded.clear()
+  treeState.pages.clear()
+  angle=0
+  spinning=false
+  $('#spacing').value=100
+}
+function nodeID(n) {
+  return n.kind+':'+(n.post?.id??n.key??n.title)
+}
+function buildScene(animate,keepCamera=false) {
+  const previous=scene
+  transition=null
+  lastTime=0
+  if (view==='tree' && selected!==null) treeState.folded.delete(posts[selected].group)
+  scene=layouts[view].build(visible,area,tagFilter,treeState,selected)
+  if (scene.tick) scene.setSpacing(Number($('#spacing').value)/100)
+  if (scene.orbit) {
+    scene.rotate(angle)
+    const {cx,cy,rx,ry}=scene.orbit
+    scene.root={kind:'root',group:'tag',x:cx,y:cy,r:Math.min(31,Math.min(rx,ry)*.17),
+      ids:visible.map(p=>p.id),title:'星图'}
+    scene.nodes.push(scene.root)
+  }
+  updateTools()
+  clearHover()
+  if (!keepCamera) fit()
+  else redraw()
+  if (animate && previous && !reducedMotion.matches) {
+    const from=new Map(previous.nodes.map(n=>[nodeID(n),n]))
+    for (const n of scene.nodes) {
+      const old=from.get(nodeID(n))||from.get('hub:'+n.group)
+      if (!Number.isFinite(old?.sx)) continue
+      n.startX=old.sx
+      n.startY=old.sy
+    }
+    transition={start:performance.now(),duration:keepCamera?280:520}
+  }
+}
+// There is a single animation clock for transitions, force settling and star rotation.
+// After settling there are no scheduled frames unless rotation was explicitly enabled.
+function advance(now) {
+  const pinned=drag?.moved?drag.node:null
+  if (scene.tick && (!hover || pinned)) {
+    const anchor=selected!==null && !pinned && scene.articles.find(n=>n.post.id===selected)
+    const before=anchor && [anchor.x,anchor.y]
+    if (reducedMotion.matches && !pinned) {
+      for (let i=0;i<140 && scene.tick();i++) { /* settle before painting */ }
+    } else if (scene.tick(pinned)) redraw()
+    if (anchor) {
+      dx+=(before[0]-anchor.x)*zoom
+      dy+=(before[1]-anchor.y)*zoom
+    }
+  }
+  if (scene.orbit && spinning && !hover && !drag && selected===null && !help.open) {
+    if (lastTime) angle+=(Math.min(now-lastTime,50))*.00014
+    scene.rotate(angle)
+    redraw()
+  }
+  lastTime=now
+  if (!transition) return 1
+  const t=clamp((now-transition.start)/transition.duration,0,1)
+  if (t<1) redraw()
+  else transition=null
+  return 1-(1-t)**3
+}
+function polarAngle(point) {
+  const {cx,cy,rx,ry}=scene.orbit
+  return Math.atan2(((point.y-dy)/zoom-cy)/ry,((point.x-dx)/zoom-cx)/rx)
+}
+function drawCenter(x,y,r,count,tiny=false) {
+  const c=palette.accent
+  glow(x,y,r*2.65,c,palette.glow)
+  arc(x,y,r+4,c+'16',c+'7a')
+  arc(x,y,r,palette.hub,c,1.6)
+  ctx.fillStyle=palette.accentInk
+  ctx.textAlign='center'
+  ctx.textBaseline='middle'
+  ctx.font=textFont(clamp(r*.74,10,24),true)
+  ctx.fillText(String(count),x,y-(tiny||r<20?0:r*.17))
+  if (r>=20 && !tiny) {
+    ctx.font=textFont(clamp(r*.39,9,13),false)
+    ctx.fillText('文章',x,y+r*.51)
+  }
+}
+function drawOrbits() {
+  const {cx,cy,rx,ry,rings}=scene.orbit
+  const x=cx*zoom+dx,y=cy*zoom+dy
+  ctx.save()
+  ctx.lineWidth=1
+  for (const [i,k] of rings.entries()) {
+    ctx.strokeStyle=palette.accent+(i===0?'52':'37')
+    ctx.setLineDash(i===0?[]:[3,5])
+    ctx.beginPath()
+    ctx.ellipse(x,y,rx*k*zoom,ry*k*zoom,0,0,2*Math.PI)
+    ctx.stroke()
+  }
+  ctx.restore()
+  for (const hub of scene.hubs) {
+    ctx.strokeStyle=hub.color+'54'
+    ctx.lineWidth=1.3
+    ctx.beginPath()
+    ctx.moveTo(x,y)
+    ctx.lineTo(hub.sx,hub.sy)
+    ctx.stroke()
+  }
+}
+
+const categories=$('#categories'), inspector=$('#inspector'), collection=$('#collection')
+const query=$('#query'), results=$('#results'), help=$('dialog')
+let visible=posts, category=null, tagFilter=null, listMode=false, selected=null
+let historyIds=[]
+function el(type,text,cls) {
+  const item=document.createElement(type)
+  if (text!==undefined) item.textContent=text
+  if (cls) item.className=cls
+  return item
+}
+function icon(id) {
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('class','icon')
+  svg.setAttribute('aria-hidden','true')
+  const use=document.createElementNS(svg.namespaceURI,'use')
+  use.setAttribute('href','#'+id)
+  svg.append(use)
+  return svg
+}
+function dot(key) {
+  const d=el('i','','dot')
+  d.style.setProperty('--color','var(--'+key+')')
+  return d
+}
+function button(label,action,cls) {
+  const b=el('button',label,cls)
+  b.onclick=action
+  return b
+}
+function iconButton(name,label,action) {
+  const b=button('',action,'square')
+  b.setAttribute('aria-label',label)
+  b.title=label
+  b.append(icon(name))
+  return b
+}
+function fold(open) {
+  $('#fold').setAttribute('aria-expanded',open)
+  $('#filters').hidden=!open
+  $('#fold span').textContent=(!open && category)?groups[category].title:'主题分类'
+}
+$('#fold').onclick=()=>{
+  fold($('#filters').hidden)
+  if (!compact.matches) resetLayout()
+}
+function initFilters() {
+  for (const key of [null,...Object.keys(groups)]) {
+    const count=key?posts.filter(p=>p.group===key).length:posts.length
+    if (!count) continue
+    const b=button(key?groups[key].title:'全部文章',()=>filterBy(key===category?null:key))
+    b.dataset.key=key||''
+    b.prepend(key?dot(key):icon('grid'))
+    b.append(el('span',count))
+    categories.append(b)
+  }
+  fold(!compact.matches)
+}
+function filterBy(key=null, tag=null) {
+  treeState.folded.clear()
+  treeState.pages.clear()
+  category=key
+  tagFilter=tag
+  selected=null
+  inspector.hidden=true
+  historyIds=[]
+  visible=posts.filter(p=>(!category || category===p.group) && (!tag || p.tags.includes(tag)))
+  fold(!compact.matches && !$('#filters').hidden)
+  $('#entries').scrollTop=0
+  render()
+}
+function render() {
+  for (const b of categories.children) b.setAttribute('aria-pressed',!tagFilter && (category||'')===b.dataset.key)
+  const ids=new Set(visible.map(p=>p.id))
+  const stats=[
+    [visible.length,'文章'],
+    [new Set(visible.flatMap(p=>p.tags)).size,'标签'],
+    [links.filter(l=>ids.has(l.source)&&ids.has(l.target)).length,'关联']
+  ]
+  $('#metrics').replaceChildren(...stats.map(([num,label])=>{
+    const item=el('span',label)
+    item.prepend(el('b',num))
+    return item
+  }))
+  const tagBar=$('#activeTag')
+  tagBar.hidden=!tagFilter
+  if (tagFilter) tagBar.replaceChildren(icon('tag'),el('span',tagFilter+' · '+visible.length),iconButton('close','清除标签',()=>filterBy()))
+  canvas.hidden=listMode
+  collection.hidden=!listMode
+  document.body.classList.toggle('show-list',listMode)
+  $('#listView').setAttribute('aria-pressed',listMode)
+  $('#graphView').setAttribute('aria-pressed',!listMode)
+  if (listMode) {
+    const title=tagFilter?'标签文章':category?groups[category].title:'全部文章'
+    $('#collection h2').textContent=title+' · '+visible.length
+    const entries=$('#entries')
+    entries.replaceChildren()
+    for (const p of visible) {
+      const b=button('',()=>openPost(p.id),'entry')
+      b.append(dot(p.group),el('span',p.title),el('time',p.date),
+        el('small',[groups[p.group].title,...p.tags.slice(0,4)].join('  ·  ')))
+      entries.append(b)
+    }
+  } else resetLayout()
+}
+function switchMode(list) {
+  if (list===listMode) return
+  listMode=list
+  clearHover()
+  render()
+}
+$('#listView').onclick=()=>switchMode(true)
+$('#graphView').onclick=()=>switchMode(false)
+$('#labels').onchange=redraw
+$('#zoomIn').onclick=()=>scaleBy(1.25)
+$('#zoomOut').onclick=()=>scaleBy(1/1.25)
+$('#percent').onclick=fit
+$('#home').onclick=()=>{ resetViewOptions(); resetLayout(true) }
+$('#random').onclick=()=>openPost(visible[Math.floor(Math.random()*visible.length)].id)
+$('#helpButton').onclick=()=>help.showModal()
+$('#dismiss').onclick=()=>help.close()
+help.onclose=redraw
+help.onclick=e=>{ if (e.target===help && !help.matches(':hover')) help.close() }
+$('#full').hidden=!document.fullscreenEnabled
+$('#full').onclick=async()=>{
+  if (document.fullscreenElement) await document.exitFullscreen()
+  else await document.documentElement.requestFullscreen()
+}
+document.addEventListener('fullscreenchange',()=>{
+  $('#full').replaceChildren(icon(document.fullscreenElement?'shrink':'expand'))
+  $('#full').title=document.fullscreenElement?'退出全屏':'全屏'
+  $('#full').setAttribute('aria-label',$('#full').title)
+})
+
+function closePost() {
+  selected=null
+  inspector.hidden=true
+  historyIds=[]
+  if (!listMode) restoreView()
+}
+function openPost(id, viaRelated=false) {
+  if (!viaRelated) historyIds=[]
+  if (!visible.some(p=>p.id===id)) {
+    const trail=historyIds
+    filterBy()
+    historyIds=trail
+  }
+  selected=id
+  if (compact.matches) fold(false)
+  const p=posts[id]
+  const row=el('div','','row')
+  if (historyIds.length) row.append(iconButton('back','返回上一篇',()=>openPost(historyIds.pop(),true)))
+  const meta=el('div',groups[p.group].title,'meta')
+  meta.prepend(dot(p.group))
+  meta.append(el('time',p.date))
+  row.append(meta,iconButton('close','关闭详情',closePost))
+  inspector.replaceChildren(row,el('h2',p.title))
+  if (p.excerpt) inspector.append(el('p',p.excerpt,'excerpt'))
+  const tags=el('div','','tags')
+  for (const tag of p.tags) tags.append(button(tag,()=>filterBy(null,tag)))
+  inspector.append(tags)
+  if (p.url) {
+    const a=el('a','阅读原文','original')
+    a.href=p.url; a.target='_blank'; a.rel='noopener noreferrer'
+    a.append(icon('out'))
+    inspector.append(a)
+  } else inspector.append(el('p','仅本地 · 博客索引中暂无原文链接','original'))
+  const related=[...adjacent[id]].sort((a,b)=>b[1].length-a[1].length||a[0]-b[0])
+  if (related.length) inspector.append(el('h3','关联文章 · '+related.length))
+  else inspector.append(el('h3','暂无共享标签的文章'))
+  for (const [next,shared] of related) {
+    const entry=button(posts[next].title,()=>{
+      historyIds.push(id)
+      openPost(next,true)
+    },'similar')
+    entry.prepend(dot(posts[next].group))
+    entry.append(el('small','共同标签  '+shared.join(' · ')))
+    inspector.append(entry)
+  }
+  inspector.hidden=false
+  inspector.scrollTop=0
+  if (!listMode) {
+    clearHover()
+    if (view==='tree' && !scene.articles.some(n=>n.post.id===selected)) {
+      buildScene(true,true)
+    }
+    revealPost()
+  }
+}
+
+const normalize=text=>text.toLocaleLowerCase().replace(/[\s_-]+/g,'')
+let option=-1
+function hideResults(clear=false) {
+  results.hidden=true
+  option=-1
+  if (clear) {
+    query.value=''
+    query.blur()
+    $('#clear').hidden=true
+    $('form kbd').hidden=false
+  }
+}
+function search() {
+  const token=normalize(query.value)
+  $('#clear').hidden=!query.value
+  $('form kbd').hidden=!!query.value
+  results.replaceChildren()
+  option=-1
+  if (!token) return hideResults()
+  const tags=[...allTags].filter(([t])=>normalize(t).includes(token))
+    .sort(([a,x],[b,y])=>Number(normalize(b)===token)-Number(normalize(a)===token) || y.length-x.length)
+  const matches=posts.filter(p=>normalize(p.title).includes(token) || p.tags.some(t=>normalize(t).includes(token)))
+    .sort((a,b)=>Number(normalize(b.title).includes(token))-Number(normalize(a.title).includes(token)))
+  for (const [label,ids] of tags) {
+    const b=button(label,()=>{hideResults(true); filterBy(null,label)})
+    b.prepend(icon('tag'))
+    b.append(el('small',ids.length+' 篇'))
+    results.append(b)
+  }
+  for (const p of matches) {
+    const b=button(p.title,()=>{hideResults(true); openPost(p.id)})
+    b.prepend(dot(p.group))
+    results.append(b)
+  }
+  if (!results.childElementCount) results.append(el('p','没有找到匹配的文章或标签，试试其他关键词。'))
+  results.hidden=false
+  results.scrollTop=0
+}
+query.oninput=search
+query.onfocus=search
+query.onclick=search
+query.onkeydown=e=>{
+  if (e.isComposing || !['ArrowDown','ArrowUp'].includes(e.key)) return
+  const items=[...results.querySelectorAll('button')]
+  if (!items.length) return
+  e.preventDefault()
+  option=(option+(e.key==='ArrowDown'?1:option===-1?0:-1)+items.length)%items.length
+  items.forEach((item,i)=>item.classList.toggle('current',i===option))
+  items[option].scrollIntoView({block:'nearest'})
+}
+$('form').onsubmit=e=>{
+  e.preventDefault()
+  if (!results.hidden) results.querySelectorAll('button')[Math.max(0,option)]?.click()
+}
+$('#clear').onclick=()=>{hideResults(true); query.focus()}
+document.addEventListener('pointerdown',e=>{
+  if (!e.target.closest('.finder')) hideResults(true)
+  if (compact.matches && !$('#filters').hidden && !e.target.closest('#topics')) {
+    fold(false)
+    if (e.target===canvas) e.stopPropagation()
+  }
+},true)
+document.addEventListener('keydown',e=>{
+  if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey || help.open) return
+  if (e.key==='Escape') {
+    if (query===document.activeElement || !results.hidden) hideResults(true)
+    else if (selected!==null) closePost()
+    else if (compact.matches && !$('#filters').hidden) fold(false)
+    else if (tagFilter || category) filterBy()
+    else if (!listMode) resetLayout()
+    return
+  }
+  if (query===document.activeElement || e.target===$('#spacing')) return
+  if (e.key==='/') { e.preventDefault(); query.focus(); query.select() }
+  if (listMode) return
+  if (e.key==='+' || e.key==='=') scaleBy(1.25)
+  if (e.key==='-') scaleBy(1/1.25)
+  if (e.key==='0') resetLayout()
+})
+let resizeFrame
+compact.addEventListener('change',()=>fold(!compact.matches))
+window.addEventListener('resize',()=>{
+  cancelAnimationFrame(resizeFrame)
+  resizeFrame=requestAnimationFrame(()=>resetLayout())
+})
+initThemes()
+initLayouts()
+initFilters()
+render()
+
+  </script>
+</body>
+</html>

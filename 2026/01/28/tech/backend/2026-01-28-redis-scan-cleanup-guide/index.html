@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh">
+    <head>
+  <!-- 元数据 -->
+  <meta charset="utf-8">
+  
+    <link rel="icon" href="/images/theme/plane.svg">
+  
+  
+  <title>Redis SCAN 命令详解与 Java 安全清理示例 | MamimiJa Nai</title>
+  
+    <link rel="canonical" href="https://leahana.github.io/2026/01/28/tech/backend/2026-01-28-redis-scan-cleanup-guide/">
+  
+  <meta name="author" content="Mamimi" />
+  <meta http-equiv="Cache-Control" content="no-transform" />
+  <meta http-equiv="Cache-Control" content="no-siteapp" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="robots" content="index,follow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="format-detection" content="telphone=no, email=no" />
+  
+    <meta name="keywords" content="Java, Jedis, Redis, Spring Data Redis, 缓存" />
+  
+  <meta name="description" content="从一次空批读懂 SCAN 游标，用 Jedis 生成有上限的预览清单，再用 Spring Data Redis 流式遍历键和哈希字段。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Redis SCAN 命令详解与 Java 安全清理示例">
+<meta property="og:url" content="https://leahana.github.io/2026/01/28/tech/backend/2026-01-28-redis-scan-cleanup-guide/index.html">
+<meta property="og:site_name" content="MamimiJa Nai">
+<meta property="og:description" content="从一次空批读懂 SCAN 游标，用 Jedis 生成有上限的预览清单，再用 Spring Data Redis 流式遍历键和哈希字段。">
+<meta property="og:locale">
+<meta property="og:image" content="https://leahana.github.io/images/theme/plane.svg">
+<meta property="article:published_time" content="2026-01-28T12:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-24T01:03:03.735Z">
+<meta property="article:author" content="Mamimi">
+<meta property="article:tag" content="Java">
+<meta property="article:tag" content="Jedis">
+<meta property="article:tag" content="Redis">
+<meta property="article:tag" content="Spring Data Redis">
+<meta property="article:tag" content="缓存">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leahana.github.io/images/theme/plane.svg">
+  
+  <!-- JSON-LD 结构化数据 -->
+  
+  
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Redis SCAN 命令详解与 Java 安全清理示例","description":"从一次空批读懂 SCAN 游标，用 Jedis 生成有上限的预览清单，再用 Spring Data Redis 流式遍历键和哈希字段。","image":"https://leahana.github.io/images/theme/Mamimi.JPG","author":{"@type":"Person","name":"Mamimi"},"publisher":{"@type":"Organization","name":"MamimiJa Nai","logo":{"@type":"ImageObject","url":"https://leahana.github.io/images/theme/Mamimi.JPG"}},"datePublished":"2026-01-28T12:00:00.000Z","dateModified":"2026-12-24T01:03:03.735Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://leahana.github.io/2026/01/28/tech/backend/2026-01-28-redis-scan-cleanup-guide/"}}
+    </script>
+  
+  <!-- Google Fonts (China Mirror: Cormorant Garamond, Noto Serif SC, Noto Sans SC, Rock Salt & JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Rock+Salt&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500&display=swap">
+  <!-- 关键 CSS 预加载 -->
+  <link rel="preload" href="/css/kr-core.min.css" as="style">
+  <link rel="preload" href="/css/kr-theme/light.min.css" as="style">
+  <link rel="preload" href="/css/kr-theme/dark.min.css" as="style">
+  <!-- 样式表文件 -->
+  <link rel="stylesheet" id="kratos-css" href="/css/kr-core.min.css" media="all">
+  <link rel="stylesheet" id="theme-light-css" href="/css/kr-theme/light.min.css" media="all">
+  <link rel="stylesheet" id="theme-dark-css" href="/css/kr-theme/dark.min.css" media="(prefers-color-scheme: dark)">
+  
+    <link rel="stylesheet"  id="highlight-css" href="/css/highlight/highlight.js/night-eighties.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/css/highlight/highlight.js/night-eighties.min.css"></noscript>
+  
+  <script src="/js/kr-theme.min.js"></script>
+  <!-- Mermaid 图表 Tab 交互与按需渲染 -->
+  <script defer src="/others/mermaid.js"></script>
+  <link rel="stylesheet"  id="fontawe-css" href="/vendors/font-awesome@4.7.0/css/font-awesome.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/font-awesome@4.7.0/css/font-awesome.min.css"></noscript>
+  
+    <link rel="stylesheet"  id="nprogress-css" href="/vendors/nprogress@0.2.0/nprogress.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/nprogress@0.2.0/nprogress.css"></noscript>
+  
+  
+    <link rel="stylesheet"  href="/vendors/viewerjs@1.11.6/dist/viewer.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/viewerjs@1.11.6/dist/viewer.min.css"></noscript>
+  
+  <!-- 预先加载的JS文件 -->
+  
+    <script src="/vendors/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+  
+  <!-- 自定义站点横幅和背景 -->
+  <style>
+    
+      .kratos-cover.kratos-cover-2 {
+        background-image: url('');
+      }
+      html[data-theme="dark"] .kratos-cover.kratos-cover-2 {
+        background-image: url('');
+      }
+    
+    
+      @media(min-width:768px) {
+        body.custom-background {
+          background-image: url('/images/theme/background.jpg');
+        }
+        html[data-theme="dark"] body.custom-background {
+          background-image: url('/images/theme/background.jpg');
+        }
+      }
+    
+    
+      .widget-kratos-about .photo-background {
+        background-image: url('/images/theme/avatar-bg.jpg');
+      }
+      html[data-theme="dark"] .widget-kratos-about .photo-background {
+        background-image: url('/images/theme/avatar-bg.jpg');
+      }
+    
+  </style>
+
+  <!-- 额外的追加注入项 -->
+  
+    <style>body.custom-background{background-image:url('/images/theme/background.jpg')!important;background-attachment:fixed!important;background-size:cover!important;background-position:center!important;}#kratos-widget-area .widget-kratos-about .photo-background{background-image:url('/images/theme/avatar-bg.jpg')!important;background-size:cover!important;background-position:35% 35%!important;background-repeat:no-repeat!important;}</style>
+<link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/journal.css">
+
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+    <body class="custom-background">
+        <div id="kratos-wrapper">
+    <div id="kr-reading-progress" aria-hidden="true"><div class="kr-reading-progress-bar"></div></div>
+    <div id="kratos-page">
+        <div id="kratos-header">
+            <header id="kratos-desktop-topnav" class="kratos-topnav">
+                <div class="container">
+                    <div class="nav-header">
+                        <a class="kr-nav-brand" href="/">MamimiJa Nai</a>
+                        <nav id="kratos-menu-wrap">
+                            <ul id="kratos-primary-menu" class="sf-menu">
+                                
+                                    <li>
+                                        
+                                            <a href="/">
+                                        
+                                            
+                                                <i class="fa fa-home"></i>
+                                            
+                                            首页
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/archives">
+                                        
+                                            
+                                                <i class="fa fa-archive"></i>
+                                            
+                                            归档
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/categories">
+                                        
+                                            
+                                                <i class="fa fa-folder-open"></i>
+                                            
+                                            分类
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/tags">
+                                        
+                                            
+                                                <i class="fa fa-tags"></i>
+                                            
+                                            标签
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/search">
+                                        
+                                            
+                                                <i class="fa fa-search"></i>
+                                            
+                                            搜索
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a>
+                                        
+                                            
+                                                <i class="fa fa-th-list"></i>
+                                            
+                                            更多
+                                        </a>
+                                        
+                                            <ul class="sub-menu">
+                                                
+                                                    <li>
+                                                        <a href="/knowledge-graph/">
+                                                            
+                                                                <i class="fa fa-share-alt"></i>
+                                                            
+                                                            知识图谱
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li>
+                                                        <a href="/about">
+                                                            
+                                                                <i class="fa fa-user"></i>
+                                                            
+                                                            关于我
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li>
+                                                        <a href="/links">
+                                                            
+                                                                <i class="fa fa-link"></i>
+                                                            
+                                                            友情链接
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        
+                                    </li>
+                                
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </header>
+            <header id="kratos-mobile-topnav" class="kratos-topnav">
+                <div class="container">
+                    <div class="color-logo"><a href="/">MamimiJa Nai</a></div>
+                    <div id="kratos-nav-toggle-wrapper" class="nav-toggle">
+                        <a id="kratos-nav-toggle" class="kratos-nav-toggle">
+                            <i></i>
+                        </a>
+                    </div>
+                </div>
+            </header>
+        </div>
+        <div class="kratos-start kratos-hero-2">
+            <!-- <div class="kratos-overlay"></div> -->
+            <div class="kratos-cover kratos-cover-2 text-center">
+                <div class="kr-hero-scrim" aria-hidden="true"></div>
+                <div class="desc desc2 animate-box">
+                    <a class="kr-hero-title-link" href="/">
+                        <h2 class="kr-hero-title">MamimiJa Nai</h2>
+                    </a>
+                    <div class="kr-hero-subtitle-pill">
+                        <span id="kr-hero-subtitle" data-subtitle="Never Knows Best">Never Knows Best</span>
+                    </div>
+                </div>
+                <a class="kr-hero-scroll-cue" href="#kratos-blog-post" aria-label="向下浏览">
+                    <i class="fa fa-angle-down"></i>
+                </a>
+            </div>
+        </div>
+
+        <div id="kratos-blog-post">
+            <div class="container">
+                <div id="main" class="row">
+
+
+        
+
+        
+
+            
+
+            <section class="kr-main-col col-md-12 kr-post-main">
+
+        
+
+            <article itemscope itemtype="https://schema.org/Article">
+    <link itemprop="mainEntityOfPage" href="https://leahana.github.io/2026/01/28/tech/backend/2026-01-28-redis-scan-cleanup-guide/">
+    <div class="kratos-hentry kratos-page-inner clearfix">
+        <header class="kratos-page-header">
+            
+                <h1 class="kratos-page-title text-center" itemprop="name headline">Redis SCAN 命令详解与 Java 安全清理示例</h1>
+            
+            <ul class="kratos-page-meta text-center">
+                <li><time datetime="2026-01-28T12:00:00.000Z" itemprop="datePublished"><i class="fa fa-calendar"></i> 2026-01-28</time></li>
+                <li itemprop="author" itemscope itemtype="https://schema.org/Person">
+                    <i class="fa fa-user"></i> 作者 <span itemprop="name">Mamimi</span>
+                </li>
+                
+                    
+                    
+                    <li>
+                        <i class="fa fa-edit"></i> 
+                        
+                            ~9.85K
+                        
+                        字
+                    </li>
+                    <li>
+                        <i class="fa fa-clock-o"></i> 约 25 分钟
+                    </li>
+                
+                
+                
+            </ul>
+        </header>
+        <div class="kratos-page-content kr-post">
+            
+            
+            
+                <div class="kratos-post-inner-toc toc-div-class" >
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E6%8A%8A-KEYS-%E6%8D%A2%E6%88%90-SCAN"><span class="toc-number">1.</span> <span class="toc-text">为什么要把 KEYS 换成 SCAN</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%BB%E6%87%82%E4%B8%80%E8%BD%AE%E6%89%AB%E6%8F%8F"><span class="toc-number">2.</span> <span class="toc-text">读懂一轮扫描</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B8%B8%E6%A0%87%E5%92%8C%E8%BF%87%E6%BB%A4%E6%9D%A1%E4%BB%B6%E5%90%84%E7%AE%A1%E4%BB%80%E4%B9%88"><span class="toc-number">2.1.</span> <span class="toc-text">游标和过滤条件各管什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%B6%E5%8F%91%E5%86%99%E5%85%A5%E6%97%B6%E8%83%BD%E4%BF%9D%E8%AF%81%E4%BB%80%E4%B9%88"><span class="toc-number">2.2.</span> <span class="toc-text">并发写入时能保证什么</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8-Jedis-%E9%A2%84%E8%A7%88%E6%97%A7%E7%89%88%E7%BC%93%E5%AD%98"><span class="toc-number">3.</span> <span class="toc-text">用 Jedis 预览旧版缓存</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%99%E6%AE%B5%E4%BB%A3%E7%A0%81%E9%99%90%E5%88%B6%E4%BA%86%E5%93%AA%E4%BA%9B%E6%93%8D%E4%BD%9C"><span class="toc-number">3.1.</span> <span class="toc-text">这段代码限制了哪些操作</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8-Spring-Data-Redis-%E4%B8%AD%E9%80%90%E6%9D%A1%E8%AF%BB%E5%8F%96"><span class="toc-number">4.</span> <span class="toc-text">在 Spring Data Redis 中逐条读取</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B8%85%E7%90%86%E5%89%8D%E7%9A%84%E4%BA%94%E4%B8%AA%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">5.</span> <span class="toc-text">清理前的五个常见问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95"><span class="toc-number">6.</span> <span class="toc-text">更新记录</span></a></li></ol>
+                </div>
+            
+            <hr />
+            <div itemprop="articleBody"><blockquote>
+<p><code>SCAN 0 MATCH user:* COUNT 100</code> 返回一个空数组，能断定库里没有用户键吗？<br>先看返回的游标。游标非零就得继续，游标归零也要先处理最后一批。<br>至于扫出来的键能不能删，还要看谁在写它。</p>
+</blockquote>
+<span id="more"></span>
+
+<details>
+<summary>速览一个不会漏掉末批的循环</summary>
+
+<div class="kr-diagram-card">
+  <div class="kr-diagram-tabs-header">
+    <div class="kr-diagram-tablist">
+      <span class="kr-diagram-badge">📐 流程图</span>
+    </div>
+    <div class="kr-diagram-actions">
+      <button type="button" class="kr-diagram-zoom" title="放大查看流程图">放大</button>
+      <button type="button" class="kr-diagram-copy" title="复制 Mermaid 源码">复制源码</button>
+    </div>
+  </div>
+  <div class="kr-mermaid-host" data-auto-render="true" data-mermaid-src="flowchart TD&#10;    A[&quot;从游标 0 开始&quot;] --&gt; B[&quot;按预算发一次 SCAN&quot;]&#10;    B --&gt; C[&quot;处理本批，允许为空或重复&quot;]&#10;    C --&gt; D{&quot;返回游标为 0 吗？&quot;}&#10;    D --&gt;|是| E[&quot;本轮完成&quot;]&#10;    D --&gt;|否| F{&quot;还有预算吗？&quot;}&#10;    F --&gt;|有| G[&quot;原样传回新游标，限速后继续&quot;]&#10;    G --&gt; B&#10;    F --&gt;|无| H[&quot;停止并标记未完成&quot;]"><div class="kr-mermaid-status">流程图加载中...</div></div>
+</div>
+
+<p><code>COUNT</code> 调整单次扫描的工作量。客户端要另外限制扫描次数、候选数和单次写入量。</p>
+</details>
+
+<h2 id="为什么要把-KEYS-换成-SCAN"><a href="#为什么要把-KEYS-换成-SCAN" class="headerlink" title="为什么要把 KEYS 换成 SCAN"></a>为什么要把 KEYS 换成 SCAN</h2><p>在只有几个测试键的库里，<code>KEYS user:*</code> 一次就能列出所有匹配项。<br>换成一个大库，即使只匹配到两个键，服务器通常也得把整个键空间查一遍。<br>这段时间，其他客户端的命令可能一直在排队。</p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th><a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/keys/">KEYS</a></th>
+<th><a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/scan/">SCAN</a></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>普通单库遍历</td>
+<td>一条命令完成，O(N)</td>
+<td>固定工作量下单次 O(1)，完整遍历 O(N)</td>
+</tr>
+<tr>
+<td>返回值</td>
+<td>一次返回全部匹配键</td>
+<td>每次返回下一游标和一批键名</td>
+</tr>
+<tr>
+<td>调节负载</td>
+<td>发出后无法在中间暂停</td>
+<td>两次调用之间能处理其他请求，也能主动等待</td>
+</tr>
+</tbody></table>
+<p>Redis 2.8 引入了 <code>SCAN</code>。它把一次长遍历拆成许多短命令，每条命令执行时仍要占用主线程。<br>把 <code>COUNT</code> 调得很大，或让多个任务连续发请求，业务照样可能变慢。</p>
+<h2 id="读懂一轮扫描"><a href="#读懂一轮扫描" class="headerlink" title="读懂一轮扫描"></a>读懂一轮扫描</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SCAN cursor [MATCH pattern] [COUNT count] [TYPE type]</span><br></pre></td></tr></table></figure>
+
+<p>下面是同一节点、同一数据库上的模拟回包。为突出空批和重复，省略了客户端提示符。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">SCAN 0 MATCH user:* COUNT 100</span><br><span class="line">1) &quot;17&quot;</span><br><span class="line">2) (empty array)</span><br><span class="line"></span><br><span class="line">SCAN 17 MATCH user:* COUNT 100</span><br><span class="line">1) &quot;8&quot;</span><br><span class="line">2) 1) &quot;user:1001&quot;</span><br><span class="line">   2) &quot;user:1002&quot;</span><br><span class="line"></span><br><span class="line">SCAN 8 MATCH user:* COUNT 100</span><br><span class="line">1) &quot;0&quot;</span><br><span class="line">2) 1) &quot;user:1002&quot;</span><br><span class="line">   2) &quot;user:1050&quot;</span><br></pre></td></tr></table></figure>
+
+<p>遇到空数组就退出，会得到零个键。看到游标归零就退出，会漏掉 <code>user:1050</code>。<br>把三批的长度相加是 4，去重后只有 3 个键名。</p>
+<h3 id="游标和过滤条件各管什么"><a href="#游标和过滤条件各管什么" class="headerlink" title="游标和过滤条件各管什么"></a>游标和过滤条件各管什么</h3><ul>
+<li><code>cursor</code> 从 <code>0</code> 开始。服务端用字符串表示无符号 64 位游标。<br>原样传回即可，别转成 Java 的 <code>int</code>、加一或拿它算进度。</li>
+<li><code>MATCH</code> 使用 glob 模式。<code>user:*</code> 匹配任意后缀，包括空串。<br>通常先遍历再过滤，匹配越稀疏，越容易收到空批。前缀没有自动建索引。</li>
+<li><code>COUNT</code> 默认是 10，只提示这次做多少工作。返回量可以大于提示值，也可以为零。<br>只要传回上次游标，下一次就可以调整 <code>COUNT</code>。</li>
+<li>Redis 6.0 起可用 <code>SCAN 0 MATCH user:* COUNT 100 TYPE string</code> 筛选字符串键。<br><code>TYPE</code> 也在取出候选后过滤，不能据此判断业务归属。</li>
+</ul>
+<p>这些行为见 <a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/scan/">SCAN 的返回值、COUNT 和 MATCH 说明</a>。<br>一次普通 <code>SCAN</code> 只遍历目标节点当前库的键。<br>直连 Redis Open Source Cluster 时，要按<a target="_blank" rel="noopener" href="https://docs.spring.io/spring-data/redis/reference/redis/cluster.html">主节点分别扫描</a>，各自维护游标。<br>Redis 8.0 起，Cluster 能对明确限定到单槽的模式做优化。<br>例如 <code>{tenant42}:user:*</code> 能确定槽，<code>*{tenant42}:user:*</code> 不能。<br>具体条件见 <a target="_blank" rel="noopener" href="https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/">Cluster 规范</a>。</p>
+<h3 id="并发写入时能保证什么"><a href="#并发写入时能保证什么" class="headerlink" title="并发写入时能保证什么"></a>并发写入时能保证什么</h3><p><a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/scan/">完整迭代的保证</a>只适用于从 <code>0</code> 走到返回 <code>0</code> 的一整轮。<br>下表假设节点和过滤条件固定。扫描期间键空间有上界，才能保证遍历会结束。</p>
+<table>
+<thead>
+<tr>
+<th>键在这一轮中的状态</th>
+<th>能推断的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>始终存在且始终匹配</td>
+<td>至少返回一次，可能重复</td>
+</tr>
+<tr>
+<td>自始至终不存在</td>
+<td>不会返回</td>
+</tr>
+<tr>
+<td>中途新建、过期、删除后重建</td>
+<td>可能出现，也可能漏掉</td>
+</tr>
+<tr>
+<td>已返回，随后被其他请求修改</td>
+<td>再次读取时可能已换值或消失</td>
+</tr>
+</tbody></table>
+<p><strong>扫描期间写入仍在继续。</strong> 整轮遍历没有快照隔离，返回的键名也不携带值的版本。<br>假设任务读到 <code>session:1001</code>，用户随后重新登录，应用用同名键保存新会话。<br>这时即使 <code>EXISTS</code> 返回 1，按名字删除仍会删掉新会话。对扫描结果去重也无济于事。</p>
+<h2 id="用-Jedis-预览旧版缓存"><a href="#用-Jedis-预览旧版缓存" class="headerlink" title="用 Jedis 预览旧版缓存"></a>用 Jedis 预览旧版缓存</h2><p>假设演示租户已从 <code>demo:catalog:v1:</code> 切到 <code>demo:catalog:v2:</code>。<br>旧版缓存可重建，所有旧读写方、延迟任务和回填程序均已退出。<br>只接受旧前缀加 1 至 12 位十进制数字的键，键名约定为 ASCII 文本。</p>
+<p>下面的 <code>RedisScanExample.java</code> 用 Java 17 和 <code>redis.clients:jedis:5.2.0</code>。<br><a target="_blank" rel="noopener" href="https://github.com/redis/jedis">Jedis</a> 的 <a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/scan/">SCAN 示例</a> 用 <code>getCursor()</code> 取游标，用 <code>getResult()</code> 取键名。<br>把取批动作单独传给 <code>collect</code>，<code>main</code> 就能用模拟回包跑完整个循环，无需连接 Redis。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.LinkedHashSet;</span><br><span class="line"><span class="keyword">import</span> java.util.List;</span><br><span class="line"><span class="keyword">import</span> java.util.function.Function;</span><br><span class="line"><span class="keyword">import</span> java.util.regex.Pattern;</span><br><span class="line"><span class="keyword">import</span> redis.clients.jedis.Jedis;</span><br><span class="line"><span class="keyword">import</span> redis.clients.jedis.params.ScanParams;</span><br><span class="line"><span class="keyword">import</span> redis.clients.jedis.resps.ScanResult;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">final</span> <span class="keyword">class</span> <span class="title class_">RedisScanExample</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="type">String</span> <span class="variable">PREFIX</span> <span class="operator">=</span> <span class="string">&quot;demo:catalog:v1:&quot;</span>;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="type">Pattern</span> <span class="variable">KEY</span> <span class="operator">=</span></span><br><span class="line">        Pattern.compile(Pattern.quote(PREFIX) + <span class="string">&quot;[0-9]&#123;1,12&#125;&quot;</span>);</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="type">int</span> <span class="variable">MAX_CALLS</span> <span class="operator">=</span> <span class="number">200</span>, MAX_KEYS = <span class="number">100</span>, BATCH = <span class="number">10</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="keyword">class</span> <span class="title class_">Plan</span> &#123;</span><br><span class="line">        <span class="keyword">public</span> <span class="keyword">final</span> List&lt;String&gt; keys;</span><br><span class="line">        <span class="keyword">public</span> <span class="keyword">final</span> <span class="type">int</span> calls;</span><br><span class="line">        <span class="keyword">public</span> <span class="keyword">final</span> <span class="type">long</span> hits;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">private</span> <span class="title function_">Plan</span><span class="params">(LinkedHashSet&lt;String&gt; names, <span class="type">int</span> calls, <span class="type">long</span> hits)</span> &#123;</span><br><span class="line">            <span class="built_in">this</span>.keys = List.copyOf(names);</span><br><span class="line">            <span class="built_in">this</span>.calls = calls;</span><br><span class="line">            <span class="built_in">this</span>.hits = hits;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 调用方提供已选好库的单节点连接，并负责关闭。</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> Plan <span class="title function_">preview</span><span class="params">(Jedis reader)</span> <span class="keyword">throws</span> InterruptedException &#123;</span><br><span class="line">        <span class="type">ScanParams</span> <span class="variable">params</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ScanParams</span>().match(PREFIX + <span class="string">&quot;*&quot;</span>).count(<span class="number">100</span>);</span><br><span class="line">        <span class="keyword">return</span> collect(cursor -&gt; reader.scan(cursor, params));</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> Plan <span class="title function_">collect</span><span class="params">(Function&lt;String, ScanResult&lt;String&gt;&gt; scan)</span></span><br><span class="line">            <span class="keyword">throws</span> InterruptedException &#123;</span><br><span class="line">        <span class="type">String</span> <span class="variable">cursor</span> <span class="operator">=</span> <span class="string">&quot;0&quot;</span>;</span><br><span class="line">        <span class="type">long</span> <span class="variable">hits</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line">        <span class="type">var</span> <span class="variable">names</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">LinkedHashSet</span>&lt;String&gt;();</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> <span class="variable">calls</span> <span class="operator">=</span> <span class="number">1</span>; calls &lt;= MAX_CALLS; calls++) &#123;</span><br><span class="line">            Thread.sleep(<span class="number">50</span>); <span class="comment">// 空批也限速，同时响应中断</span></span><br><span class="line">            ScanResult&lt;String&gt; page = scan.apply(cursor);</span><br><span class="line">            <span class="keyword">for</span> (String key : page.getResult()) &#123;</span><br><span class="line">                hits++;</span><br><span class="line">                <span class="keyword">if</span> (!KEY.matcher(key).matches()) &#123;</span><br><span class="line">                    <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">IllegalStateException</span>(<span class="string">&quot;键名不符合约定&quot;</span>);</span><br><span class="line">                &#125;</span><br><span class="line">                <span class="keyword">if</span> (!names.contains(key) &amp;&amp; names.size() == MAX_KEYS) &#123;</span><br><span class="line">                    <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">IllegalStateException</span>(<span class="string">&quot;候选过多，停止预览&quot;</span>);</span><br><span class="line">                &#125;</span><br><span class="line">                names.add(key);</span><br><span class="line">            &#125;</span><br><span class="line">            cursor = page.getCursor();</span><br><span class="line">            <span class="keyword">if</span> (<span class="string">&quot;0&quot;</span>.equals(cursor)) &#123;</span><br><span class="line">                <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">Plan</span>(names, calls, hits);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">IllegalStateException</span>(<span class="string">&quot;调用次数耗尽，未完成扫描&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 只接受审核过的本轮清单子集。main 和 preview 都不会调用这里。</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">long</span> <span class="title function_">unlinkApproved</span><span class="params">(Jedis writer, Plan plan,</span></span><br><span class="line"><span class="params">            String confirmedPrefix, List&lt;String&gt; approved)</span></span><br><span class="line">            <span class="keyword">throws</span> InterruptedException &#123;</span><br><span class="line">        <span class="keyword">if</span> (!PREFIX.equals(confirmedPrefix) || approved.isEmpty()</span><br><span class="line">                || approved.size() &gt; MAX_KEYS) &#123;</span><br><span class="line">            <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">IllegalArgumentException</span>(<span class="string">&quot;范围或数量不符&quot;</span>);</span><br><span class="line">        &#125;</span><br><span class="line">        List&lt;String&gt; keys = List.copyOf(approved);</span><br><span class="line">        <span class="keyword">if</span> (!plan.keys.containsAll(keys)</span><br><span class="line">                || <span class="keyword">new</span> <span class="title class_">LinkedHashSet</span>&lt;&gt;(keys).size() != keys.size()) &#123;</span><br><span class="line">            <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">IllegalArgumentException</span>(<span class="string">&quot;清单不符或存在重复键&quot;</span>);</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="type">long</span> <span class="variable">removed</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; keys.size(); i += BATCH) &#123;</span><br><span class="line">            <span class="type">int</span> <span class="variable">end</span> <span class="operator">=</span> Math.min(i + BATCH, keys.size());</span><br><span class="line">            String[] batch = keys.subList(i, end).toArray(String[]::<span class="keyword">new</span>);</span><br><span class="line">            Thread.sleep(<span class="number">250</span>);</span><br><span class="line">            removed += writer.unlink(batch);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> removed;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> <span class="keyword">throws</span> InterruptedException &#123;</span><br><span class="line">        <span class="type">Plan</span> <span class="variable">plan</span> <span class="operator">=</span> collect(cursor -&gt; <span class="keyword">switch</span> (cursor) &#123;</span><br><span class="line">            <span class="keyword">case</span> <span class="string">&quot;0&quot;</span> -&gt; <span class="keyword">new</span> <span class="title class_">ScanResult</span>&lt;&gt;(<span class="string">&quot;17&quot;</span>, List.of());</span><br><span class="line">            <span class="keyword">case</span> <span class="string">&quot;17&quot;</span> -&gt; <span class="keyword">new</span> <span class="title class_">ScanResult</span>&lt;&gt;(<span class="string">&quot;8&quot;</span>, List.of(PREFIX + <span class="string">&quot;1001&quot;</span>, PREFIX + <span class="string">&quot;1002&quot;</span>));</span><br><span class="line">            <span class="keyword">case</span> <span class="string">&quot;8&quot;</span> -&gt; <span class="keyword">new</span> <span class="title class_">ScanResult</span>&lt;&gt;(<span class="string">&quot;0&quot;</span>, List.of(PREFIX + <span class="string">&quot;1002&quot;</span>, PREFIX + <span class="string">&quot;1050&quot;</span>));</span><br><span class="line">            <span class="keyword">default</span> -&gt; <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">AssertionError</span>(cursor);</span><br><span class="line">        &#125;);</span><br><span class="line">        System.out.printf(<span class="string">&quot;calls=%d hits=%d unique=%d%n&quot;</span>,</span><br><span class="line">            plan.calls, plan.hits, plan.keys.size());</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>离线运行 <code>main</code> 会输出 <code>calls=3 hits=4 unique=3</code>。<br>实际接入时，用只读连接调用 <code>RedisScanExample.preview(reader)</code>。<br>拿到 <code>Plan</code> 后，核对 <code>plan.keys</code> 与预期的租户、版本和数量。不要把键名原样写进公共日志。</p>
+<h3 id="这段代码限制了哪些操作"><a href="#这段代码限制了哪些操作" class="headerlink" title="这段代码限制了哪些操作"></a>这段代码限制了哪些操作</h3><table>
+<thead>
+<tr>
+<th>限制</th>
+<th>触发后的行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每次扫描前等待 50 ms，最多 200 次</td>
+<td>预算用完仍未归零就抛错，不交付残缺清单</td>
+</tr>
+<tr>
+<td>最多 100 个不同键名</td>
+<td>遇到第 101 个或任一格式异常的键就停止</td>
+</tr>
+<tr>
+<td>写入前校验前缀和已审名单</td>
+<td>混入其他键、重复键或空清单，整批拒绝</td>
+</tr>
+<tr>
+<td>每条写命令最多 10 个键，发送前等待 250 ms</td>
+<td>单任务串行最多约 40 个键每秒，最后不足 10 个也处理</td>
+</tr>
+</tbody></table>
+<p>这些数字是演示预算。去重集合有上限，单个 <code>SCAN</code> 回包的大小仍由服务器决定。<br>多个进程各自休眠会叠加流量。设好连接和读取超时，限制任务并发和总时长。<br>不要把删除方法放进无条件触发的定时任务。</p>
+<p>只有在旧前缀持续停写、人工核对过具体键名后，才考虑单独调用 <code>unlinkApproved</code>。<br>先确认读写连接指向同一环境、同一主节点和同一个库，用独立写账号限制可删的前缀。<br>传入审核时记录的完整前缀和获批键名。代码只能校验名字，无法核实环境和停写状态。</p>
+<p>如果中途抛异常或收到中断，先前成功的批次不会回滚。写超时时，最后一批可能已执行。<br>停止派发，重新只读核对剩余键，再决定是否需要新一轮审批。不能确认停写时，只做预览。<br>若业务能提供不会复用的版本标识，可以另行设计针对活跃键的清理逻辑。<br>例如用<a target="_blank" rel="noopener" href="https://redis.io/docs/latest/develop/programmability/eval-intro/">原子脚本</a>在服务端比较预期版本并仅在相等时删除。</p>
+<h2 id="在-Spring-Data-Redis-中逐条读取"><a href="#在-Spring-Data-Redis-中逐条读取" class="headerlink" title="在 Spring Data Redis 中逐条读取"></a>在 Spring Data Redis 中逐条读取</h2><p>抽查时不需要保留清单。<code>StringRedisTemplate.scan</code> 返回可关闭的 <code>Cursor</code>。<br>驱动负责接续游标。在外层循环里反复调用 <code>scan(options)</code> 会一再从头开始。<br>用 <code>try</code> 管理资源，即使回调失败或抽查提前结束也能关闭游标。</p>
+<p><code>SpringScanExample.java</code> 使用 Java 17。<br>依赖为 <code>org.springframework.data:spring-data-redis:3.5.1</code>。<br>传入应用已配置好的 <code>StringRedisTemplate</code>，键名、哈希字段和值均按字符串序列化。</p>
+<table>
+<thead>
+<tr>
+<th>Spring Data Redis 3.5 接口</th>
+<th>回调每次拿到的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://docs.spring.io/spring-data/redis/reference/3.5/api/java/org/springframework/data/redis/core/RedisOperations.html">RedisOperations.scan</a></td>
+<td>一个匹配的用户键名</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://docs.spring.io/spring-data/redis/reference/3.5/api/java/org/springframework/data/redis/core/HashOperations.html">HashOperations.scan</a></td>
+<td>指定哈希中一对匹配的字段和值</td>
+</tr>
+</tbody></table>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.Map;</span><br><span class="line"><span class="keyword">import</span> java.util.function.Consumer;</span><br><span class="line"><span class="keyword">import</span> org.springframework.data.redis.core.Cursor;</span><br><span class="line"><span class="keyword">import</span> org.springframework.data.redis.core.HashOperations;</span><br><span class="line"><span class="keyword">import</span> org.springframework.data.redis.core.ScanOptions;</span><br><span class="line"><span class="keyword">import</span> org.springframework.data.redis.core.StringRedisTemplate;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">final</span> <span class="keyword">class</span> <span class="title class_">SpringScanExample</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">sampleKeys</span><span class="params">(StringRedisTemplate redis, Consumer&lt;String&gt; visit)</span> &#123;</span><br><span class="line">        <span class="type">ScanOptions</span> <span class="variable">options</span> <span class="operator">=</span> ScanOptions.scanOptions()</span><br><span class="line">            .match(<span class="string">&quot;user:*&quot;</span>).count(<span class="number">100</span>).build();</span><br><span class="line">        <span class="keyword">return</span> sample(redis.scan(options), visit);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">sampleFields</span><span class="params">(StringRedisTemplate redis,</span></span><br><span class="line"><span class="params">            Consumer&lt;Map.Entry&lt;String, String&gt;&gt; visit)</span> &#123;</span><br><span class="line">        HashOperations&lt;String, String, String&gt; hash = redis.opsForHash();</span><br><span class="line">        <span class="type">ScanOptions</span> <span class="variable">options</span> <span class="operator">=</span> ScanOptions.scanOptions()</span><br><span class="line">            .match(<span class="string">&quot;pref:*&quot;</span>).count(<span class="number">100</span>).build();</span><br><span class="line">        <span class="keyword">return</span> sample(hash.scan(<span class="string">&quot;user:1001&quot;</span>, options), visit);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> &lt;T&gt; <span class="type">int</span> <span class="title function_">sample</span><span class="params">(Cursor&lt;T&gt; cursor, Consumer&lt;T&gt; visit)</span> &#123;</span><br><span class="line">        <span class="keyword">try</span> (cursor) &#123;</span><br><span class="line">            <span class="type">int</span> <span class="variable">count</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line">            <span class="keyword">while</span> (count &lt; <span class="number">20</span> &amp;&amp; cursor.hasNext()) &#123;</span><br><span class="line">                visit.accept(cursor.next());</span><br><span class="line">                count++;</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">return</span> count;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>例如 <code>user:1001</code> 是一个哈希，包含 <code>pref:lang</code>、<code>pref:theme</code> 和 <code>email</code>。<br>假设本轮无重复，<code>sampleFields</code> 会把前两项交给回调并返回 2。<br>这里的 20 只限制回调次数。匹配稀疏时，<code>hasNext()</code> 可能跨过多个空批。<br>需要逐条命令限速时，可以用上一节显式传游标的方式。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>遍历对象</th>
+<th>匹配目标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/scan/">SCAN</a></td>
+<td>当前库的键名</td>
+<td>键名</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/hscan/">HSCAN</a></td>
+<td>指定哈希的字段和值</td>
+<td>字段名</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/sscan/">SSCAN</a></td>
+<td>指定集合的成员</td>
+<td>成员</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/zscan/">ZSCAN</a></td>
+<td>指定有序集合的成员和分数</td>
+<td>成员</td>
+</tr>
+</tbody></table>
+<p>紧凑编码的小集合可能一次返回全部元素。需要限制下游批次时，仍要在客户端拆批。</p>
+<h2 id="清理前的五个常见问题"><a href="#清理前的五个常见问题" class="headerlink" title="清理前的五个常见问题"></a>清理前的五个常见问题</h2><table>
+<thead>
+<tr>
+<th>现场问题</th>
+<th>判断和做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>session:*</code> 都是过期会话吗？</td>
+<td>前缀只说明命名方式。按会话生命周期设置过期时间，别按前缀清空。</td>
+</tr>
+<tr>
+<td><code>TTL</code> 很大就说明缓存很旧吗？</td>
+<td><a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/ttl/">TTL</a> 是剩余秒数。Redis 2.8 起，<code>-1</code> 表示无过期时间，<code>-2</code> 表示键已不存在。判断年龄要看写入时间或业务版本。</td>
+</tr>
+<tr>
+<td>为什么扫描次数比估计的多？</td>
+<td>普通 <code>MATCH</code> 仍要走过不匹配的键。需要频繁查询一个子集时，可由写入方维护集合索引，再用 <code>SSCAN</code> 遍历。</td>
+</tr>
+<tr>
+<td>该用 <code>DEL</code> 还是 <code>UNLINK</code>？</td>
+<td><a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/del/">DEL</a> 默认同步释放，大集合可能耗时。Redis 4.0 起可用 <a target="_blank" rel="noopener" href="https://redis.io/docs/latest/commands/unlink/">UNLINK</a> 先摘除键，让高成本释放在后台进行。两者都要限制单批大小。</td>
+</tr>
+<tr>
+<td>返回值比提交的键数少，是否要重试？</td>
+<td>两条命令都会忽略不存在的键。先核对过期和其他写入，按实际返回值计数，不按差额盲目补删。</td>
+</tr>
+</tbody></table>
+<p><code>DEL</code> 的行为还受 <a target="_blank" rel="noopener" href="https://github.com/redis/redis/blob/7.2/redis.conf">lazyfree-lazy-user-del 配置</a> 影响。<br>以 Redis 7.2 的 <a target="_blank" rel="noopener" href="https://github.com/redis/redis/blob/7.2/src/lazyfree.c">freeObjAsync 实现</a> 为例，释放成本低的对象可以在当前线程直接处理。<br><code>UNLINK</code> 的返回值表示摘除的键数，进程内存未必立刻下降。</p>
+<p>如果任务跨多个主节点，或预览清单放不进内存，先估算耗时和内存收益。<br>具体步骤见<a href="/2026/01/29/tech/backend/2026-01-29-redis-scan-production-practices/">Redis SCAN 生产环境排障与旧缓存清理实战</a>。</p>
+<hr>
+<h2 id="更新记录"><a href="#更新记录" class="headerlink" title="更新记录"></a>更新记录</h2><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v1.0</td>
+<td>2026-01-28</td>
+<td>初始版本，创建 Redis SCAN 命令详解</td>
+</tr>
+<tr>
+<td>v2.0</td>
+<td>2026-12-21</td>
+<td>修正游标和 TTL 语义，重写 Jedis 预览、分批清理和 Spring 抽查示例</td>
+</tr>
+</tbody></table>
+</div>
+        </div>
+        
+        <footer class="kratos-entry-footer clearfix">
+            
+            
+            
+                <div class="post-actions text-center clearfix" id="post-actions">
+                
+                    <a class="donate" href="javascript:;" onclick="krOpenDonateModal()"><i class="fa fa-bitcoin"></i> 打赏</a>
+                
+                
+                </div>
+            
+            <div class="footer-tag clearfix">
+                <div class="pull-left">
+                <i class="fa fa-tags"></i>
+                    <a class="tag-none-link" href="/tags/Java/" rel="tag">Java</a>, <a class="tag-none-link" href="/tags/Jedis/" rel="tag">Jedis</a>, <a class="tag-none-link" href="/tags/Redis/" rel="tag">Redis</a>, <a class="tag-none-link" href="/tags/Spring-Data-Redis/" rel="tag">Spring Data Redis</a>, <a class="tag-none-link" href="/tags/%E7%BC%93%E5%AD%98/" rel="tag">缓存</a>
+                </div>
+                <div class="pull-date">
+                    <time datetime="2026-12-24T01:03:03.735Z" itemprop="dateModified">最后编辑：2026-12-24</time>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    
+        <div class="kr-floating-toc-wrap">
+            <button type="button" id="kr-toc-toggle" class="kr-floating-toc-btn" title="文章目录" aria-label="展开或收起文章目录" aria-expanded="false" aria-controls="krw-toc">
+                <span class="fa fa-list-ul"></span>
+            </button>
+            <aside id="krw-toc" class="kr-floating-toc widget widget-kratos-toc clearfix toc-div-class" aria-hidden="true">
+                <h4 class="widget-title no-after">
+                    <i class="fa fa-compass"></i>
+                    文章目录
+                    <button type="button" class="kr-floating-toc-close" aria-label="关闭目录"><i class="fa fa-times"></i></button>
+                    <span class="toc-progress-bar" role="progressbar" aria-label="阅读进度："></span>
+                </h4>
+                <div class="textwidget">
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E6%8A%8A-KEYS-%E6%8D%A2%E6%88%90-SCAN"><span class="toc-number">1.</span> <span class="toc-text">为什么要把 KEYS 换成 SCAN</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%BB%E6%87%82%E4%B8%80%E8%BD%AE%E6%89%AB%E6%8F%8F"><span class="toc-number">2.</span> <span class="toc-text">读懂一轮扫描</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B8%B8%E6%A0%87%E5%92%8C%E8%BF%87%E6%BB%A4%E6%9D%A1%E4%BB%B6%E5%90%84%E7%AE%A1%E4%BB%80%E4%B9%88"><span class="toc-number">2.1.</span> <span class="toc-text">游标和过滤条件各管什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%B6%E5%8F%91%E5%86%99%E5%85%A5%E6%97%B6%E8%83%BD%E4%BF%9D%E8%AF%81%E4%BB%80%E4%B9%88"><span class="toc-number">2.2.</span> <span class="toc-text">并发写入时能保证什么</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8-Jedis-%E9%A2%84%E8%A7%88%E6%97%A7%E7%89%88%E7%BC%93%E5%AD%98"><span class="toc-number">3.</span> <span class="toc-text">用 Jedis 预览旧版缓存</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%99%E6%AE%B5%E4%BB%A3%E7%A0%81%E9%99%90%E5%88%B6%E4%BA%86%E5%93%AA%E4%BA%9B%E6%93%8D%E4%BD%9C"><span class="toc-number">3.1.</span> <span class="toc-text">这段代码限制了哪些操作</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8-Spring-Data-Redis-%E4%B8%AD%E9%80%90%E6%9D%A1%E8%AF%BB%E5%8F%96"><span class="toc-number">4.</span> <span class="toc-text">在 Spring Data Redis 中逐条读取</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B8%85%E7%90%86%E5%89%8D%E7%9A%84%E4%BA%94%E4%B8%AA%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">5.</span> <span class="toc-text">清理前的五个常见问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95"><span class="toc-number">6.</span> <span class="toc-text">更新记录</span></a></li></ol>
+                </div>
+            </aside>
+        </div>
+    
+    
+        <nav class="navigation post-navigation clearfix" role="navigation">
+            
+            <div class="nav-previous clearfix">
+                <a title="Spring AOP 注解使用案例与场景设计" href="/2026/01/08/tech/backend/2026-01-09-spring-aop-annotation-cases/">
+                    <span class="nav-dir"><i class="fa fa-angle-left"></i> 上一篇</span>
+                    <span class="nav-title">Spring AOP 注解使用案例与场景设计</span>
+                </a>
+            </div>
+            
+            
+            <div class="nav-next clearfix">
+                <a title="Redis SCAN 生产环境排障与旧缓存清理实战" href="/2026/01/29/tech/backend/2026-01-29-redis-scan-production-practices/">
+                    <span class="nav-dir">下一篇 <i class="fa fa-angle-right"></i></span>
+                    <span class="nav-title">Redis SCAN 生产环境排障与旧缓存清理实战</span>
+                </a>
+            </div>
+            
+        </nav>
+    
+    
+</article>
+
+        
+
+            </section>
+
+            
+
+        
+
+                </div>
+    </div>
+</div>
+
+<footer>
+    <div id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3 footer-list text-center">
+                    <ul class="kratos-social-icons">
+                        
+                    </ul>
+                    <ul class="kratos-copyright">
+                        <div>
+                            <li>&copy; 2026 MamimiJa Nai 版权所有.</li>
+                            <li>本站已运行<span id="kr-since">Loading...</span></li>
+                        </div>
+                        <div>
+                            <li>自豪地使用 <a href="https://github.com/Candinya/Kratos-Rebirth" target="_blank">Kratos:Rebirth</a> 主题</li>
+                            <li>站点由 Mamimi 用 <i class="fa fa-heart" style="color:#d43f57"></i> 搭建</li>
+                        </div>
+                        <!-- 额外的追加注入项 -->
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="kr-tool text-center">
+            <div class="tool">
+                <!-- 额外的追加注入项 -->
+                
+                
+                    <div class="box search-box" title="站内搜索">
+                        <a href="/search" aria-label="站内搜索">
+                            <span class="fa fa-search"></span>
+                        </a>
+                    </div>
+                
+                <div class="box theme-box" id="theme-toggle" title="切换亮/暗色主题" aria-label="切换亮/暗色主题" role="button" tabindex="0">
+                    <span class="fa fa-adjust"></span>
+                </div>
+            </div>
+            <div id="gotop-box" class="box gotop-box" title="返回顶部" aria-label="返回顶部" role="button" tabindex="0">
+                <svg class="gotop-progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+                    <circle class="gotop-progress-track" cx="22" cy="22" r="19" />
+                    <circle class="gotop-progress-bar" cx="22" cy="22" r="19" />
+                </svg>
+                <span class="fa fa-chevron-up"></span>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
+</div>
+
+
+    <div id="kr-donate-modal" class="kr-modal">
+    <div class="kr-modal-bg" onclick="krCloseDonateModal()"></div>
+    <div class="kr-modal-content">
+        <div class="kr-modal-header">
+            <div class="kr-modal-icon">
+                <i class="fa fa-bitcoin"></i>
+            </div>
+            <div class="kr-modal-title">打赏</div>
+            <button class="kr-modal-close" onclick="krCloseDonateModal()">
+                <i class="fa fa-times-circle"></i>
+            </button>
+        </div>
+        <div class="kr-modal-body">
+            <div class="kr-donate-message">求赞助一块小布丁！( ˘ ³˘)♥</div>
+            <div class="kr-donate-qr" id="kr-donate-qr">
+                
+            </div>
+            <div class="kr-donate-platforms">
+                
+                    
+                        <button class="kr-donate-platform-button" style="color: #00A0E9;" title="支付宝" onclick="krDonateModalShowPlatformQR('https://qr.alipay.com/fkx10074h80wdlc7rkhh73b', '#00A0E9', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g><path fill="none" d="M0 0h24v24H0z"/><path fill="currentColor" d="M21.422 15.358c-3.83-1.153-6.055-1.84-6.678-2.062a12.41 12.41 0 0 0 1.32-3.32H12.8V8.872h4v-.68h-4V6.344h-1.536c-.28 0-.312.248-.312.248v1.592H7.2v.68h3.752v1.104H7.88v.616h6.224a10.972 10.972 0 0 1-.888 2.176c-1.408-.464-2.192-.784-3.912-.944-3.256-.312-4.008 1.48-4.128 2.576C5 16.064 6.48 17.424 8.688 17.424s3.68-1.024 5.08-2.72c1.167.558 3.338 1.525 6.514 2.902A9.99 9.99 0 0 1 12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10a9.983 9.983 0 0 1-.578 3.358zm-12.99 1.01c-2.336 0-2.704-1.48-2.584-2.096.12-.616.8-1.416 2.104-1.416 1.496 0 2.832.384 4.44 1.16-1.136 1.48-2.52 2.352-3.96 2.352z"/></g></svg>
+                        </button>
+                    
+                
+                    
+                        <button class="kr-donate-platform-button" style="color: #07C160;" title="微信" onclick="krDonateModalShowPlatformQR('wxp://f2f0UZPu3nG1PA01tt-I5EDw0wx_G5jA-uDkAw8PuRT9VZtUj-T9s0_Cw7IRYUpTLq7Z', '#07C160', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g><path fill="none" d="M0 0h24v24H0z"/><path fill="currentColor" d="M9.27 14.669a.662.662 0 0 1-.88-.269l-.043-.095-1.818-3.998a.473.473 0 0 1 0-.145.327.327 0 0 1 .335-.328.305.305 0 0 1 .196.066l2.18 1.527a.989.989 0 0 0 .546.167.894.894 0 0 0 .342-.066l10.047-4.5a10.73 10.73 0 0 0-8.171-3.526C6.478 3.502 2 7.232 2 11.87a7.83 7.83 0 0 0 3.46 6.296.662.662 0 0 1 .24.727l-.45 1.701a.945.945 0 0 0-.051.24.327.327 0 0 0 .334.334.414.414 0 0 0 .19-.058l2.18-1.265c.16-.098.343-.151.531-.152.099 0 .197.014.29.043 1.063.3 2.161.452 3.265.45 5.525 0 10.01-3.729 10.01-8.33a7.226 7.226 0 0 0-1.097-3.883L9.35 14.625l-.08.044z"/></g></svg>
+                        </button>
+                    
+                
+            </div>
+        </div>
+    </div>
+</div>
+<script defer src="/js/kr-modal/donate.min.js"></script>
+
+
+
+
+
+<!-- 额外的追加注入项 -->
+
+
+        <script>
+    if (!window.kr) {
+        window.kr = {};
+    }
+    window.kr.notMobile = (!(navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i)));
+    window.kr.siteRoot = "/";
+</script>
+
+
+  <script defer src="/vendors/nprogress@0.2.0/nprogress.js"></script>
+
+
+
+  <script defer src="/vendors/viewerjs@1.11.6/dist/viewer.min.js"></script>
+
+
+<script defer src="/js/kr-core.min.js"></script>
+
+
+  <script defer src="/js/kr-pjax.min.js"></script>
+
+
+<!-- 额外的追加注入项 -->
+
+  <script defer src="/others/reading.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,776 @@
+:root {
+  --kr-theme-text: #172f48;
+  --kr-theme-text-alt: #4a6074;
+  --kr-theme-text-muted: #536e82;
+  --kr-accent: #126c99;
+  --kr-accent-hover: #075477;
+  --kr-accent-soft: rgba(38,133,176,0.1);
+  --kr-accent-secondary: #df8059;
+  --kr-nav-text: #173651;
+  --kr-nav-bg: rgba(250,254,255,0.88);
+  --kr-glass-bg: rgba(253,254,255,0.9);
+  --kr-glass-divider: rgba(41,95,132,0.14);
+  --kr-glass-border: rgba(255,255,255,0.84);
+  --kr-glass-shadow: 0 8px 28px rgba(32,72,115,0.1);
+  --kr-glass-shadow-hover: 0 12px 36px rgba(32,72,115,0.17);
+  --kr-bg-scrim: linear-gradient(180deg, transparent 24%, rgba(216,240,252,0.38) 56%, rgba(211,231,252,0.72));
+  --journal-paper: rgba(253,254,255,0.96);
+  --journal-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --journal-copy: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+html[data-theme="dark"] {
+  --kr-theme-text: #eaf4ff;
+  --kr-theme-text-alt: #bdcee1;
+  --kr-theme-text-muted: #a4bcd0;
+  --kr-accent: #83d4f7;
+  --kr-accent-hover: #b6eaff;
+  --kr-accent-soft: rgba(131,212,247,0.12);
+  --kr-accent-secondary: #ffc69b;
+  --kr-nav-text: #e4f2ff;
+  --kr-nav-bg: rgba(14,32,52,0.9);
+  --kr-glass-bg: rgba(20,38,61,0.87);
+  --kr-glass-divider: rgba(189,225,255,0.15);
+  --kr-glass-border: rgba(193,221,255,0.16);
+  --kr-glass-shadow: 0 8px 32px rgba(7,15,34,0.21);
+  --kr-glass-shadow-hover: 0 14px 40px rgba(5,12,30,0.38);
+  --kr-bg-scrim: linear-gradient(180deg, rgba(12,30,66,0.38), rgba(9,27,57,0.78) 85%);
+  --journal-paper: rgba(18,35,56,0.96);
+}
+html[data-theme="dark"] .kratos-cover.kratos-cover-2 .kr-hero-subtitle-pill {
+  background: none;
+}
+:focus-visible {
+  outline: 3px solid var(--kr-accent);
+  outline-offset: 3px;
+}
+#kratos-desktop-topnav .kr-nav-brand,
+#kratos-mobile-topnav .color-logo a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  font-size: 24px;
+  letter-spacing: 0.01em;
+}
+#kratos-desktop-topnav .kr-nav-brand::before,
+#kratos-mobile-topnav .color-logo a::before {
+  content: "";
+  width: 28px;
+  height: 27px;
+  background: url("/images/theme/plane.svg") center/contain no-repeat;
+  transition: transform 0.25s ease;
+}
+#kratos-desktop-topnav .kr-nav-brand:hover::before,
+#kratos-mobile-topnav .color-logo a:hover::before {
+  transform: translate(3px, -2px);
+}
+#kratos-desktop-topnav .sf-menu > li:last-child > ul.sub-menu {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+#kratos-desktop-topnav .sf-menu > li:last-child:hover:has(> ul.sub-menu)::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 152px;
+  height: 10px;
+}
+#kratos-desktop-topnav .sf-menu > li > a {
+  height: 38px;
+  font-size: 15px;
+  gap: 8px;
+}
+#kratos-desktop-topnav .sf-menu > li.kr-nav-active > a {
+  background: transparent;
+}
+#kratos-desktop-topnav .sf-menu > li.kr-nav-active > a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  width: 22px;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--kr-accent);
+}
+#kratos-mobile-topnav {
+  background: var(--kr-nav-bg);
+}
+#kratos-header #kratos-mobile-topnav .kratos-nav-toggle {
+  top: 6px;
+  right: 10px;
+  height: 44px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+#kratos-header #kratos-mobile-topnav .kratos-nav-toggle i,
+#kratos-header #kratos-mobile-topnav .kratos-nav-toggle i::before,
+#kratos-header #kratos-mobile-topnav .kratos-nav-toggle i::after {
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--kr-nav-text);
+}
+#offcanvas-menu:not(.show) {
+  visibility: hidden;
+}
+.kratos-start.kratos-hero-2 {
+  height: 328px;
+}
+.kratos-cover.kratos-cover-2 {
+  height: 100%;
+}
+.kratos-cover.kratos-cover-2 .kr-hero-scrim {
+  background: radial-gradient(ellipse at 50% 42%, rgba(23,73,107,0.44), transparent 68%);
+}
+.kratos-cover.kratos-cover-2 .desc {
+  margin-top: 36px;
+}
+.kratos-cover.kratos-cover-2 .desc .kr-hero-title {
+  font-size: clamp(48px, 5.9vw, 84px);
+  letter-spacing: 0.015em;
+  text-shadow: 0 3px 12px rgba(19,61,98,0.36);
+}
+.kratos-cover.kratos-cover-2 .desc .kr-hero-subtitle-pill {
+  margin: 10px 2px 0 0;
+  transform: rotate(-3deg);
+}
+.kratos-cover.kratos-cover-2 .desc .kr-hero-subtitle-pill span {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+.kratos-cover.kratos-cover-2 .desc::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  right: -135px;
+  top: -12px;
+  width: 156px;
+  height: 100px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 156 100'%3E%3Cpath fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-dasharray='4 6' d='M5 79C30 98 88 74 69 51C50 28 21 79 80 63Q98 58 119 34'/%3E%3Cpath fill='white' d='M105 24L149 6L137 46L123 33L117 42L116 32L141 12L115 29Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter: drop-shadow(0 2px 4px rgba(21,75,105,0.25));
+}
+.kratos-cover.kratos-cover-2 .kr-hero-scroll-cue {
+  background: rgba(26,81,114,0.28);
+  bottom: 8px;
+}
+body:has(.kratos-page-inner) .kratos-start.kratos-hero-2 {
+  height: 228px;
+}
+body:has(.kratos-page-inner) .kratos-start.kratos-hero-2 .desc {
+  margin-top: 58px;
+}
+body:has(.kratos-page-inner) .kratos-start.kratos-hero-2 .desc .kr-hero-title {
+  font-size: 54px;
+}
+body:has(.kratos-page-inner) .kratos-start.kratos-hero-2 .desc::after {
+  width: 112px;
+  right: -92px;
+}
+body:has(.kratos-page-inner) .kratos-start.kratos-hero-2 .kr-hero-scroll-cue {
+  display: none;
+}
+@media (min-width: 992px) {
+  #main .kr-main-col.col-md-8 {
+    width: 70.5%;
+  }
+  #main #kratos-widget-area {
+    width: 29.5%;
+  }
+}
+.kratos-entry-border:has(.kratos-entry-post-main) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 24px;
+  padding: 18px 24px;
+}
+.kratos-entry-border:has(.kratos-entry-post-main)::before,
+.kratos-entry-border:has(.kratos-entry-post-main)::after {
+  display: none;
+}
+.kratos-entry-border:has(.kratos-entry-post-main):has(.kratos-entry-thumb) {
+  grid-template-columns: 36% minmax(0, 1fr);
+  padding-left: 18px;
+}
+.kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-post-main {
+  display: contents;
+}
+.kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-thumb {
+  grid-row: 1/3;
+  width: auto;
+  height: auto;
+  min-height: 184px;
+  padding: 0;
+  box-shadow: none;
+}
+.kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-thumb a {
+  position: absolute;
+  inset: 0;
+}
+.kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-post-inner {
+  align-self: center;
+}
+.kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-post-meta {
+  align-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 0;
+  background: none;
+  border-radius: 0;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-post-meta .pull-left {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-post-meta .pull-left > a {
+  display: inline;
+}
+.kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-post-meta .pull-right {
+  flex-shrink: 0;
+}
+.kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-post-meta time {
+  margin-right: 10px;
+}
+.kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-post-meta i {
+  margin: 0 4px 0 0;
+  color: var(--kr-theme-text-muted);
+}
+.kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-post-meta .read-more {
+  margin: 0;
+  font-size: 13px;
+}
+.kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-post-meta .read-more i::before {
+  content: "\f178";
+}
+.kratos-entry-border .kratos-entry-post-inner .kratos-entry-header {
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.kratos-entry-border .kratos-entry-post-inner .kratos-entry-header .label-link {
+  background: none;
+  color: var(--kr-accent);
+  padding: 0;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  box-shadow: none;
+}
+.kratos-entry-border .kratos-entry-post-inner .kratos-entry-header .label-link:hover {
+  color: var(--kr-accent-hover) !important;
+  box-shadow: none;
+}
+.kratos-entry-border .kratos-entry-post-inner .kratos-entry-header .label-link + .label-link::before {
+  content: "/";
+  color: var(--kr-theme-text-muted);
+  margin-right: 8px;
+  opacity: 0.6;
+  font-weight: 400;
+}
+.kratos-entry-border .kratos-entry-post-inner .kratos-entry-title {
+  font: 700 23px/1.42 var(--journal-serif);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.kratos-entry-border .kratos-entry-post-inner .kratos-entry-content p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+#kratos-widget-area .widget.widget-kratos-about .about-author {
+  font-size: 25px;
+  margin-top: 6px;
+}
+#kratos-widget-area .widget.widget-kratos-about .textwidget p {
+  font: italic 600 18px/1.4 var(--journal-serif);
+}
+#kratos-widget-area .widget.widget-kratos-about .site-meta > .meta-item {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 5px;
+  padding: 2px 0;
+}
+#kratos-widget-area .widget.widget-kratos-about .site-meta > .meta-item .count {
+  font-size: 20px;
+}
+#kratos-widget-area .widget > .widget-title {
+  font: 700 18px/1.5 var(--journal-serif);
+}
+#kratos-widget-area .widget > .widget-title:not(.no-after)::after {
+  background: var(--kr-accent);
+  width: 30px;
+}
+#kratos-widget-area .widget.widget-kratos-tags .tag-clouds a {
+  border-color: var(--kr-glass-divider);
+  padding: 3px 10px;
+  border-radius: 8px;
+}
+#kratos-blog-post .row > .kr-post-main {
+  width: 100%;
+  max-width: 1010px;
+  float: none;
+  margin-inline: auto;
+}
+#kratos-blog-post .row > .kr-post-main .kratos-page-inner {
+  background: var(--journal-paper);
+}
+.kratos-page-inner .kratos-page-header {
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+}
+.kratos-page-inner .kratos-page-header .kratos-page-title {
+  text-wrap: balance;
+  line-height: 1.5;
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: clamp(25px, 2.4vw, 34px);
+}
+.kratos-page-inner .kratos-page-header .kratos-page-title:only-child {
+  margin-bottom: 0;
+}
+.kratos-page-inner .kratos-page-header .kratos-page-title::after {
+  display: none;
+}
+.kratos-page-inner .kratos-page-header ul.kratos-page-meta {
+  gap: 6px 22px;
+}
+.kratos-page-inner .kratos-page-header ul.kratos-page-meta > li {
+  font-size: 13px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.kratos-page-inner .kratos-page-content.kr-post {
+  font-size: 17px;
+  line-height: 1.95;
+}
+.kratos-page-inner .kratos-page-content.kr-post [itemprop="articleBody"] > p:first-child {
+  font-size: 1.06em;
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+.kratos-page-inner .kratos-page-content.kr-post img {
+  box-shadow: 0 6px 20px rgba(18,42,76,0.09);
+}
+.kratos-page-inner .kratos-page-content.kr-post h2 {
+  font-size: 1.45em;
+  margin-top: 1.8em;
+  padding-left: 18px;
+}
+.kratos-page-inner .kratos-page-content.kr-post h2::before {
+  background: var(--kr-accent);
+  height: 1em;
+  top: 0.45em;
+}
+.kratos-page-inner .kratos-page-content.kr-post h3 {
+  border-bottom: none;
+  font-size: 1.24em;
+}
+.kratos-page-inner .kratos-page-content.kr-post blockquote {
+  border: none;
+  border-left: 3px solid var(--kr-accent);
+  border-radius: 0 12px 12px 0;
+  padding: 12px 26px 12px 20px;
+}
+.kratos-page-inner .kratos-page-content.kr-post .kr-table-wrap {
+  border-color: var(--kr-glass-divider);
+}
+.kratos-page-inner .kratos-page-content.kr-post .kr-table-wrap th,
+.kratos-page-inner .kratos-page-content.kr-post .kr-table-wrap td {
+  line-height: 1.75;
+  font-size: 15px;
+  padding: 12px 16px;
+}
+.kratos-page-inner .kratos-page-content.kr-post :not(pre) > code {
+  border-radius: 5px;
+  padding: 0.06em 0.32em;
+  overflow-wrap: anywhere;
+}
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h2,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h3,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h4,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h5,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h6 {
+  position: relative;
+}
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h2 .headerlink,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h3 .headerlink,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h4 .headerlink,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h5 .headerlink,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h6 .headerlink {
+  position: absolute;
+  left: -1em;
+  text-decoration: none;
+}
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h2 .headerlink::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h3 .headerlink::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h4 .headerlink::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h5 .headerlink::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h6 .headerlink::before {
+  opacity: 0;
+  left: 0;
+}
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h2:hover .headerlink::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h3:hover .headerlink::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h4:hover .headerlink::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h5:hover .headerlink::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h6:hover .headerlink::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h2 .headerlink:focus-visible::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h3 .headerlink:focus-visible::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h4 .headerlink:focus-visible::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h5 .headerlink:focus-visible::before,
+.kratos-hentry.kratos-page-inner .kratos-page-content.kr-post h6 .headerlink:focus-visible::before {
+  opacity: 1;
+}
+.kratos-page-inner .kratos-page-content figure.highlight {
+  background: #20384e;
+  box-shadow: 0 6px 16px rgba(14,35,57,0.11);
+  border: none;
+  overflow: hidden;
+}
+.kratos-page-inner .kratos-page-content figure.highlight .code-lang-badge {
+  background: transparent;
+  color: #c0d6e8;
+  top: 10px;
+  padding: 2px 0;
+}
+.kratos-page-inner .kratos-page-content figure.highlight .copy-code {
+  top: 6px;
+  border-radius: 7px;
+  color: #ecf6ff;
+  opacity: 1;
+}
+.kratos-page-inner .kratos-page-content figure.highlight table {
+  display: block;
+  margin: 40px 0 0;
+}
+.kratos-page-inner .kratos-page-content figure.highlight table td {
+  padding: 0;
+  border: 0;
+  background: #122638;
+}
+.kratos-page-inner .kratos-page-content figure.highlight table td pre {
+  padding-block: 15px;
+  font: 400 14px/1.8 "JetBrains Mono", Consolas, "Noto Sans SC", "Microsoft YaHei", monospace;
+  color: #e5eff8;
+}
+.kratos-page-inner .kratos-page-content figure.highlight table td.gutter pre {
+  color: #94b3c8;
+  background: #172e43;
+}
+.kratos-page-inner .kratos-page-content figure.highlight.text .gutter {
+  display: none;
+}
+.kratos-page-inner .kratos-page-content figure.highlight.text td.code {
+  margin-left: 0;
+}
+.kratos-page-inner .kratos-page-content figure.highlight.text td.code pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-inline: 18px;
+}
+.kratos-page-inner .kratos-page-content figure.highlight.text td.code pre .line {
+  display: inline;
+  padding: 0;
+}
+.kratos-page-content .kr-diagram-card,
+.kratos-page-content .kr-diagram-tabs {
+  border-color: var(--kr-glass-divider);
+  box-shadow: none;
+}
+.kratos-entry-border .kratos-entry-post-inner.kr-search-result {
+  padding: 22px;
+  margin: 0;
+}
+.kratos-page-content.kr-search-input #search-input {
+  min-width: 0;
+}
+.kratos-page-content.kr-search-input .btn.btn-primary {
+  flex-shrink: 0;
+  color: var(--journal-paper);
+}
+.kratos-page-content.kr-search-result {
+  margin: 0;
+}
+.kratos-page-content.kr-search-result .search-demo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.kratos-page-content.kr-search-result .search-demo-tags a {
+  margin: 0;
+  font-size: 15px !important;
+  color: var(--kr-accent) !important;
+}
+.kratos-page-content.kr-search-result .search-demo-tags a:hover {
+  text-decoration-color: currentColor;
+}
+.kratos-page-content:is(.kr-tags,
+.kr-categories) > div,
+.kratos-page-content.kr-archive .archive.post-block {
+  margin-left: 0 !important;
+}
+.kratos-page-inner .kratos-page-content .categories ul {
+  padding-left: 0;
+}
+.kratos-page-inner .kratos-page-content .categories .category-list-child {
+  border-left: 1px solid var(--kr-glass-divider);
+  padding-left: 24px;
+  margin: 0 0 0 22px;
+}
+.kratos-page-inner .kratos-page-content .categories .category-list-item {
+  padding: 0;
+}
+.kratos-page-inner .kratos-page-content .categories .category-list-item .category-list-link {
+  display: block;
+  padding: 9px 12px 9px 38px;
+  margin-left: 0;
+  font-size: 16px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.kratos-page-inner .kratos-page-content .categories .category-list-item .category-list-link::before {
+  content: "\f114";
+  font: 16px/1 FontAwesome;
+  color: var(--kr-accent);
+  background: none;
+  left: 12px;
+  width: auto;
+  height: auto;
+  margin: -8px 0 0;
+}
+.kratos-page-inner .kratos-page-content .categories .category-list-item .category-list-link:hover {
+  background: var(--kr-accent-soft);
+}
+.kratos-page-inner .kratos-page-content .archive-page-counter {
+  text-align: center;
+  font: 400 15px/1.7 var(--journal-copy);
+  color: var(--kr-theme-text-alt);
+  margin-bottom: 24px;
+}
+.kratos-page-inner .kratos-page-content .posts-collapse {
+  margin: 0 0 0 6px;
+}
+.kratos-page-inner .kratos-page-content .posts-collapse .post-header .post-title {
+  font-family: var(--journal-copy);
+  margin-block: 16px;
+}
+.kratos-page-inner .kratos-page-content .posts-collapse .post-header .post-title a {
+  text-decoration: none;
+}
+.kratos-page-inner .kratos-page-content .posts-collapse .archive-year {
+  font-size: 26px;
+}
+.kratos-page-inner .kratos-page-content .arc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kratos-page-inner .kratos-page-content .arc-tags a[rel="tag"] {
+  display: inline-block;
+  margin: 0;
+  border-radius: 8px;
+  padding: 5px 12px;
+  box-shadow: none;
+  font-size: 14px;
+  text-decoration: none;
+  max-width: 100%;
+  white-space: normal;
+}
+@media (max-width: 991px) {
+  .kratos-page-inner .kratos-page-content .kratos-post-inner-toc {
+    margin: 0 0 20px;
+    padding: 0 16px;
+    border: 1px solid var(--kr-glass-divider);
+    background: var(--kr-accent-soft);
+    border-radius: 10px;
+  }
+  .kratos-page-inner .kratos-page-content .kratos-post-inner-toc summary {
+    color: var(--kr-accent);
+    cursor: pointer;
+    font: 600 15px/46px var(--journal-copy);
+    list-style: none;
+  }
+  .kratos-page-inner .kratos-page-content .kratos-post-inner-toc summary::after {
+    content: "\f107";
+    float: right;
+    font: 18px/46px FontAwesome;
+  }
+  .kratos-page-inner .kratos-page-content .kratos-post-inner-toc details[open] > summary::after {
+    transform: rotate(180deg);
+  }
+  .kratos-page-inner .kratos-page-content .kratos-post-inner-toc .toc {
+    margin: 0;
+    padding: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .kratos-page-inner .kratos-page-content .kratos-post-inner-toc .toc .toc-link {
+    display: block;
+    padding: 5px 0;
+    text-decoration: none;
+  }
+}
+#footer {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--kr-glass-bg);
+}
+.kr-tool .tool > .box {
+  right: auto;
+}
+.pagination {
+  flex-wrap: wrap;
+}
+@media (max-width: 767.98px) {
+  #kratos-desktop-topnav {
+    display: none;
+  }
+  .navigation.post-navigation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pagination {
+    gap: 4px;
+  }
+  .pagination a,
+  .pagination span {
+    min-width: 30px;
+    padding-inline: 5px;
+  }
+  .kratos-start.kratos-hero-2 {
+    height: 188px !important;
+  }
+  .kratos-start.kratos-hero-2 .desc {
+    margin-top: 0;
+  }
+  .kratos-start.kratos-hero-2 .desc .kr-hero-title {
+    font-size: clamp(34px, 10vw, 46px);
+  }
+  .kratos-start.kratos-hero-2 .desc::after {
+    right: -34px;
+    top: -31px;
+    width: 66px;
+    height: 54px;
+  }
+  .kratos-start.kratos-hero-2 .desc .kr-hero-subtitle-pill {
+    align-self: center;
+    margin-top: 12px;
+  }
+  .kratos-start.kratos-hero-2 .desc .kr-hero-subtitle-pill span {
+    font-size: 11px;
+  }
+  body:has(.kratos-page-inner) .kratos-start.kratos-hero-2 {
+    height: 144px !important;
+  }
+  body:has(.kratos-page-inner) .kratos-start.kratos-hero-2 .desc {
+    margin-top: 0;
+  }
+  body:has(.kratos-page-inner) .kratos-start.kratos-hero-2 .desc .kr-hero-title {
+    font-size: 34px;
+  }
+  body:has(.kratos-page-inner) .kratos-start.kratos-hero-2 .desc::after {
+    right: -34px;
+    width: 66px;
+  }
+  #kratos-blog-post {
+    padding-top: 0;
+  }
+  .kratos-entry-border:has(.kratos-entry-post-main) {
+    padding: 16px;
+    gap: 14px;
+  }
+  .kratos-entry-border:has(.kratos-entry-post-main):has(.kratos-entry-thumb) {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 16px;
+  }
+  .kratos-entry-border:has(.kratos-entry-post-main) .kratos-entry-thumb {
+    grid-row: auto;
+    aspect-ratio: 16/9;
+    min-height: 0;
+  }
+  .kratos-entry-border .kratos-entry-post-inner .kratos-entry-title {
+    font-size: 21px;
+  }
+  .kr-post-main .kratos-page-inner {
+    padding: 20px 16px;
+  }
+  .kr-post-main .kratos-page-inner .kratos-page-header {
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  .kr-post-main .kratos-page-inner .kratos-page-header .kratos-page-title {
+    font-size: 23px !important;
+  }
+  .kr-post-main .kratos-page-inner .kratos-page-header ul.kratos-page-meta {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 4px 22px;
+  }
+  .kr-post-main .kratos-page-inner .kratos-page-header ul.kratos-page-meta > li {
+    font-size: 12px;
+    text-align: left;
+  }
+  .kr-post-main .kratos-page-inner .kratos-page-content.kr-post {
+    font-size: 16px;
+  }
+  .kr-post-main .kratos-page-inner .kratos-page-content.kr-post h2 {
+    font-size: 1.3em;
+  }
+  .kr-post-main .kratos-page-inner .kratos-page-content.kr-post .kr-table-wrap th,
+  .kr-post-main .kratos-page-inner .kratos-page-content.kr-post .kr-table-wrap td {
+    font-size: 14px;
+    padding: 9px 10px;
+  }
+  .kr-post-main .kratos-page-inner .kratos-page-content.kr-post .kr-diagram-card,
+  .kr-post-main .kratos-page-inner .kratos-page-content.kr-post .kr-diagram-tabs {
+    width: calc(100% + 12px);
+    margin-inline: -6px;
+    padding-inline: 6px;
+  }
+  .kr-post-main .kratos-page-inner .kratos-page-content.kr-post .kr-mermaid-host {
+    padding-inline: 0;
+  }
+  .kratos-hentry.kratos-page-inner .kratos-page-content.kr-post .headerlink {
+    left: -0.8em;
+  }
+  .kr-tool .tool {
+    top: 7px;
+    left: 10px;
+    right: auto;
+    bottom: auto;
+    height: 42px;
+  }
+  .kr-tool .tool .search-box {
+    display: none;
+  }
+  .kr-tool .tool .theme-box {
+    width: 42px;
+    height: 42px;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    color: var(--kr-nav-text);
+  }
+  .kr-tool .box.gotop-box {
+    right: 8px;
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-width: 349px) {
+  .kratos-start.kratos-hero-2 .desc::after {
+    display: none;
+  }
+}

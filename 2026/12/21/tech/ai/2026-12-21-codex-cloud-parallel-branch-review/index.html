@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh">
+    <head>
+  <!-- 元数据 -->
+  <meta charset="utf-8">
+  
+    <link rel="icon" href="/images/theme/plane.svg">
+  
+  
+  <title>桌面端切不到云端时，我怎样让 Codex 并行审查一个分支 | MamimiJa Nai</title>
+  
+    <link rel="canonical" href="https://leahana.github.io/2026/12/21/tech/ai/2026-12-21-codex-cloud-parallel-branch-review/">
+  
+  <meta name="author" content="Mamimi" />
+  <meta http-equiv="Cache-Control" content="no-transform" />
+  <meta http-equiv="Cache-Control" content="no-siteapp" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="robots" content="index,follow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="format-detection" content="telphone=no, email=no" />
+  
+    <meta name="keywords" content="Codex, Git, OpenAI, PowerShell, code-review, multi-agent" />
+  
+  <meta name="description" content="我用两个 SHA 核对 Codex Cloud 的审查范围，再查六组子代理的进度。附代发口令和 PowerShell 命令。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="桌面端切不到云端时，我怎样让 Codex 并行审查一个分支">
+<meta property="og:url" content="https://leahana.github.io/2026/12/21/tech/ai/2026-12-21-codex-cloud-parallel-branch-review/index.html">
+<meta property="og:site_name" content="MamimiJa Nai">
+<meta property="og:description" content="我用两个 SHA 核对 Codex Cloud 的审查范围，再查六组子代理的进度。附代发口令和 PowerShell 命令。">
+<meta property="og:locale">
+<meta property="og:image" content="https://leahana.github.io/2026/12/21/tech/ai/2026-12-21-codex-cloud-parallel-branch-review/cover.webp">
+<meta property="article:published_time" content="2026-12-20T21:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-24T01:03:03.732Z">
+<meta property="article:author" content="Mamimi">
+<meta property="article:tag" content="Codex">
+<meta property="article:tag" content="Git">
+<meta property="article:tag" content="OpenAI">
+<meta property="article:tag" content="PowerShell">
+<meta property="article:tag" content="code-review">
+<meta property="article:tag" content="multi-agent">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leahana.github.io/2026/12/21/tech/ai/2026-12-21-codex-cloud-parallel-branch-review/cover.webp">
+  
+  <!-- JSON-LD 结构化数据 -->
+  
+  
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"桌面端切不到云端时，我怎样让 Codex 并行审查一个分支","description":"我用两个 SHA 核对 Codex Cloud 的审查范围，再查六组子代理的进度。附代发口令和 PowerShell 命令。","image":"https://leahana.github.io/2026/12/21/tech/ai/2026-12-21-codex-cloud-parallel-branch-review/cover.webp","author":{"@type":"Person","name":"Mamimi"},"publisher":{"@type":"Organization","name":"MamimiJa Nai","logo":{"@type":"ImageObject","url":"https://leahana.github.io/images/theme/Mamimi.JPG"}},"datePublished":"2026-12-20T21:30:00.000Z","dateModified":"2026-12-24T01:03:03.732Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://leahana.github.io/2026/12/21/tech/ai/2026-12-21-codex-cloud-parallel-branch-review/"}}
+    </script>
+  
+  <!-- Google Fonts (China Mirror: Cormorant Garamond, Noto Serif SC, Noto Sans SC, Rock Salt & JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Rock+Salt&family=Permanent+Marker&family=JetBrains+Mono:wght@400;500&display=swap">
+  <!-- 关键 CSS 预加载 -->
+  <link rel="preload" href="/css/kr-core.min.css" as="style">
+  <link rel="preload" href="/css/kr-theme/light.min.css" as="style">
+  <link rel="preload" href="/css/kr-theme/dark.min.css" as="style">
+  <!-- 样式表文件 -->
+  <link rel="stylesheet" id="kratos-css" href="/css/kr-core.min.css" media="all">
+  <link rel="stylesheet" id="theme-light-css" href="/css/kr-theme/light.min.css" media="all">
+  <link rel="stylesheet" id="theme-dark-css" href="/css/kr-theme/dark.min.css" media="(prefers-color-scheme: dark)">
+  
+    <link rel="stylesheet"  id="highlight-css" href="/css/highlight/highlight.js/night-eighties.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/css/highlight/highlight.js/night-eighties.min.css"></noscript>
+  
+  <script src="/js/kr-theme.min.js"></script>
+  <!-- Mermaid 图表 Tab 交互与按需渲染 -->
+  <script defer src="/others/mermaid.js"></script>
+  <link rel="stylesheet"  id="fontawe-css" href="/vendors/font-awesome@4.7.0/css/font-awesome.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/font-awesome@4.7.0/css/font-awesome.min.css"></noscript>
+  
+    <link rel="stylesheet"  id="nprogress-css" href="/vendors/nprogress@0.2.0/nprogress.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/nprogress@0.2.0/nprogress.css"></noscript>
+  
+  
+    <link rel="stylesheet"  href="/vendors/viewerjs@1.11.6/dist/viewer.min.css" media="print" onload="this.media='all'" onerror="this.media='all'"><noscript><link rel="stylesheet" href="/vendors/viewerjs@1.11.6/dist/viewer.min.css"></noscript>
+  
+  <!-- 预先加载的JS文件 -->
+  
+    <script src="/vendors/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+  
+  <!-- 自定义站点横幅和背景 -->
+  <style>
+    
+      .kratos-cover.kratos-cover-2 {
+        background-image: url('');
+      }
+      html[data-theme="dark"] .kratos-cover.kratos-cover-2 {
+        background-image: url('');
+      }
+    
+    
+      @media(min-width:768px) {
+        body.custom-background {
+          background-image: url('/images/theme/background.jpg');
+        }
+        html[data-theme="dark"] body.custom-background {
+          background-image: url('/images/theme/background.jpg');
+        }
+      }
+    
+    
+      .widget-kratos-about .photo-background {
+        background-image: url('/images/theme/avatar-bg.jpg');
+      }
+      html[data-theme="dark"] .widget-kratos-about .photo-background {
+        background-image: url('/images/theme/avatar-bg.jpg');
+      }
+    
+  </style>
+
+  <!-- 额外的追加注入项 -->
+  
+    <style>body.custom-background{background-image:url('/images/theme/background.jpg')!important;background-attachment:fixed!important;background-size:cover!important;background-position:center!important;}#kratos-widget-area .widget-kratos-about .photo-background{background-image:url('/images/theme/avatar-bg.jpg')!important;background-size:cover!important;background-position:35% 35%!important;background-repeat:no-repeat!important;}</style>
+<link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="/css/journal.css">
+
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+    <body class="custom-background">
+        <div id="kratos-wrapper">
+    <div id="kr-reading-progress" aria-hidden="true"><div class="kr-reading-progress-bar"></div></div>
+    <div id="kratos-page">
+        <div id="kratos-header">
+            <header id="kratos-desktop-topnav" class="kratos-topnav">
+                <div class="container">
+                    <div class="nav-header">
+                        <a class="kr-nav-brand" href="/">MamimiJa Nai</a>
+                        <nav id="kratos-menu-wrap">
+                            <ul id="kratos-primary-menu" class="sf-menu">
+                                
+                                    <li>
+                                        
+                                            <a href="/">
+                                        
+                                            
+                                                <i class="fa fa-home"></i>
+                                            
+                                            首页
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/archives">
+                                        
+                                            
+                                                <i class="fa fa-archive"></i>
+                                            
+                                            归档
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/categories">
+                                        
+                                            
+                                                <i class="fa fa-folder-open"></i>
+                                            
+                                            分类
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/tags">
+                                        
+                                            
+                                                <i class="fa fa-tags"></i>
+                                            
+                                            标签
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a href="/search">
+                                        
+                                            
+                                                <i class="fa fa-search"></i>
+                                            
+                                            搜索
+                                        </a>
+                                        
+                                    </li>
+                                
+                                    <li>
+                                        
+                                            <a>
+                                        
+                                            
+                                                <i class="fa fa-th-list"></i>
+                                            
+                                            更多
+                                        </a>
+                                        
+                                            <ul class="sub-menu">
+                                                
+                                                    <li>
+                                                        <a href="/knowledge-graph/">
+                                                            
+                                                                <i class="fa fa-share-alt"></i>
+                                                            
+                                                            知识图谱
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li>
+                                                        <a href="/about">
+                                                            
+                                                                <i class="fa fa-user"></i>
+                                                            
+                                                            关于我
+                                                        </a>
+                                                    </li>
+                                                
+                                                    <li>
+                                                        <a href="/links">
+                                                            
+                                                                <i class="fa fa-link"></i>
+                                                            
+                                                            友情链接
+                                                        </a>
+                                                    </li>
+                                                
+                                            </ul>
+                                        
+                                    </li>
+                                
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </header>
+            <header id="kratos-mobile-topnav" class="kratos-topnav">
+                <div class="container">
+                    <div class="color-logo"><a href="/">MamimiJa Nai</a></div>
+                    <div id="kratos-nav-toggle-wrapper" class="nav-toggle">
+                        <a id="kratos-nav-toggle" class="kratos-nav-toggle">
+                            <i></i>
+                        </a>
+                    </div>
+                </div>
+            </header>
+        </div>
+        <div class="kratos-start kratos-hero-2">
+            <!-- <div class="kratos-overlay"></div> -->
+            <div class="kratos-cover kratos-cover-2 text-center">
+                <div class="kr-hero-scrim" aria-hidden="true"></div>
+                <div class="desc desc2 animate-box">
+                    <a class="kr-hero-title-link" href="/">
+                        <h2 class="kr-hero-title">MamimiJa Nai</h2>
+                    </a>
+                    <div class="kr-hero-subtitle-pill">
+                        <span id="kr-hero-subtitle" data-subtitle="Never Knows Best">Never Knows Best</span>
+                    </div>
+                </div>
+                <a class="kr-hero-scroll-cue" href="#kratos-blog-post" aria-label="向下浏览">
+                    <i class="fa fa-angle-down"></i>
+                </a>
+            </div>
+        </div>
+
+        <div id="kratos-blog-post">
+            <div class="container">
+                <div id="main" class="row">
+
+
+        
+
+        
+
+            
+
+            <section class="kr-main-col col-md-12 kr-post-main">
+
+        
+
+            <article itemscope itemtype="https://schema.org/Article">
+    <link itemprop="mainEntityOfPage" href="https://leahana.github.io/2026/12/21/tech/ai/2026-12-21-codex-cloud-parallel-branch-review/">
+    <div class="kratos-hentry kratos-page-inner clearfix">
+        <header class="kratos-page-header">
+            
+                <h1 class="kratos-page-title text-center" itemprop="name headline">桌面端切不到云端时，我怎样让 Codex 并行审查一个分支</h1>
+            
+            <ul class="kratos-page-meta text-center">
+                <li><time datetime="2026-12-20T21:30:00.000Z" itemprop="datePublished"><i class="fa fa-calendar"></i> 2026-12-21</time></li>
+                <li itemprop="author" itemscope itemtype="https://schema.org/Person">
+                    <i class="fa fa-user"></i> 作者 <span itemprop="name">Mamimi</span>
+                </li>
+                
+                    
+                    
+                    <li>
+                        <i class="fa fa-edit"></i> 
+                        
+                            ~7.22K
+                        
+                        字
+                    </li>
+                    <li>
+                        <i class="fa fa-clock-o"></i> 约 18 分钟
+                    </li>
+                
+                
+                
+            </ul>
+        </header>
+        <div class="kratos-page-content kr-post">
+            
+            
+            
+                <div class="kratos-post-inner-toc toc-div-class" >
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8%E6%9C%AC%E5%9C%B0%E5%AF%B9%E8%AF%9D%E9%87%8C%EF%BC%8C%E8%AE%A9-Codex-%E7%9B%B4%E6%8E%A5%E4%BB%A3%E5%8F%91"><span class="toc-number">1.</span> <span class="toc-text">在本地对话里，让 Codex 直接代发</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%88%E7%A1%AE%E8%AE%A4%E4%BA%91%E7%AB%AF%E8%83%BD%E7%9C%8B%E5%88%B0%E4%BB%80%E4%B9%88"><span class="toc-number">1.1.</span> <span class="toc-text">先确认云端能看到什么</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E4%B8%A4%E4%B8%AA-SHA-%E6%89%BE%E5%88%B0%E9%82%A3-25-%E4%B8%AA%E6%96%87%E4%BB%B6"><span class="toc-number">2.</span> <span class="toc-text">用两个 SHA 找到那 25 个文件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%95%99%E5%9C%A8-work-%E4%B8%8A%EF%BC%8C%E6%80%8E%E4%B9%88%E8%AF%BB%E5%8F%A6%E4%B8%80%E4%B8%AA%E5%88%86%E6%94%AF%E7%9A%84%E4%BB%A3%E7%A0%81"><span class="toc-number">2.1.</span> <span class="toc-text">留在 work 上，怎么读另一个分支的代码</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%AA%E5%B7%B1%E7%94%A8-PowerShell-%E5%8F%91%E5%90%8C%E4%B8%80%E4%BB%BD%E4%BB%BB%E5%8A%A1"><span class="toc-number">3.</span> <span class="toc-text">自己用 PowerShell 发同一份任务</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%88%91%E7%BB%99%E4%BA%91%E7%AB%AF%E7%9A%84%E5%AE%8C%E6%95%B4%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="toc-number">3.1.</span> <span class="toc-text">我给云端的完整提示词</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E7%9F%A5%E9%81%93%E5%85%AD%E7%BB%84%E7%9C%9F%E7%9A%84%E5%BC%80%E5%B7%A5%E4%BA%86"><span class="toc-number">4.</span> <span class="toc-text">怎么知道六组真的开工了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%88%91%E4%BC%9A%E6%80%8E%E6%A0%B7%E9%AA%8C%E6%94%B6%E4%B8%80%E6%9D%A1%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81"><span class="toc-number">5.</span> <span class="toc-text">我会怎样验收一条审查意见</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E7%BB%84%E5%AE%A1%E5%AE%8C%EF%BC%8C%E6%88%91%E5%85%88%E6%9F%A5%E4%BA%86%E9%82%A3%E5%8D%8A%E6%8B%8D%E5%88%B0%E5%BA%95%E4%B8%A2%E5%9C%A8%E5%93%AA%E5%84%BF"><span class="toc-number">6.</span> <span class="toc-text">六组审完，我先查了那半拍到底丢在哪儿</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%A3%9E%E9%94%AF%E4%BA%AE%E4%BA%86-1-193-%E7%A7%92%EF%BC%8C%E8%A7%92%E8%89%B2%E7%A9%BA%E7%AD%89%E4%BA%86%E5%A4%9A%E4%B9%85"><span class="toc-number">6.1.</span> <span class="toc-text">飞锯亮了 1.193 秒，角色空等了多久</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%A4%E4%B8%AA%E7%A9%BA%E4%BD%8D%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A1%9E%E4%B8%8D%E4%B8%8B%E4%B8%A4%E4%B8%AA%E5%8A%A8%E4%BD%9C"><span class="toc-number">6.2.</span> <span class="toc-text">两个空位为什么塞不下两个动作</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8A%A5%E5%91%8A%E9%87%8C%E5%93%AA%E4%BA%9B%E7%BB%93%E8%AE%BA%E8%83%BD%E7%9B%B4%E6%8E%A5%E7%94%A8"><span class="toc-number">6.3.</span> <span class="toc-text">报告里哪些结论能直接用</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95"><span class="toc-number">7.</span> <span class="toc-text">更新记录</span></a></li></ol>
+                </div>
+            
+            <hr />
+            <div itemprop="articleBody"><p>我让 Codex Cloud 审一个改了 25 个文件的分支。云端打开仓库，停在 <code>work</code> 上，提交号跟 <code>main</code> 一模一样。<strong>它在审哪一版？</strong></p>
+<span id="more"></span>
+
+<img src="/2026/12/21/tech/ai/2026-12-21-codex-cloud-parallel-branch-review/cover.webp" class="" title="深夜的分支图" alt="戴眼镜的程序员在夜里查看屏幕上发光的分支图">
+
+<p>那天我在 Windows 上用 Codex，网络不太稳，桌面端一直切不到云端。本地对话还通着，我就请它把审查发到云端，找几个子代理分头看，先别改代码。</p>
+<p>等云端报回两个提交号，我才放心。它没切分支，照样找到了那 25 个文件。</p>
+<p>还有件事让我犯嘀咕。我请它分了六组，怎么打开 <code>/subagents</code>，只看得到主会话？</p>
+<h2 id="在本地对话里，让-Codex-直接代发"><a href="#在本地对话里，让-Codex-直接代发" class="headerlink" title="在本地对话里，让 Codex 直接代发"></a>在本地对话里，让 Codex 直接代发</h2><p>我把「直接发到云端」放在第一句。要是说「帮我写个审查任务」，拿到提示词，这轮对话可能就结束了。</p>
+<p>复制这段口令时，两个 SHA 都填完整的提交号。手头没有的话，可以请本地 Codex 先按下一节的方法查。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">请直接把 &lt;OWNER&gt;/&lt;REPO&gt; 的 &lt;BRANCH&gt; 分支审查发给 Codex Cloud，只发一次。</span><br><span class="line">先确认已保存的云端环境可运行，核对关联仓库、默认分支和远端提交，无法确认就停下告诉我。</span><br><span class="line">范围从 &lt;BASE_SHA&gt; 到 &lt;HEAD_SHA&gt;。请云端先报实际范围，再开六个独立子代理并行只读审查。</span><br><span class="line">本地和云端都别改代码、提交、推送、开 PR、合并或部署。</span><br><span class="line">发出后请给我 thread_id，跟进每组实际启动情况、分工和验证限制。</span><br></pre></td></tr></table></figure>
+
+<p>桌面端代发和自己敲命令，选一条路就够了。两边都发一遍，就得跟进两份审查。</p>
+<div class="kr-diagram-card">
+  <div class="kr-diagram-tabs-header">
+    <div class="kr-diagram-tablist">
+      <span class="kr-diagram-badge">📐 流程图</span>
+    </div>
+    <div class="kr-diagram-actions">
+      <button type="button" class="kr-diagram-zoom" title="放大查看流程图">放大</button>
+      <button type="button" class="kr-diagram-copy" title="复制 Mermaid 源码">复制源码</button>
+    </div>
+  </div>
+  <div class="kr-mermaid-host" data-auto-render="true" data-mermaid-src="flowchart TD&#10;    chat([&quot;桌面端代发&quot;]) --&gt; cloud[&quot;云端核对仓库和两个 SHA&quot;]&#10;    cli([&quot;PowerShell 直发&quot;]) --&gt; cloud&#10;    cloud --&gt;|范围一致| review[&quot;六组并行只读审查&quot;]&#10;    cloud --&gt;|不一致| stop[&quot;暂停并报告差异&quot;]&#10;    review --&gt; lead[&quot;主代理复核、去重&quot;]&#10;    style chat fill:#e3f2fd&#10;    style cli fill:#e3f2fd&#10;    style cloud fill:#f3e5f5&#10;    style stop fill:#fff3e0&#10;    style lead fill:#c8e6c9"><div class="kr-mermaid-status">流程图加载中...</div></div>
+</div>
+
+<h3 id="先确认云端能看到什么"><a href="#先确认云端能看到什么" class="headerlink" title="先确认云端能看到什么"></a>先确认云端能看到什么</h3><p>我先让桌面 Codex 查了一下已保存的云端环境。如果你的本地对话也能查，可以单独问一句。</p>
+<blockquote>
+<p>请列出当前账户可用的已保存云端环境、各自的环境 ID、关联仓库、默认分支和可运行状态。先不要发任务。</p>
+</blockquote>
+<p>我选的环境能运行，关联的仓库也对，默认分支是 <code>main</code>。后面有两个 ID 要用在不同的地方。</p>
+<table>
+<thead>
+<tr>
+<th align="left">什么时候用</th>
+<th align="left">填哪个 ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">发任务时的 <code>--env</code></td>
+<td align="left">已保存的云端环境 ID，项目 ID 和仓库 ID 都不能用</td>
+</tr>
+<tr>
+<td align="left">恢复对话时的 <code>resume</code></td>
+<td align="left">云端创建会话后返回的 <code>thread_id</code></td>
+</tr>
+</tbody></table>
+<p>派发前，我会确认自己有权把仓库交给云端审查，目标提交也已经推到远端。</p>
+<p>云端看不到我还没推的改动、Git 忽略的本地文件，也不能沿用我浏览器里的登录状态。需要补充背景时，我只发脱敏后的必要信息。</p>
+<h2 id="用两个-SHA-找到那-25-个文件"><a href="#用两个-SHA-找到那-25-个文件" class="headerlink" title="用两个 SHA 找到那 25 个文件"></a>用两个 SHA 找到那 25 个文件</h2><p>假设远端叫 <code>origin</code>，基准分支叫 <code>main</code>。在仓库里打开 PowerShell，把 <code>&lt;BRANCH&gt;</code> 换成分支名，不加 <code>origin/</code>。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">git <span class="literal">--no-optional-locks</span> status <span class="literal">--short</span> <span class="literal">--branch</span></span><br><span class="line">git <span class="built_in">ls</span><span class="literal">-remote</span> <span class="literal">--exit-code</span> origin <span class="string">&#x27;refs/heads/main&#x27;</span></span><br><span class="line">git <span class="built_in">ls</span><span class="literal">-remote</span> <span class="literal">--exit-code</span> origin <span class="string">&#x27;refs/heads/&lt;BRANCH&gt;&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>第一条看本地分支和未提交的改动。后两条用 <a target="_blank" rel="noopener" href="https://git-scm.com/docs/git-ls-remote">git ls-remote</a> 查询远端，每行左边是该分支最新提交的完整 SHA。</p>
+<p>本地正好在目标分支上，就用 <code>git rev-parse HEAD</code> 对一遍。查不到远端分支，或者要审的提交还没推上去，我就先不发。</p>
+<p>目标分支的 SHA 填进 <code>&lt;HEAD_SHA&gt;</code>。至于 <code>&lt;BASE_SHA&gt;</code>，得看这次想审什么。</p>
+<ul>
+<li>比较两个分支此刻的快照，就填 <code>main</code> 的 SHA。</li>
+<li><code>main</code> 也往前走了，只想看目标分支分叉后的改动，就用 <a target="_blank" rel="noopener" href="https://git-scm.com/docs/git-merge-base">git merge-base</a> 找到共同基点，填那个提交的 SHA。</li>
+</ul>
+<p>本地已有这段历史时，我会再跑下面几条，记下提交数和文件清单。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$base</span> = <span class="string">&#x27;&lt;BASE_SHA&gt;&#x27;</span></span><br><span class="line"><span class="variable">$target</span> = <span class="string">&#x27;&lt;HEAD_SHA&gt;&#x27;</span></span><br><span class="line">git rev<span class="literal">-list</span> <span class="literal">--count</span> <span class="string">&quot;<span class="variable">$base</span>..<span class="variable">$target</span>&quot;</span></span><br><span class="line">git <span class="built_in">diff</span> <span class="literal">--shortstat</span> <span class="variable">$base</span> <span class="variable">$target</span></span><br><span class="line">git <span class="built_in">diff</span> <span class="literal">--name-status</span> <span class="variable">$base</span> <span class="variable">$target</span></span><br></pre></td></tr></table></figure>
+
+<p>这次是 <strong>7 个提交，25 个文件</strong>。云端报回范围时，我先核对两个完整 SHA，再对提交数和文件名。分支后来就算又进了新提交，我也知道这次审到了哪里。</p>
+<h3 id="留在-work-上，怎么读另一个分支的代码"><a href="#留在-work-上，怎么读另一个分支的代码" class="headerlink" title="留在 work 上，怎么读另一个分支的代码"></a>留在 <code>work</code> 上，怎么读另一个分支的代码</h3><p>单独跑 <code>git diff</code> 只看尚未暂存的改动。工作区干干净净，输出自然也是空的。</p>
+<p>带上两个提交号，<a target="_blank" rel="noopener" href="https://git-scm.com/docs/git-diff"><code>git diff &lt;base&gt; &lt;head&gt;</code></a> 比较的就是两个版本的代码。</p>
+<p>云端当时就停在 <code>work</code>。它在已有权限内从远端取回了目标提交对象，直接按 SHA 查差异，再从目标树里读文件，顺着调用链往下找。</p>
+<p>连目录里的审查规则也得读目标版本。想复查某一行，我在本地也能这样读。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git show <span class="string">&quot;<span class="variable">$</span>&#123;target&#125;:&lt;PATH&gt;&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>把 <code>&lt;PATH&gt;</code> 换成相对于仓库根目录的文件路径。这里用的是上一步的 <code>$target</code>。换成 <code>HEAD</code>，在当时的云端就又读回了 <code>main</code> 那一版。</p>
+<h2 id="自己用-PowerShell-发同一份任务"><a href="#自己用-PowerShell-发同一份任务" class="headerlink" title="自己用 PowerShell 发同一份任务"></a>自己用 PowerShell 发同一份任务</h2><p>我用的是 <strong>PowerShell 7 和 Codex CLI 0.179.0</strong>。桌面端已经代发过，往下看验收那节就行。</p>
+<p>我先检查版本和登录状态，再看本机帮助里有没有 <code>--cloud</code> 和 <code>--env</code>。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">codex <span class="literal">--version</span></span><br><span class="line">codex login status</span><br><span class="line">codex exec <span class="literal">--help</span></span><br></pre></td></tr></table></figure>
+
+<p>旧写法 <code>codex cloud</code> 在我这里报 <code>unrecognized subcommand</code>。<a target="_blank" rel="noopener" href="https://github.com/openai/codex/releases/tag/rust-v0.175.0">官方更新记录</a> 说旧命令已移除。</p>
+<p>换成 <code>codex exec --cloud</code>，还有两个参数我一加就报错。</p>
+<table>
+<thead>
+<tr>
+<th align="left">我加的参数</th>
+<th align="left">在 0.179.0 上遇到的限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>--subagents</code></td>
+<td align="left">只适用于新开的本地 <code>exec</code> 任务，和 <code>--cloud</code> 一起用会被拒绝</td>
+</tr>
+<tr>
+<td align="left"><code>--sandbox read-only</code></td>
+<td align="left">云端不接受这个本地沙箱选项</td>
+</tr>
+</tbody></table>
+<p>最后，我把分支名、分工和只读要求都写进了任务正文。这条命令没传分支参数，我也没改环境配置。</p>
+<blockquote>
+<p><strong>提示词不能隔离权限。</strong> 云端能执行哪些操作，还得看环境授权。需要强制只读时，先确认环境本身限制了写入。</p>
+</blockquote>
+<h3 id="我给云端的完整提示词"><a href="#我给云端的完整提示词" class="headerlink" title="我给云端的完整提示词"></a>我给云端的完整提示词</h3><p>我用一个有技能和场景切换的项目举例。换好仓库、分支、两个完整 SHA 和末行的环境 ID，再把六组分工改成自己项目里最担心的几件事，就可以整段运行。</p>
+<p>走桌面端代发的话，取 <code>@&#39;</code> 和 <code>&#39;@</code> 之间的正文，附在前面的短口令后，一起发给本地 Codex。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">@&#x27;</span></span><br><span class="line"><span class="string">请对 &lt;OWNER&gt;/&lt;REPO&gt; 的 &lt;BRANCH&gt; 分支做一次只读代码审查。</span></span><br><span class="line"><span class="string">base = &lt;BASE_SHA&gt;</span></span><br><span class="line"><span class="string">head = &lt;HEAD_SHA&gt;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">先核实仓库和远端分支。报告当前分支、当前 HEAD、实际比较的两个完整 SHA、</span></span><br><span class="line"><span class="string">base..head 提交数、git diff base head 的文件数和清单。报完范围再开始审查。</span></span><br><span class="line"><span class="string">这里的 base 和 head 指上面给出的提交，别用当前工作区代替。</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">只允许在已有权限内从指定仓库读取必要的 Git 对象，不切换分支，不改环境配置。</span></span><br><span class="line"><span class="string">仓库不符、目标分支已偏离给定 head、读取失败或浅克隆导致历史不全时，</span></span><br><span class="line"><span class="string">请停下并报告缺什么。不要改审默认分支，也不要自行更新范围。</span></span><br><span class="line"><span class="string">保持工作树原样。禁止改代码、写报告文件、提交、推送、开 PR、合并和部署。</span></span><br><span class="line"><span class="string">把这些限制和两个完整 SHA 一起交给每个子代理。</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">请启动六个独立子代理并行审查，回报实际启动数量、分工和状态。未启动的组单列。</span></span><br><span class="line"><span class="string">各组按 head 读取适用的仓库规则，用 git diff 和 git show 对照改动前后的调用链。</span></span><br><span class="line"><span class="string">1. 宿主边界。宿主卸载或回调晚到时，谁还会访问已释放的对象？</span></span><br><span class="line"><span class="string">2. 规范与性能。对照目录规则，检查高频路径有没有新增分配或阻塞调用。</span></span><br><span class="line"><span class="string">3. 核心时序。追踪一次请求从入队到完成，检查取消和完成同时到达的情形。</span></span><br><span class="line"><span class="string">4. 技能冲突。两个技能同一帧争用同一资源时，谁胜出？落选者还会扣资源吗？</span></span><br><span class="line"><span class="string">5. 资源与转场。切换场景后旧回调才返回，会不会清掉新场景的状态？</span></span><br><span class="line"><span class="string">6. 回归测试。找出覆盖上述边界的断言，给出缺失用例的最小输入和预期结果。</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">只在确认运行的是 head 且不会写入时才允许执行测试。否则只做静态审查。</span></span><br><span class="line"><span class="string">列出实际执行的命令、对应版本和结果。缺工具、访问受限或没跑的测试另列原因。</span></span><br><span class="line"><span class="string">证据分为已复现、静态可证、待验证。只有在目标版本实际触发才算已复现。</span></span><br><span class="line"><span class="string">每项写明目标文件和行号、触发条件、实际与预期行为、影响、建议和未验证项。</span></span><br><span class="line"><span class="string">请主代理逐条复核、合并重复项。意见相反时列出各自依据和能区分它们的用例。</span></span><br><span class="line"><span class="string">按影响排序，最后列出未覆盖范围。没有足够证据时保留疑问，不要凑问题数。</span></span><br><span class="line"><span class="string">&#x27;@</span> | codex exec <span class="literal">--cloud</span> <span class="literal">--env</span> <span class="string">&#x27;&lt;ENV_ID&gt;&#x27;</span> <span class="literal">--json</span> -</span><br></pre></td></tr></table></figure>
+
+<p>PowerShell 的单引号 here-string 从独占一行的 <code>@&#39;</code> 开始，下一行才放任务。结尾的 <code>&#39;@</code> 要从第一列写起。</p>
+<p>正文里的变量不会自动展开，占位符要自己替换。末尾的 <code>-</code> 也留着，它让 <code>codex exec</code> 从标准输入读入整段提示词。</p>
+<h2 id="怎么知道六组真的开工了"><a href="#怎么知道六组真的开工了" class="headerlink" title="怎么知道六组真的开工了"></a>怎么知道六组真的开工了</h2><p>我先看 <code>--json</code> 输出的前几行。它用 JSONL 格式，每行记录一个事件，<a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/non-interactive-mode">非交互模式文档</a> 里有示例。</p>
+<table>
+<thead>
+<tr>
+<th align="left">看到什么</th>
+<th align="left">我能确认什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>thread.started</code></td>
+<td align="left">会话已创建，记下这一行的 <code>thread_id</code></td>
+</tr>
+<tr>
+<td align="left"><code>turn.started</code></td>
+<td align="left">这一轮开始了，子代理数量还不知道</td>
+</tr>
+<tr>
+<td align="left">云端回报两个 SHA、提交数和文件清单</td>
+<td align="left">和本地逐项核对，确认审查范围</td>
+</tr>
+<tr>
+<td align="left">主代理逐组回报状态和在查的调用链</td>
+<td align="left">核对实际启动了几组，各自在看什么</td>
+</tr>
+</tbody></table>
+<p>网络超时时，只要拿到了 <code>thread_id</code>，我就先恢复原会话查进度，免得把同一份任务发两遍。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">codex resume <span class="literal">--cloud</span> <span class="string">&#x27;&lt;THREAD_ID&gt;&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>恢复后输入 <code>/status</code>。这次我看到 <code>Server</code> 是 <code>Cloud</code>，主模型是 <code>GPT-6.3-Astra</code>，推理强度是 <code>xhigh</code>。</p>
+<p>接着输入 <code>/subagents</code>，屏幕上却只有主会话。那六组到底开了没有？我留在原会话里，让云端主代理再查一遍。</p>
+<blockquote>
+<p>请核实刚才实际启动的子代理，逐组列出分工、当前状态和已检查的文件。<br>能查到每组的模型和推理强度就列出来，只知道继承或默认的请注明。</p>
+</blockquote>
+<p>云端主代理核实了六组都在运行。子代理的模型只报了「继承」，推理强度只报了「默认」。我没逐个看到实际值，能确认 <code>xhigh</code> 的只有主代理。</p>
+<p>按<a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/agent-configuration/subagents">官方子代理说明</a>，没有单独配置模型和推理强度时，子代理通常继承父代理的两项设置。</p>
+<p>显式指定、<code>[agents]</code> 默认设置和自定义角色都可能改变结果。比如只指定了另一个模型，没指定也没配置强度，就会用那个模型自己的默认强度。</p>
+<p>看到「默认」，我就照原样记下来。单凭这两个字推不出 <code>medium</code>。</p>
+<h2 id="我会怎样验收一条审查意见"><a href="#我会怎样验收一条审查意见" class="headerlink" title="我会怎样验收一条审查意见"></a>我会怎样验收一条审查意见</h2><p>假设第四组报了一条「可能重复扣费」。角色有 10 点能量，两个技能各消耗 3 点，同一帧只能放一个。现在两个技能同时满足条件，最后只放出了一个。</p>
+<p>光数释放次数，测试就通过了。我还想知道<strong>这帧结束时剩了几点能量</strong>。</p>
+<p>假设这帧没有其他消耗，也不恢复能量，正常应该剩 7 点。要是落选的技能也扣了 3 点，没退回来，就只剩 4 点。</p>
+<p>我会用 <code>git show</code> 打开报告标的那一版文件，顺着行号往下找。选出胜者之前就扣了能量吗？落选后有没有退还？</p>
+<div class="kr-diagram-card">
+  <div class="kr-diagram-tabs-header">
+    <div class="kr-diagram-tablist">
+      <span class="kr-diagram-badge">📐 流程图</span>
+    </div>
+    <div class="kr-diagram-actions">
+      <button type="button" class="kr-diagram-zoom" title="放大查看流程图">放大</button>
+      <button type="button" class="kr-diagram-copy" title="复制 Mermaid 源码">复制源码</button>
+    </div>
+  </div>
+  <div class="kr-mermaid-host" data-auto-render="true" data-mermaid-src="flowchart TD&#10;    issue[&quot;怀疑多扣了 3 点能量&quot;] --&gt; code[&quot;查扣费和返还路径&quot;]&#10;    issue --&gt; test[&quot;在目标版本实测&quot;]&#10;    code --&gt;|缺少证据| check([&quot;待验证&quot;])&#10;    code --&gt;|多扣未退| proof([&quot;静态可证&quot;])&#10;    test --&gt;|只剩 4 点| hit([&quot;已复现&quot;])&#10;    style issue fill:#f3e5f5&#10;    style check fill:#fff3e0&#10;    style proof fill:#e0f2f1&#10;    style hit fill:#ffcdd2"><div class="kr-mermaid-status">流程图加载中...</div></div>
+</div>
+
+<p>哪怕调用链查得再清楚，我也只会写「静态可证」。得在目标版本上跑出只剩 4 点的结果，才能写「已复现」。</p>
+<h2 id="六组审完，我先查了那半拍到底丢在哪儿"><a href="#六组审完，我先查了那半拍到底丢在哪儿" class="headerlink" title="六组审完，我先查了那半拍到底丢在哪儿"></a>六组审完，我先查了那半拍到底丢在哪儿</h2><p>六组完成审查，主代理复核后，报告里有 11 项 P1、9 项 P2 和几条维护建议。没有足够证据认定最高等级的 P0。<br>报告建议<strong>保留主体设计，暂缓合并</strong>。我挑出两条 P1，顺着时间线重新算了一遍。</p>
+<p>我在游戏里看到飞锯亮了，过了一秒多才用出来，觉得白白等了半拍。这是我提给云端的原始问题。</p>
+<h3 id="飞锯亮了-1-193-秒，角色空等了多久"><a href="#飞锯亮了-1-193-秒，角色空等了多久" class="headerlink" title="飞锯亮了 1.193 秒，角色空等了多久"></a>飞锯亮了 1.193 秒，角色空等了多久</h3><p>钻头和飞锯共用一个 2.5 秒的公共冷却，下面简称 GCD。用掉钻头，哪怕飞锯已经转好，也得等这一拍走完。以当时记录的那一帧为零点，时间线是这样的。</p>
+<table>
+<thead>
+<tr>
+<th align="left">相对时刻</th>
+<th align="left">发生了什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">+402 毫秒</td>
+<td align="left">钻头恢复第一层</td>
+</tr>
+<tr>
+<td align="left">+442 毫秒</td>
+<td align="left">这一拍可以用钻头</td>
+</tr>
+<tr>
+<td align="left">+1752 毫秒</td>
+<td align="left">飞锯自身冷却结束</td>
+</tr>
+<tr>
+<td align="left">+2942 毫秒</td>
+<td align="left">钻头触发的 2500 毫秒 GCD 走完</td>
+</tr>
+<tr>
+<td align="left">+2945 毫秒</td>
+<td align="left">按两次起手相隔 2503 毫秒推算，飞锯出手</td>
+</tr>
+</tbody></table>
+<p>从飞锯亮起到出手，确实隔了 <strong>1193 毫秒</strong>。其中 1190 毫秒还在转 GCD。多出来的 3 毫秒，撑不起「空转了半拍」这个判断。</p>
+<p>这组记录里，飞锯没错过能出手的那一拍。至于整场有没有少打一次，还得往前查上一轮怎么排，往后看到战斗结束。</p>
+<p>报告里的另一组输入（P1-09）更有意思。GCD 还剩 400 毫秒，飞锯还剩 1710 毫秒，空气锚还剩 3200 毫秒。<br>强化下一击的整备还有 4000 毫秒。钻头不可用，普通连击可用。</p>
+<p>策略为了把整备留给工具技能，会往后看四秒。它先挑中了较晚才好的空气锚，允许先打普通连击的飞锯特例就没生效。<br>按这条路径推演，角色从第 400 毫秒就能行动，却可能等到第 1710 毫秒，空出 <strong>1310 毫秒</strong>。</p>
+<p>两组输入都有一秒多的等待，起点不同。现在我会让审查者分别报出技能转好后的等待、错过的出手机会、GCD 空转和整场少用的次数。<br>第二组是值得补进测试的反例，云端还没跑过它。</p>
+<h3 id="两个空位为什么塞不下两个动作"><a href="#两个空位为什么塞不下两个动作" class="headerlink" title="两个空位为什么塞不下两个动作"></a>两个空位为什么塞不下两个动作</h3><p>另一条意见（P1-03）得把资源规划和调度器放在一起看。野火开启后有十秒时间累积命中次数，策略希望把这十秒用足。</p>
+<p>假设战斗还剩 10.7 秒，野火和超荷都能用。电量已经满了，下一击还会回电。<br>这一拍有两个插入能力技的位置，能先召唤人偶消耗电量，再开野火吗？</p>
+<p>资源规划只算了召唤后的 600 毫秒动作锁。在这组输入下，调度器要等到 GCD 剩余时间降到 1 秒才放行第二个动作。</p>
+<table>
+<thead>
+<tr>
+<th align="left">相对时刻</th>
+<th align="left">GCD 剩余</th>
+<th align="left">战斗剩余</th>
+<th align="left">此时能做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">0 毫秒</td>
+<td align="left">1.8 秒</td>
+<td align="left">10.7 秒</td>
+<td align="left">第一格可选野火或人偶</td>
+</tr>
+<tr>
+<td align="left">600 毫秒</td>
+<td align="left">1.2 秒</td>
+<td align="left">10.1 秒</td>
+<td align="left">动作锁结束，第二格还没开</td>
+</tr>
+<tr>
+<td align="left">800 毫秒</td>
+<td align="left">1.0 秒</td>
+<td align="left">9.9 秒</td>
+<td align="left">第二格开放，已留不出完整的 10 秒</td>
+</tr>
+</tbody></table>
+<p>为保住最后一轮，报告建议先野火再超荷，接受最多 10 点电量溢出。只测第一帧选了谁，抓不到这 200 毫秒的落差。</p>
+<p>我会把战斗剩余时间分别设为 10799 和 10800 毫秒。其他条件不变，假设第二格一开就能出手，前一组还剩 9999 毫秒，后一组刚好够十秒。<br>测试要逐帧推进到结束，检查最后一轮野火和超荷的实际顺序。</p>
+<h3 id="报告里哪些结论能直接用"><a href="#报告里哪些结论能直接用" class="headerlink" title="报告里哪些结论能直接用"></a>报告里哪些结论能直接用</h3><ul>
+<li><strong>职责归属。</strong> 25 个文件里，宿主只动了 4 个职业定义文件。动作登记和模拟行为有理由留在宿主，何时召唤仍由插件决定。报告支持保留这部分改动。</li>
+<li><strong>版本兼容。</strong> 新插件读取了旧宿主没有的字段。缺少字段能从代码查清，是否影响加载和后续动作，还得用旧宿主配新插件验证。</li>
+<li><strong>测试口径。</strong> 以前模拟得出的平均 6.00 发，统计的是十秒内的战技动作数，最多记六次。<br>中途切了目标，数字仍能满分。要证明六发都打中原目标，还得逐次对上伤害事件、目标和生效时间。</li>
+</ul>
+<p>拿到长报告后，我会回到原会话追加这段话，方便把最影响合并的几项变成回归测试。</p>
+<blockquote>
+<p>每项给我一组最小触发输入，再给一组只改一个条件就不触发的对照。<br>标出两组第一次做出不同决定的时刻，列出实际执行过的命令和对应提交。<br>哪些结论能由代码证明，哪些仍要跑测试或采实战数据？没有跑过的请直说。</p>
+</blockquote>
+<p>云端核过提交信息，重算了两个版本的职业定义指纹，也复核了上面的时间差。缺少 Windows 开发依赖和游戏环境，<br>编译、专项测试、整套发布检查和原始日志回放都没有执行。</p>
+<p>这次云端缺 PowerShell 和 .NET，访问参考站点又收到了 HTTP 403。我能确认六组都在做静态审查。以前在本地跑过的测试，仍然只算本地记录。</p>
+<p>回到开头那个 <code>work</code>。用两个 SHA 能读到那 25 个文件，工作目录里的代码却还停在 <code>main</code>。在那儿直接跑测试，即使全绿，测的又是哪一版？</p>
+<hr>
+<h2 id="更新记录"><a href="#更新记录" class="headerlink" title="更新记录"></a>更新记录</h2><table>
+<thead>
+<tr>
+<th align="left">版本</th>
+<th align="left">日期</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">v1.0</td>
+<td align="left">2026-12-21</td>
+<td align="left">初始版本，记录云端代发、分支核对和并行审查验收</td>
+</tr>
+<tr>
+<td align="left">v1.1</td>
+<td align="left">2026-12-21</td>
+<td align="left">补充封面、任务派发图与审查证据分级示例</td>
+</tr>
+<tr>
+<td align="left">v1.2</td>
+<td align="left">2026-12-21</td>
+<td align="left">补充飞锯等待、野火时序与版本兼容的审查实例及追问模板</td>
+</tr>
+</tbody></table>
+</div>
+        </div>
+        
+        <footer class="kratos-entry-footer clearfix">
+            
+            
+            
+                <div class="post-actions text-center clearfix" id="post-actions">
+                
+                    <a class="donate" href="javascript:;" onclick="krOpenDonateModal()"><i class="fa fa-bitcoin"></i> 打赏</a>
+                
+                
+                </div>
+            
+            <div class="footer-tag clearfix">
+                <div class="pull-left">
+                <i class="fa fa-tags"></i>
+                    <a class="tag-none-link" href="/tags/Codex/" rel="tag">Codex</a>, <a class="tag-none-link" href="/tags/Git/" rel="tag">Git</a>, <a class="tag-none-link" href="/tags/OpenAI/" rel="tag">OpenAI</a>, <a class="tag-none-link" href="/tags/PowerShell/" rel="tag">PowerShell</a>, <a class="tag-none-link" href="/tags/code-review/" rel="tag">code-review</a>, <a class="tag-none-link" href="/tags/multi-agent/" rel="tag">multi-agent</a>
+                </div>
+                <div class="pull-date">
+                    <time datetime="2026-12-24T01:03:03.732Z" itemprop="dateModified">最后编辑：2026-12-24</time>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    
+        <div class="kr-floating-toc-wrap">
+            <button type="button" id="kr-toc-toggle" class="kr-floating-toc-btn" title="文章目录" aria-label="展开或收起文章目录" aria-expanded="false" aria-controls="krw-toc">
+                <span class="fa fa-list-ul"></span>
+            </button>
+            <aside id="krw-toc" class="kr-floating-toc widget widget-kratos-toc clearfix toc-div-class" aria-hidden="true">
+                <h4 class="widget-title no-after">
+                    <i class="fa fa-compass"></i>
+                    文章目录
+                    <button type="button" class="kr-floating-toc-close" aria-label="关闭目录"><i class="fa fa-times"></i></button>
+                    <span class="toc-progress-bar" role="progressbar" aria-label="阅读进度："></span>
+                </h4>
+                <div class="textwidget">
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8%E6%9C%AC%E5%9C%B0%E5%AF%B9%E8%AF%9D%E9%87%8C%EF%BC%8C%E8%AE%A9-Codex-%E7%9B%B4%E6%8E%A5%E4%BB%A3%E5%8F%91"><span class="toc-number">1.</span> <span class="toc-text">在本地对话里，让 Codex 直接代发</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%88%E7%A1%AE%E8%AE%A4%E4%BA%91%E7%AB%AF%E8%83%BD%E7%9C%8B%E5%88%B0%E4%BB%80%E4%B9%88"><span class="toc-number">1.1.</span> <span class="toc-text">先确认云端能看到什么</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E4%B8%A4%E4%B8%AA-SHA-%E6%89%BE%E5%88%B0%E9%82%A3-25-%E4%B8%AA%E6%96%87%E4%BB%B6"><span class="toc-number">2.</span> <span class="toc-text">用两个 SHA 找到那 25 个文件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%95%99%E5%9C%A8-work-%E4%B8%8A%EF%BC%8C%E6%80%8E%E4%B9%88%E8%AF%BB%E5%8F%A6%E4%B8%80%E4%B8%AA%E5%88%86%E6%94%AF%E7%9A%84%E4%BB%A3%E7%A0%81"><span class="toc-number">2.1.</span> <span class="toc-text">留在 work 上，怎么读另一个分支的代码</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%AA%E5%B7%B1%E7%94%A8-PowerShell-%E5%8F%91%E5%90%8C%E4%B8%80%E4%BB%BD%E4%BB%BB%E5%8A%A1"><span class="toc-number">3.</span> <span class="toc-text">自己用 PowerShell 发同一份任务</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%88%91%E7%BB%99%E4%BA%91%E7%AB%AF%E7%9A%84%E5%AE%8C%E6%95%B4%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="toc-number">3.1.</span> <span class="toc-text">我给云端的完整提示词</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E7%9F%A5%E9%81%93%E5%85%AD%E7%BB%84%E7%9C%9F%E7%9A%84%E5%BC%80%E5%B7%A5%E4%BA%86"><span class="toc-number">4.</span> <span class="toc-text">怎么知道六组真的开工了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%88%91%E4%BC%9A%E6%80%8E%E6%A0%B7%E9%AA%8C%E6%94%B6%E4%B8%80%E6%9D%A1%E5%AE%A1%E6%9F%A5%E6%84%8F%E8%A7%81"><span class="toc-number">5.</span> <span class="toc-text">我会怎样验收一条审查意见</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E7%BB%84%E5%AE%A1%E5%AE%8C%EF%BC%8C%E6%88%91%E5%85%88%E6%9F%A5%E4%BA%86%E9%82%A3%E5%8D%8A%E6%8B%8D%E5%88%B0%E5%BA%95%E4%B8%A2%E5%9C%A8%E5%93%AA%E5%84%BF"><span class="toc-number">6.</span> <span class="toc-text">六组审完，我先查了那半拍到底丢在哪儿</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%A3%9E%E9%94%AF%E4%BA%AE%E4%BA%86-1-193-%E7%A7%92%EF%BC%8C%E8%A7%92%E8%89%B2%E7%A9%BA%E7%AD%89%E4%BA%86%E5%A4%9A%E4%B9%85"><span class="toc-number">6.1.</span> <span class="toc-text">飞锯亮了 1.193 秒，角色空等了多久</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%A4%E4%B8%AA%E7%A9%BA%E4%BD%8D%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A1%9E%E4%B8%8D%E4%B8%8B%E4%B8%A4%E4%B8%AA%E5%8A%A8%E4%BD%9C"><span class="toc-number">6.2.</span> <span class="toc-text">两个空位为什么塞不下两个动作</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8A%A5%E5%91%8A%E9%87%8C%E5%93%AA%E4%BA%9B%E7%BB%93%E8%AE%BA%E8%83%BD%E7%9B%B4%E6%8E%A5%E7%94%A8"><span class="toc-number">6.3.</span> <span class="toc-text">报告里哪些结论能直接用</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95"><span class="toc-number">7.</span> <span class="toc-text">更新记录</span></a></li></ol>
+                </div>
+            </aside>
+        </div>
+    
+    
+        <nav class="navigation post-navigation clearfix" role="navigation">
+            
+            <div class="nav-previous clearfix">
+                <a title="Elad Gil 谈 2027 年的 AI「十倍加速」（中文编译）" href="/2026/12/20/tech/ai/2026-12-21-elad-gil-ai-10x-in-2027/">
+                    <span class="nav-dir"><i class="fa fa-angle-left"></i> 上一篇</span>
+                    <span class="nav-title">Elad Gil 谈 2027 年的 AI「十倍加速」（中文编译）</span>
+                </a>
+            </div>
+            
+            
+        </nav>
+    
+    
+</article>
+
+        
+
+            </section>
+
+            
+
+        
+
+                </div>
+    </div>
+</div>
+
+<footer>
+    <div id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3 footer-list text-center">
+                    <ul class="kratos-social-icons">
+                        
+                    </ul>
+                    <ul class="kratos-copyright">
+                        <div>
+                            <li>&copy; 2026 MamimiJa Nai 版权所有.</li>
+                            <li>本站已运行<span id="kr-since">Loading...</span></li>
+                        </div>
+                        <div>
+                            <li>自豪地使用 <a href="https://github.com/Candinya/Kratos-Rebirth" target="_blank">Kratos:Rebirth</a> 主题</li>
+                            <li>站点由 Mamimi 用 <i class="fa fa-heart" style="color:#d43f57"></i> 搭建</li>
+                        </div>
+                        <!-- 额外的追加注入项 -->
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="kr-tool text-center">
+            <div class="tool">
+                <!-- 额外的追加注入项 -->
+                
+                
+                    <div class="box search-box" title="站内搜索">
+                        <a href="/search" aria-label="站内搜索">
+                            <span class="fa fa-search"></span>
+                        </a>
+                    </div>
+                
+                <div class="box theme-box" id="theme-toggle" title="切换亮/暗色主题" aria-label="切换亮/暗色主题" role="button" tabindex="0">
+                    <span class="fa fa-adjust"></span>
+                </div>
+            </div>
+            <div id="gotop-box" class="box gotop-box" title="返回顶部" aria-label="返回顶部" role="button" tabindex="0">
+                <svg class="gotop-progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+                    <circle class="gotop-progress-track" cx="22" cy="22" r="19" />
+                    <circle class="gotop-progress-bar" cx="22" cy="22" r="19" />
+                </svg>
+                <span class="fa fa-chevron-up"></span>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
+</div>
+
+
+    <div id="kr-donate-modal" class="kr-modal">
+    <div class="kr-modal-bg" onclick="krCloseDonateModal()"></div>
+    <div class="kr-modal-content">
+        <div class="kr-modal-header">
+            <div class="kr-modal-icon">
+                <i class="fa fa-bitcoin"></i>
+            </div>
+            <div class="kr-modal-title">打赏</div>
+            <button class="kr-modal-close" onclick="krCloseDonateModal()">
+                <i class="fa fa-times-circle"></i>
+            </button>
+        </div>
+        <div class="kr-modal-body">
+            <div class="kr-donate-message">求赞助一块小布丁！( ˘ ³˘)♥</div>
+            <div class="kr-donate-qr" id="kr-donate-qr">
+                
+            </div>
+            <div class="kr-donate-platforms">
+                
+                    
+                        <button class="kr-donate-platform-button" style="color: #00A0E9;" title="支付宝" onclick="krDonateModalShowPlatformQR('https://qr.alipay.com/fkx10074h80wdlc7rkhh73b', '#00A0E9', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g><path fill="none" d="M0 0h24v24H0z"/><path fill="currentColor" d="M21.422 15.358c-3.83-1.153-6.055-1.84-6.678-2.062a12.41 12.41 0 0 0 1.32-3.32H12.8V8.872h4v-.68h-4V6.344h-1.536c-.28 0-.312.248-.312.248v1.592H7.2v.68h3.752v1.104H7.88v.616h6.224a10.972 10.972 0 0 1-.888 2.176c-1.408-.464-2.192-.784-3.912-.944-3.256-.312-4.008 1.48-4.128 2.576C5 16.064 6.48 17.424 8.688 17.424s3.68-1.024 5.08-2.72c1.167.558 3.338 1.525 6.514 2.902A9.99 9.99 0 0 1 12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10a9.983 9.983 0 0 1-.578 3.358zm-12.99 1.01c-2.336 0-2.704-1.48-2.584-2.096.12-.616.8-1.416 2.104-1.416 1.496 0 2.832.384 4.44 1.16-1.136 1.48-2.52 2.352-3.96 2.352z"/></g></svg>
+                        </button>
+                    
+                
+                    
+                        <button class="kr-donate-platform-button" style="color: #07C160;" title="微信" onclick="krDonateModalShowPlatformQR('wxp://f2f0UZPu3nG1PA01tt-I5EDw0wx_G5jA-uDkAw8PuRT9VZtUj-T9s0_Cw7IRYUpTLq7Z', '#07C160', this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g><path fill="none" d="M0 0h24v24H0z"/><path fill="currentColor" d="M9.27 14.669a.662.662 0 0 1-.88-.269l-.043-.095-1.818-3.998a.473.473 0 0 1 0-.145.327.327 0 0 1 .335-.328.305.305 0 0 1 .196.066l2.18 1.527a.989.989 0 0 0 .546.167.894.894 0 0 0 .342-.066l10.047-4.5a10.73 10.73 0 0 0-8.171-3.526C6.478 3.502 2 7.232 2 11.87a7.83 7.83 0 0 0 3.46 6.296.662.662 0 0 1 .24.727l-.45 1.701a.945.945 0 0 0-.051.24.327.327 0 0 0 .334.334.414.414 0 0 0 .19-.058l2.18-1.265c.16-.098.343-.151.531-.152.099 0 .197.014.29.043 1.063.3 2.161.452 3.265.45 5.525 0 10.01-3.729 10.01-8.33a7.226 7.226 0 0 0-1.097-3.883L9.35 14.625l-.08.044z"/></g></svg>
+                        </button>
+                    
+                
+            </div>
+        </div>
+    </div>
+</div>
+<script defer src="/js/kr-modal/donate.min.js"></script>
+
+
+
+
+
+<!-- 额外的追加注入项 -->
+
+
+        <script>
+    if (!window.kr) {
+        window.kr = {};
+    }
+    window.kr.notMobile = (!(navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i)));
+    window.kr.siteRoot = "/";
+</script>
+
+
+  <script defer src="/vendors/nprogress@0.2.0/nprogress.js"></script>
+
+
+
+  <script defer src="/vendors/viewerjs@1.11.6/dist/viewer.min.js"></script>
+
+
+<script defer src="/js/kr-core.min.js"></script>
+
+
+  <script defer src="/js/kr-pjax.min.js"></script>
+
+
+<!-- 额外的追加注入项 -->
+
+  <script defer src="/others/reading.js"></script>
+
+
+    </body>
+</html>
