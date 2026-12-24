@@ -71,6 +71,15 @@ html[data-theme="dark"]
       left: auto
       transform: none
 
+    // 沿右对齐的菜单宽度，覆盖展开动画中从 10px 缩至 4px 的间隙。
+    &:last-child:hover:has(> ul.sub-menu)::before
+      content: ""
+      position: absolute
+      top: 100%
+      right: 0
+      width: 152px
+      height: 10px
+
     > a
       height: 38px
       font-size: 15px
